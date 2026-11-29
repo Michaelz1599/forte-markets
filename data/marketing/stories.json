@@ -1,27 +1,46 @@
 {
  "_comment": "The day's public stories about the mega caps, in plain Hebrew, for the marketing tab. Written each morning by the daily marketing task from published articles (paraphrased, with links). items: sym (Yahoo symbol), name, tag, title, story (2-3 sentences), why (one line a salesperson can say), date (of the story), src [{t, u}].",
- "asof": "2026-11-27T07:48+02:00",
+ "asof": "2026-11-29T07:53+02:00",
  "items": [
   {
    "sym": "NVDA",
    "name": "אנבידיה",
-   "tag": "דירוג אשראי",
-   "date": "2026-11-26",
-   "title": "S&P מאיימת להוריד את דירוג האשראי של אנבידיה, והחברה עוצרת משלוחי שרתים לארבע מדינות בדרום-מזרח אסיה",
-   "story": "S&P הכניסה ב-25.11 את דירוג ה-AA של אנבידיה לרשימת מעקב שלילית, ועשויה להוריד אותו בדרגה אחת בתוך 90 יום, בגלל סיכוני ממשל תאגידי אחרי הדחת ג'נסן הואנג והחזרתו וחשש להפרת מגבלות הייצוא; מודי'ס כבר הורידה את התחזית ליציבה ב-18.11. ב-26.11 דיווח ה-FT שאנבידיה ביקשה מיצרניות השרתים לעצור משלוחים למלזיה, סינגפור, תאילנד ואינדונזיה, אחרי כללים אמריקאיים חדשים נגד השכרת כוח מחשוב לחברות סיניות, וה-WSJ חשף שראש המכירות ג'יי פורי נשוי למנהלת לשעבר בסופרמיקרו. הואנג יופיע בקונגרס ב-1 וב-3 בדצמבר.",
-   "why": "הסיפור של אנבידיה עבר מהביקושים לשבבים לממשל תאגידי ורגולציה; דירוג AA עדיין גבוה מאוד והורדה של דרגה אחת מוגבלת בהשפעתה, אבל עד הדיונים בקונגרס הכותרות צפויות להשאיר את המניה תנודתית.",
+   "tag": "קונגרס",
+   "date": "2026-11-27",
+   "title": "טראמפ מגבה את הואנג ואומר שאינו סיכון ביטחוני, ובשבוע הקרוב הואנג נחקר בדלתיים סגורות בבית הנבחרים",
+   "story": "ב-27.11 אמר טראמפ שהיה מעט מודאג מגל המכירות, אבל שג'נסן הואנג, שחזר לתפקיד המנכ\"ל, אינו מהווה סיכון ביטחוני. ב-1.12 יתראיין הואנג בדלתיים סגורות בפני ועדות החוץ, המודיעין וסין של בית הנבחרים, וב-2.12 היועץ המשפטי טים טיטר, בשאלות על הברחת שבבים, שימוש של יריבות ארה\"ב במוצרי החברה וחקירות על מגבלות הייצוא. ברקע, S&P הכניסה ב-25.11 את דירוג ה-AA של החברה לרשימת מעקב שלילית, ואנבידיה עצרה משלוחי שרתים לארבע מדינות בדרום-מזרח אסיה.",
+   "why": "הריאיונות בקונגרס הם אירוע הסיכון הקרוב של המניה: הגיבוי מהבית הלבן מרגיע, אבל ממצאים חדשים על מגבלות הייצוא עלולים להאריך את התנודתיות, בזמן שהביקוש לשבבי ה-AI עצמו לא נפגע לפי הדוח האחרון.",
    "src": [
     {
-     "t": "גלובס",
+     "t": "Forbes (טראמפ, 27.11)",
+     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPUkhyQUdzczNLV3N4R1hNSG9vZUJaUjRuUno4V1BBV0I1dHdNZkpXUW9ZN0ktZ3NRMXp4RVNMNG1USWY4ZlAtbVQ4S0lGajE3RktkdDR0WGRjMTA3OFI0eHYyZWpjUG1zZmRpZWJNeHgwdkI4cE1ZbVhFM2lCQnVEVWRKU1FfUjloeDFwZ3JuMldNRnpzMlJYd1ZrS0Q3UmtuV0VhRVBhWDBxUmxGZ05hQThER21IUHNSN0VDV0o1Y2czSTE1Mno3ZUlidTFLRFYxLXg1UTdndFU2a1hQQXl4U25IYlhvU2pz?oc=5"
+    },
+    {
+     "t": "Axios (מועדי הקונגרס)",
+     "u": "https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates"
+    },
+    {
+     "t": "גלובס (S&P)",
      "u": "https://www.globes.co.il/news/article.aspx?did=1001565068"
+    }
+   ]
+  },
+  {
+   "sym": "AAPL",
+   "name": "אפל",
+   "tag": "תביעה",
+   "date": "2026-11-28",
+   "title": "OpenAI הגישה תביעה נגדית נגד אפל, והמאבק על סודות המסחר ועל מכשירי ה-AI של OpenAI מסלים",
+   "story": "לפי אל-ג'זירה (28.11), OpenAI הגישה תביעה נגדית נגד אפל, בהסלמה של הסכסוך שאפל פתחה ב-10.7. אז תבעה אפל בבית משפט פדרלי בקליפורניה את OpenAI, את חברת החומרה io, שנרכשה ב-2025 ב-6.5 מיליארד דולר, ושני עובדים לשעבר שלה, בטענה לגניבת מידע על עיצוב מוצרים, תהליכי ייצור ושרשרת האספקה. לפי אפל, יותר מ-400 מעובדיה לשעבר עובדים כיום ב-OpenAI, שמפתחת מכשירים ייעודיים ל-ChatGPT; OpenAI דוחה את הטענות.",
+   "why": "זה מאבק על הדור הבא של מכשירי ה-AI, שבו OpenAI הופכת למתחרה ישירה של אפל; הליכים כאלה נמשכים זמן רב וההשפעה הכספית המיידית על אפל זניחה, אבל הם מראים עד כמה אפל רואה בכניסה של OpenAI לחומרה איום.",
+   "src": [
+    {
+     "t": "Al Jazeera (התביעה הנגדית)",
+     "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxON1UyNzVUM1VWYllDUVB5Rl9LVDYwZExiMWt2WFp4eWVUckVjdDhqbFFfSXR1b2NiRm9LbFZQZ2xlZTNkRmtaSkZnb2M4ekJwVkVxbE1jdmNlazc2QUMxallwb1JpTWRvVk9ZOW12SVM5MTZ4RS1CQkNGcW5qZlMySWJZTjBkNXBtZXByR0NuVWdJZWVXWW8zcWRsTUF1ZUJXMlNVNWxEM2l0VThn0gGyAUFVX3lxTE16T05QbEdEbTdCUklBU3kyX05YX2RxaTZrVl9yWTEtWDF4dThXOFAyODNDTjFHTy1LRmJkZEJpd1E0eTBOaWxkS0NXV1BIWFo0V1ZTU01JMzd5bVpkMHFWTEhSNEVBT3E1cXd1NVJFbEJtSXFURGpxMzlKOWtNTXg1amFKZDhEOWttUlhkU1Y2UmVnSUgwRWZqWmJmTzdRaVBNM01pczFxTnh0RzYxRk02MFE?oc=5"
     },
     {
-     "t": "The National (לפי FT)",
-     "u": "https://thenationalnews.com/future/technology/2026/11/26/nvidia-halts-chip-shipments-to-south-east-asia-amid-us-crackdown"
-    },
-    {
-     "t": "ynet (לפי WSJ)",
-     "u": "https://www.ynet.co.il/digital/technews/article/rkohzoryml"
+     "t": "Al Jazeera (תביעת אפל, 10.7)",
+     "u": "https://aljazeera.com/economy/2026/7/10/apple-files-lawsuit-accusing-chatgpt-maker-openai-of-stealing-trade-secrets"
     }
    ]
   },
@@ -107,7 +126,7 @@
    "tag": "מיזוג",
    "date": "2026-11-24",
    "title": "טסלה ו-SpaceX מינו חמישה דירקטורים לשתי ועדות מיוחדות שינהלו את המגעים למיזוג, לפי ה-FT",
-   "story": "לפי ה-FT (כפי שדווח ב-24.11), שלושה דירקטורים מטסלה, ובהם היו\"ר רובין דנהולם, ושניים מ-SpaceX ינהלו את המגעים, בליווי מורגן סטנלי וגולדמן זאקס מצד SpaceX ו-Evercore מצד טסלה, שבונים מודלים לעסקה במניות. מאסק כינה את המיזוג \"רעיון טוב\", ולפי בלומברג הודעה אפשרית כבר בדצמבר; המכשולים: חוזי הביטחון של SpaceX עם ממשל ארה\"ב והתלות של טסלה בסין. המניה זינקה 11.5% ב-23.11 ומאז ירדה מעט, ל-380.14 דולר.",
+   "story": "לפי ה-FT (כפי שדווח ב-24.11), שלושה דירקטורים מטסלה, ובהם היו\"ר רובין דנהולם, ושניים מ-SpaceX ינהלו את המגעים, בליווי מורגן סטנלי וגולדמן זאקס מצד SpaceX ו-Evercore מצד טסלה, שבונים מודלים לעסקה במניות. מאסק כינה את המיזוג \"רעיון טוב\", ולפי בלומברג הודעה אפשרית כבר בדצמבר; המכשולים: חוזי הביטחון של SpaceX עם ממשל ארה\"ב והתלות של טסלה בסין. המניה זינקה 11.5% ב-23.11.",
    "why": "בעסקת מניות, יחס ההחלפה בין שתי החברות הוא שיקבע אם בעלי מניות טסלה ירוויחו, ולכן התנאים חשובים יותר מעצם העסקה; עד שיוכרז הסכם מדובר בדיווחים בלבד.",
    "src": [
     {
@@ -174,21 +193,6 @@
     {
      "t": "אייס (רקע, 21.11)",
      "u": "https://www.ice.co.il/finance/news/article/1138080"
-    }
-   ]
-  },
-  {
-   "sym": "AVGO",
-   "name": "ברודקום",
-   "tag": "לקוח מרכזי",
-   "date": "2026-11-20",
-   "title": "ברודקום איבדה 12% אחרי הערכה שגוגל קיצצה בכ-20% את תכנון שבבי ה-AI שברודקום מתכננת לה ל-2027",
-   "story": "האנליסט מינג-צ׳י קואו מ-TF International טען, על סמך בדיקה בשרשרת האספקה, שגוגל הורידה בכמיליון יחידות, כ-20%, את התכנון ל-2027 של שבבי ה-TPU 8i שמתכננת עבורה ברודקום, ובמקביל תגדיל את שבבי ה-TPU 8t של מדיהטק הטאיוואנית. זו הערכה של אנליסט ולא הודעה רשמית, ולא דווחה תגובה של החברות. המניה ירדה ביום שישי 12.2%, ביום של מכירות כבדות בכל מניות השבבים.",
-   "why": "גוגל היא אחת הלקוחות הגדולות של ברודקום בשבבי AI ייעודיים, ולכן כל סימן להעברת נתח למתחרה נענש בחדות; מנגד מדובר בהערכה, והתמונה המוסמכת תגיע בדוח הקרוב של ברודקום.",
-   "src": [
-    {
-     "t": "Investing.com",
-     "u": "https://ca.investing.com/news/stock-market-news/google-reportedly-cuts-broadcomdesigned-tpu-plans-eyes-more-mediatek-chips-4972824"
     }
    ]
   }
