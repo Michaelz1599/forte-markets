@@ -1,27 +1,46 @@
 {
  "_comment": "The day's public stories about the mega caps, in plain Hebrew, for the marketing tab. Written each morning by the daily marketing task from published articles (paraphrased, with links). items: sym (Yahoo symbol), name, tag, title, story (2-3 sentences), why (one line a salesperson can say), date (of the story), src [{t, u}].",
- "asof": "2026-11-29T07:53+02:00",
+ "asof": "2026-11-30T07:58+02:00",
  "items": [
   {
    "sym": "NVDA",
    "name": "אנבידיה",
    "tag": "קונגרס",
-   "date": "2026-11-27",
-   "title": "טראמפ מגבה את הואנג ואומר שאינו סיכון ביטחוני, ובשבוע הקרוב הואנג נחקר בדלתיים סגורות בבית הנבחרים",
-   "story": "ב-27.11 אמר טראמפ שהיה מעט מודאג מגל המכירות, אבל שג'נסן הואנג, שחזר לתפקיד המנכ\"ל, אינו מהווה סיכון ביטחוני. ב-1.12 יתראיין הואנג בדלתיים סגורות בפני ועדות החוץ, המודיעין וסין של בית הנבחרים, וב-2.12 היועץ המשפטי טים טיטר, בשאלות על הברחת שבבים, שימוש של יריבות ארה\"ב במוצרי החברה וחקירות על מגבלות הייצוא. ברקע, S&P הכניסה ב-25.11 את דירוג ה-AA של החברה לרשימת מעקב שלילית, ואנבידיה עצרה משלוחי שרתים לארבע מדינות בדרום-מזרח אסיה.",
-   "why": "הריאיונות בקונגרס הם אירוע הסיכון הקרוב של המניה: הגיבוי מהבית הלבן מרגיע, אבל ממצאים חדשים על מגבלות הייצוא עלולים להאריך את התנודתיות, בזמן שהביקוש לשבבי ה-AI עצמו לא נפגע לפי הדוח האחרון.",
+   "date": "2026-11-28",
+   "title": "שבוע הקונגרס של הואנג: ריאיון סגור בבית הנבחרים ב-1.12 והופעה בוועדת הבנקאות של הסנאט ב-3.12, וטראמפ אומר שהוא שכנע את הדירקטוריון להחזיר אותו",
+   "story": "לפי Fortune (28.11), טראמפ אמר שהוא זה ששכנע את דירקטוריון אנבידיה להחזיר את ג'נסן הואנג לתפקיד המנכ\"ל, שאליו חזר ב-23.11, 11 יום אחרי שפרש על רקע פרשה אישית שעוררה חשש ביטחוני; דמוקרטים בקונגרס טוענים שהמעורבות של הנשיא מעלה שאלות של ביטחון לאומי. ב-1.12 יתראיין הואנג בדלתיים סגורות בפני ועדות החוץ, המודיעין וסין של בית הנבחרים, ב-2.12 היועץ המשפטי טים טיטר, וב-3.12 הוא צפוי להופיע בפני ועדת הבנקאות של הסנאט. ברקע, S&P הכניסה ב-25.11 את דירוג ה-AA של החברה לרשימת מעקב שלילית.",
+   "why": "הופעות הקונגרס הן אירוע הסיכון הקרוב של המניה: גיבוי הבית הלבן מרגיע, אבל מעורבות פוליטית בהחלטות הדירקטוריון וממצאים חדשים על מגבלות הייצוא עלולים להאריך את התנודתיות, בזמן שהביקוש לשבבי ה-AI עצמו לא נפגע לפי הדוח האחרון.",
    "src": [
     {
-     "t": "Forbes (טראמפ, 27.11)",
-     "u": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPUkhyQUdzczNLV3N4R1hNSG9vZUJaUjRuUno4V1BBV0I1dHdNZkpXUW9ZN0ktZ3NRMXp4RVNMNG1USWY4ZlAtbVQ4S0lGajE3RktkdDR0WGRjMTA3OFI0eHYyZWpjUG1zZmRpZWJNeHgwdkI4cE1ZbVhFM2lCQnVEVWRKU1FfUjloeDFwZ3JuMldNRnpzMlJYd1ZrS0Q3UmtuV0VhRVBhWDBxUmxGZ05hQThER21IUHNSN0VDV0o1Y2czSTE1Mno3ZUlidTFLRFYxLXg1UTdndFU2a1hQQXl4U25IYlhvU2pz?oc=5"
+     "t": "Fortune (טראמפ והדירקטוריון, 28.11)",
+     "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTFByYmdLMURnTXFsSTdqaUtDN3pkcVpNckk1ZjBTTlcybnlYdkNxWm44d1c2cUp3MmNhdkRiQjk5ZXB3WjlYa2tRUU9kMlpJQ3U4VWtpdVhpdUdudkx5Uml6VXNxUTFNTW53bkJoZUtTRURMZ3Q2N2MzcnNB?oc=5"
     },
     {
-     "t": "Axios (מועדי הקונגרס)",
-     "u": "https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates"
+     "t": "CBS News (החזרה לתפקיד והמועדים)",
+     "u": "https://www.cbsnews.com/news/jensen-huang-congress-reinstatement-nvidia/"
     },
     {
      "t": "גלובס (S&P)",
      "u": "https://www.globes.co.il/news/article.aspx?did=1001565068"
+    }
+   ]
+  },
+  {
+   "sym": "AMZN",
+   "name": "אמזון",
+   "tag": "עונת הקניות",
+   "date": "2026-11-28",
+   "title": "בלאק פריידיי שבר שיא: הקניות המקוונות בארה\"ב עלו 11% ל-13.1 מיליארד דולר, והיום סייבר מאנדיי עם צפי ל-15.1 מיליארד",
+   "story": "לפי נתוני Adobe Analytics שפרסמה Reuters ב-28.11, הקניות המקוונות בארה\"ב בבלאק פריידיי עלו ב-11% ל-13.1 מיליארד דולר, מעל התחזית של כ-12.9 מיליארד, בהובלת אלקטרוניקה, גיימינג, ביגוד ומוצרי חשמל, בזמן שמספר המבקרים בחנויות הפיזיות ירד ב-2.2%. Adobe צופה לסייבר מאנדיי (30.11) עלייה של 6.2% ל-15.1 מיליארד דולר, וכ-47.5 מיליארד לחמשת ימי החג; קונים שהגיעו מצ'טבוטים ומדפדפני AI השלימו רכישה בשיעור גבוה ב-68% מאשתקד.",
+   "why": "אמזון, הקמעונאית המקוונת הגדולה בארה\"ב, נהנית מהמעבר לקניות אונליין, אבל חלק מהצמיחה מגיע מהנחות ומאינפלציה של 3.8% שמכבידה על משקי הבית, ולכן השאלה למשקיעים היא הרווחיות בעונה ולא רק היקף המכירות.",
+   "src": [
+    {
+     "t": "Reuters (US News, נתוני בלאק פריידיי)",
+     "u": "https://www.usnews.com/news/world/articles/2026-11-28/black-friday-online-shopping-rises-to-13-1-billion-in-the-us-adobe-analytics-data-shows"
+    },
+    {
+     "t": "Adobe (תחזית העונה)",
+     "u": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record"
     }
    ]
   },
@@ -41,6 +60,29 @@
     {
      "t": "Al Jazeera (תביעת אפל, 10.7)",
      "u": "https://aljazeera.com/economy/2026/7/10/apple-files-lawsuit-accusing-chatgpt-maker-openai-of-stealing-trade-secrets"
+    }
+   ]
+  },
+  {
+   "sym": "BRK-B",
+   "name": "ברקשייר",
+   "tag": "משפט",
+   "date": "2026-11-28",
+   "title": "מיליארדים על הכף לברקשייר: העליון של אורגון יכריע אם להחזיר את פסק הדין נגד PacifiCorp על שריפות 2020",
+   "story": "חברת החשמל של ברקשייר, PacifiCorp, ממתינה להכרעת בית המשפט העליון של אורגון, ששמע ב-3.11 טיעונים בשאלה אם להחזיר את פסק הדין מ-2023, שקבע שהחברה אחראית לארבע שריפות ב-2020; באפריל ביטל בית המשפט לערעורים את הפסיקה ואת הפיצויים של כ-1.25 מיליארד דולר ל-201 תובעים. לפי Reuters, יותר מאלף תובעים נוספים ממתינים למשפט, החשיפה עלולה להגיע לעשרות מיליארדי דולרים, ו-PacifiCorp כבר הסכימה עד יוני לפשרות של כ-2.3 מיליארד דולר; CNBC חזרה לפרשה ב-28.11, וההחלטה צפויה בחודשים הקרובים.",
+   "why": "החשיפה משמעותית אבל קטנה ביחס להון של ברקשייר; ההכרעה חשובה גם כתקדים לכל חברות החשמל בארה\"ב, ומנכ\"ל ברקשייר גרג אייבל כבר הזהיר שפיצויי שריפות בהיקף כזה מאיימים על המודל של חברות חשמל מפוקחות.",
+   "src": [
+    {
+     "t": "CNBC (העליון של אורגון, 28.11)",
+     "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE16Mlh5aXNhTWpQY0xCMkNYUGJteGRzckUzNFFIdldYVjdROGE0NURGWllRdEdSNmlGN2FwOGpxUHMzS2FKVTMxZWhSb1pFWUVydXVNZ0ZFaDlyU2xIanJRZjlVYXQtM0tscElDVzllT1B5NHRWTjR6QVFB0gF_QVVfeXFMTTl3VGlYNTVBQlFhRUU4ZkFlZ1dTYmNVbDBkTEd4bmFlOURBSjBfZU1lc2htMDQxTGVHajVHcHB5V2ljODVMMk1zSzdBODRnVDBqUk1CR3hqSWpoMm84OGVTQy1uVkpjWlU2Ry11TW1OZWl2VXpYMzJQWC1SQnFMOA?oc=5"
+    },
+    {
+     "t": "Reuters (Insurance Journal, 3.11)",
+     "u": "https://www.insurancejournal.com/news/west/2026/11/03/891299.htm"
+    },
+    {
+     "t": "OPB (הדיון בבית המשפט)",
+     "u": "https://opb.org/article/2026/11/04/wildfire-survivors-lawsuit-utility-company-fire-oregon/"
     }
    ]
   },
@@ -155,44 +197,6 @@
     {
      "t": "Reuters (Yahoo)",
      "u": "https://tech.yahoo.com/ai/copilot/articles/microsoft-declares-internal-code-red-174518687.html"
-    }
-   ]
-  },
-  {
-   "sym": "JPM",
-   "name": "ג'יי.פי מורגן",
-   "tag": "תחזית",
-   "date": "2026-11-24",
-   "title": "ג'יי.פי מורגן צופה ש-S&P 500 יגיע ל-8,200 בסוף 2027, וכלכלן הבנק צופה העלאות ריבית בשלוש הפגישות הבאות של הפד",
-   "story": "במזכר מ-24.11 קבע אסטרטג המניות הראשי של הבנק, דוברבקו לאקוס-בוז'אס, יעד של 8,200 נקודות ל-S&P 500 לסוף 2027, כ-14% מעל הרמה הנוכחית, בזכות צמיחת רווחים מעל המגמה בעקבות מחזור ה-AI; לפי בלומברג היעד נמוך מהקונצנזוס של הבנקים. במקביל אמר הכלכלן הראשי ברוס קאסמן ל-CNBC שהוא צופה העלאת ריבית בכל אחת משלוש הפגישות הבאות של הפד, הראשונה כבר בדצמבר.",
-   "why": "זו תחזית ולא נתון, אבל היא ממחישה את התמונה שהשוק מתמחר עכשיו: רווחים חזקים מה-AI מול ריבית שעולה, שילוב שמגביל את קצב העלייה של המניות.",
-   "src": [
-    {
-     "t": "Bloomberg",
-     "u": "https://www.bloomberg.com/news/articles/2026-11-24/jpmorgan-sets-below-consensus-s-p-500-target-of-8-200-for-2027"
-    },
-    {
-     "t": "CNBC (וידאו)",
-     "u": "https://www.cnbc.com/video/2026/11/24/jpmorgansbruce-kasman-expects-the-fed-to-hike-rates.html"
-    }
-   ]
-  },
-  {
-   "sym": "AMZN",
-   "name": "אמזון",
-   "tag": "רכישה",
-   "date": "2026-11-23",
-   "title": "אמזון רוכשת את טכנולוגיית שבבי ה-AI של דקארט הישראלית ומגייסת את מייסדיה, לפי בלומברג בכ-7.5 מיליארד דולר",
-   "story": "ב-23.11 הודיעה אמזון שתרכוש את התוכנה של דקארט לאופטימיזציה של שבבי AI ותקלוט את מייסדי החברה, אחרי מגעים שדווחו מאז אוקטובר; לפי בלומברג, התמורה כ-7.5 מיליארד דולר. דקארט, שהוקמה ב-2023 בידי האחים דין ואורן לייטרסדורף ומשה שלו ורוב עובדיה בישראל, מפתחת תוכנה שמריצה ומאמנת מודלי AI ביעילות על שבבים של יצרנים שונים ולא רק של אנבידיה. המבנה, רכישת הטכנולוגיה וגיוס הצוות המוביל, דומה לעסקאות גיוס הכישרונות שביצעו לאחרונה ענקיות הטכנולוגיה בתחום ה-AI.",
-   "why": "לאמזון זו עסקה קטנה ביחס לשוויה, שנועדה לחזק את שבבי Trainium ואת AWS ולהקטין את התלות באנבידיה; לשוק הישראלי זה עוד אקזיט גדול בתחום ה-AI, אבל פרטי העסקה המלאים עוד לא פורסמו.",
-   "src": [
-    {
-     "t": "CNBC",
-     "u": "https://www.cnbc.com/2026/11/23/amazon-decarts-ai-acquisition.html"
-    },
-    {
-     "t": "אייס (רקע, 21.11)",
-     "u": "https://www.ice.co.il/finance/news/article/1138080"
     }
    ]
   }

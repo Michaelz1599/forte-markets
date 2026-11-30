@@ -1,6 +1,6 @@
 {
  "_comment": "Short Hebrew 'what matters now' per held issuer (key = issuer key in issuers.json), written by the daily marketing task for issuers with something new: an unusual move, a report, an appointment, a rating action or a material headline. items: {key: {at, sum, pts[], src[{t,u}]}}. Items older than 30 days are dropped.",
- "asof": "2026-11-29T07:53+02:00",
+ "asof": "2026-11-30T07:58+02:00",
  "items": {
   "israel_corp": {
    "at": "2026-11-29",
@@ -802,16 +802,17 @@
    ]
   },
   "electra_re": {
-   "at": "2026-11-24",
-   "sum": "אלקטרה נדל\"ן צנחה בכ-45% בחודש שהסתיים ב-23.11, החלשה במניות הנדל\"ן בתקופה של מכירות כבדות בענף. לפי אייס, ברקע ההאטה בשוק הדיור אחרי הבחירות בסוף אוקטובר, עליית התשואות בארה\"ב, הפסד של 23 מיליון דולר במחצית הראשונה והנפקת זכויות שבה אלקו התחייבה להשקיע לפחות 95 מיליון ש\"ח.",
+   "at": "2026-11-30",
+   "sum": "אלקטרה נדל\"ן דיווחה על הפסד רבעוני גדול יותר מאשתקד, בתקופה שבה קרן ההשקעות השנייה שלה מכרה פורטפוליו דירות להשכרה בטקסס. החברה מציינת שאין לה בעיית נזילות, אבל המניה צנחה השנה והחברה גייסה הון פעמיים בחודשים האחרונים.",
    "pts": [
-    "מדד הבנייה נמוך ב-37% מהשיא של מרץ ויורד כ-25% מתחילת השנה",
-    "בחודש האחרון ירדו גם נורסטאר (35%), ג'י סיטי (32%) ועמרם אברהם (31%)"
+    "הפסד נקי של כ-11.7 מיליון דולר ברבעון (7.2 מיליון אשתקד) וכ-34.9 מיליון ב-9 החודשים",
+    "מכירת חמישה פרויקטים בטקסס (1,810 דירות) בכ-294.8 מיליון דולר, כ-12% מעל מחיר הרכישה; תפוסה של 94%",
+    "גיוס פרטי של כ-150 מיליון ש\"ח ביולי והנפקת זכויות של כ-199 מיליון ש\"ח בנובמבר; מסגרות אשראי לא מנוצלות של כ-350 מיליון דולר"
    ],
    "src": [
     {
-     "t": "אייס",
-     "u": "https://www.ice.co.il/realestate/news/article/1138629"
+     "t": "אייס (דוח הרבעון ונפילת המניה)",
+     "u": "https://www.ice.co.il/realestate/news/article/1139595"
     }
    ]
   },
@@ -842,17 +843,25 @@
    ]
   },
   "navitas": {
-   "at": "2026-11-24",
-   "sum": "אקו אטלנטיק עדכנה ב-23.11 שכ-70% מתגלית הגז והקונדנסט ג'ונסון באיי פוקלנד נמצאים ברישיון PL001, שבו נאוויטס מחזיקה 65% ומשמשת מפעילה. מדובר בתגלית שכבר זוהתה בקידוח, וההערכות בשוק לגודלה הן כ-7–8 TCF, אבל אין עדיין תוכנית פיתוח או החלטת השקעה.",
+   "at": "2026-11-30",
+   "sum": "לפי הדיווחים מ-28.11, בית הדין הבינלאומי לדיני הים (ITLOS) בהמבורג דחה, ברוב של 18 שופטים מול 3, את בקשת ארגנטינה להורות על עצירת פרויקט הנפט סי ליון באיי פוקלנד. עבור משקיעי נאוויטס זו הסרה של סיכון מיידי לפרויקט, אבל זו החלטת ביניים, וארגנטינה צפויה להמשיך בהליך הבוררות.",
    "pts": [
-    "לפי חישוב ביזפורטל, כ-4.9–5.6 TCF מיוחסים לרישיון",
-    "נאוויטס שוקלת קידוח רב-תכליתי ברישיון במסגרת קמפיין 2027",
-    "קידוחי הפיתוח בסי ליון מתוכננים להתחיל במרץ 2027"
+    "השופטים קבעו שהטענות תלויות בשאלת הריבונות על האיים, שאינה בסמכותם",
+    "נאוויטס מחזיקה 65% בפרויקט; קידוחי הפיתוח מתוכננים למרץ 2027 והפקה כשנה אחר כך",
+    "שלב א' עולה כ-1.8 מיליארד דולר וממומן בין היתר במסגרת בנקאית של כמיליארד דולר"
    ],
    "src": [
     {
-     "t": "ביזפורטל",
-     "u": "https://www.bizportal.co.il/globalmarkets/news/article/20049710"
+     "t": "כלכליסט (הישג לנאוויטס בהמבורג)",
+     "u": "https://www.calcalist.co.il/market/article/bkvjqdd1me"
+    },
+    {
+     "t": "גלובס (הטריבונל סירב לעצור את סי ליון)",
+     "u": "https://www.globes.co.il/news/article.aspx?did=1001565326"
+    },
+    {
+     "t": "ביזפורטל (בית הדין בהמבורג)",
+     "u": "https://www.bizportal.co.il/capitalmarket/news/article/20050529"
     }
    ]
   },
@@ -1223,21 +1232,24 @@
    ]
   },
   "migdal": {
-   "at": "2026-11-29",
-   "sum": "לפי גלובס, כלכליסט ואייס (27.11), מנכ\"ל מגדל ביטוח רונן אגסי הוא המועמד המוביל לתפקיד מנכ\"ל מליסרון; לא פורסמה הודעה רשמית. אם יעזוב, מגדל תצטרך למנות מנכ\"ל חדש זמן קצר אחרי שחזרה לחלק דיבידנד.",
+   "at": "2026-11-30",
+   "sum": "לפי גלובס וכלכליסט (28.11), מנכ\"ל מגדל ביטוח רונן אגסי סיכם את תנאי העסקתו במליסרון ויעבור לכהן כמנכ\"ל שלה, כך שמגדל תצטרך למנות מנכ\"ל חדש זמן קצר אחרי שחזרה לחלק דיבידנד. בביזפורטל העריכו שהעזיבה לא צפויה לפגוע מהותית במניה.",
    "pts": [
-    "המניה עלתה 3.4% ב-27.11 וכ-7.6% בשבוע",
     "ב-18.11 הודיעה מגדל על דיבידנד של 530 מיליון ש\"ח, הראשון מאז 2019 (כפוף לאישור האסיפה)",
     "רווח צפוי של כ-1.5 מיליארד ש\"ח מההשקעה ב-Anthropic לפי מחיר ההנפקה, רובו שייך לעמיתים"
    ],
    "src": [
     {
-     "t": "גלובס (המועמדות למליסרון)",
+     "t": "גלובס (אגסי ימונה למנכ\"ל מליסרון)",
      "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5leGt5MWNnbndkRWdXY0JfWFVYZWtGeGZSczVEaTg4VktlSWNIbFpGNUUydF9NTktab3QzSFdfcUN1WWVDXzF3dXg3enhFUzJ6d2c4VTZGclJLandvZWJVX3c3dXRnWTZt?oc=5"
     },
     {
-     "t": "כלכליסט (ממגדל למליסרון)",
-     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE16VWlWVThGLVg5VXZhRkV5T0Jka3p0eFI2RU5rRTFoVjFpNGpjTjh3cVhyaVNCLUthc0doY3RVVzJSWVc2YzNTTTlXeGw5dkdZOW9wMXNtcVBHN3BRcDZvT0NCRGE?oc=5"
+     "t": "כלכליסט (סיכם את תנאי העסקתו)",
+     "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAwS2stQ1FYbmN2U2VVLTVPX2ZoZDZJbjNJajNWMU1JQmhwRlk3RExQbmE5VTJJNDlwRk5NczcyMU1GSndBN2J2ZmxYSmsxdW1mRHE4cndEdGJ0NTd2aGdoTlJqdw?oc=5"
+    },
+    {
+     "t": "ביזפורטל (המניה ופרישת אגסי)",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uY1hvZHFoLWlSWkZTQkF4dkhoaEl6QUVkdlFnbm9HMnB0a0V5cU5kOEZXUk5nbHlEbEdyZG1MOWdFNHEzeVJyWG5MUDBkaWh0MktUUGhJUUgydDltcVJVcEg0RWFZLWRRME1oc2dBTnE?oc=5"
     }
    ]
   },
@@ -1347,20 +1359,23 @@
    ]
   },
   "melisron": {
-   "at": "2026-11-29",
-   "sum": "לפי דיווחים ב-27.11 בגלובס, בכלכליסט ובדהמרקר, רונן אגסי, מנכ\"ל מגדל ביטוח, הוא המועמד המוביל לתפקיד מנכ\"ל מליסרון. לא פורסמה הודעה רשמית של החברה, ולכן מדובר בדיווח על מועמדות ולא במינוי.",
+   "at": "2026-11-30",
+   "sum": "לפי גלובס וכלכליסט (28.11), רונן אגסי, מנכ\"ל מגדל ביטוח, סיכם את תנאי העסקתו וימונה למנכ\"ל מליסרון, אחרי שבימים הקודמים דווח שהוא המועמד המוביל. הדיווחים חלוקים בגובה השכר: גלובס מעריך שהוא יוכפל לפחות, ואייס מדבר על תוספת של כ-50%.",
    "pts": [
-    "מניית מליסרון עלתה 0.9% ב-27.11 וכ-6% בחמישה ימי המסחר האחרונים",
     "בדוחות הרבעון השלישי (19.11) דווח על NOI של כ-421 מיליון ש\"ח"
    ],
    "src": [
     {
-     "t": "TheMarker (המועמדות למנכ\"ל)",
-     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWTdqT1BJODZJNVNCYW5KMmllWmxXRnBIU3dmRENEOUVva2Z4TjlaUzJmc3NSUGk2ekdQdzZGTFBGbWJFeElENzBlWDJUUkstS0Z5akxvQ1ZQTUVfWXhBMlg4QlBlNENmWjdYUi12WjEzNHZIX29oNUFaQ1ZodGhKUnJYbXJTU1ZYcE9QekpZcWgwaHljT2J3?oc=5"
+     "t": "כלכליסט (סיכם את תנאי העסקתו)",
+     "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAwS2stQ1FYbmN2U2VVLTVPX2ZoZDZJbjNJajNWMU1JQmhwRlk3RExQbmE5VTJJNDlwRk5NczcyMU1GSndBN2J2ZmxYSmsxdW1mRHE4cndEdGJ0NTd2aGdoTlJqdw?oc=5"
     },
     {
-     "t": "כלכליסט (ממגדל למליסרון)",
-     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE16VWlWVThGLVg5VXZhRkV5T0Jka3p0eFI2RU5rRTFoVjFpNGpjTjh3cVhyaVNCLUthc0doY3RVVzJSWVc2YzNTTTlXeGw5dkdZOW9wMXNtcVBHN3BRcDZvT0NCRGE?oc=5"
+     "t": "גלובס (אגסי ימונה למנכ\"ל מליסרון)",
+     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5leGt5MWNnbndkRWdXY0JfWFVYZWtGeGZSczVEaTg4VktlSWNIbFpGNUUydF9NTktab3QzSFdfcUN1WWVDXzF3dXg3enhFUzJ6d2c4VTZGclJLandvZWJVX3c3dXRnWTZt?oc=5"
+    },
+    {
+     "t": "אייס (השכר במליסרון)",
+     "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5LX2h6ZVdLUTVfQ1pZR01hWnM1TXpDQURoU1N1NzhzZ0k1aUpoQmkzN1o3SmNlZEVYX2lveUVnTzd5SnMxd08wTTBxTklpaXVoeExrOFFsZkZkcEttRm5TNElHMA?oc=5"
     }
    ]
   },
@@ -2227,6 +2242,36 @@
     {
      "t": "גלובס (נעילת המסחר, 26.11)",
      "u": "https://www.globes.co.il/news/article.aspx?did=1001565016"
+    }
+   ]
+  },
+  "electra_cons": {
+   "at": "2026-11-30",
+   "sum": "אלקטרה מוצרי צריכה דיווחה ב-29.11 על רבעון שלישי חלש מאשתקד: ההכנסות ירדו בכ-1% והרווח הנקי בכ-16%, בעיקר בגלל שחיקה ברווחיות של קרפור. למחזיקי האג\"ח והמניות חשוב גם שהחברה בוחנת מכירה של חלק מהאחזקה בחברת האם של קרפור, צעד שעלול להוביל לאובדן שליטה ולהפסקת האיחוד שלה בדוחות.",
+   "pts": [
+    "הכנסות של כ-2 מיליארד ש\"ח ורווח נקי של 27 מיליון ש\"ח ברבעון; ב-9 החודשים הרווח עלה ל-91 מיליון ש\"ח (82 מיליון אשתקד)",
+    "קרפור: הכנסות של 859 מיליון ש\"ח (+0.8%), מכירות בחנויות זהות -1.6%, רווח מגזרי 38 מיליון ש\"ח (40 מיליון אשתקד)",
+    "החוב הפיננסי של החברה כ-1.2 מיליארד ש\"ח"
+   ],
+   "src": [
+    {
+     "t": "אייס (קרפור ואלקטרה צריכה ברבעון)",
+     "u": "https://www.ice.co.il/finance/news/article/1139542"
+    }
+   ]
+  },
+  "brand": {
+   "at": "2026-11-30",
+   "sum": "קונקסה (לשעבר קבוצת ברנד) דיווחה ב-26.11 על הכפלת ההכנסות ברבעון השלישי ועל חזרה לרווח, אבל רוב הרווח הוא רווח הון חד-פעמי ממכירת פעילות אנרגיה באיטליה ובפולין, והצמיחה האורגנית צנועה בהרבה מהמספר המדווח.",
+   "pts": [
+    "הכנסות של 376.7 מיליון ש\"ח (כ-186 מיליון אשתקד), צמיחה של 13.1% על בסיס פרו-פורמה",
+    "רווח נקי של 20.4 מיליון ש\"ח (הפסד של 16.5 מיליון אשתקד), מתוכו כ-18.9 מיליון רווח הון",
+    "צבר הזמנות של כ-3.25 מיליארד ש\"ח והון עצמי של 262.7 מיליון ש\"ח"
+   ],
+   "src": [
+    {
+     "t": "ביזפורטל (קונקסה מכפילה הכנסות)",
+     "u": "https://www.bizportal.co.il/capitalmarket/news/article/20050238"
     }
    ]
   }
