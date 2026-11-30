@@ -1,5 +1,5 @@
 {
-"asof": "2026-11-30T06:03+00:00",
+"asof": "2026-11-30T21:51+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -4822,34 +4822,6 @@
 ]
 },
 {
-"id": "ויליפוד אינטרנש-2026-11-29",
-"ticker": "ויליפוד אינטרנש",
-"market": "IL",
-"date": "2026-11-29",
-"session": "TBD",
-"period": "Q3 2026",
-"status": "confirmed",
-"release": {
-"text": "שעת הפרסום לא צוינה במאיה"
-},
-"call": {
-"time": null,
-"tz": null,
-"confirmed": true,
-"note": "לא נרשמה שיחת משקיעים במאיה",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"maya": 2123,
-"sources": [
-{
-"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
-"url": "https://maya.tase.co.il/he/corporate-actions/financial-scheduled"
-}
-]
-},
-{
 "id": "אלומה-2026-11-30",
 "ticker": "אלומה",
 "market": "IL",
@@ -5492,6 +5464,62 @@
 "url": "https://maya.tase.co.il/he/reports/1783920"
 }
 ]
+},
+{
+"id": "ויליפוד אינטרנש-2026-12-09",
+"ticker": "ויליפוד אינטרנש",
+"market": "IL",
+"date": "2026-12-09",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "12:00",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 2123,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1785331"
+}
+]
+},
+{
+"id": "איסתא-2026-12-10",
+"ticker": "איסתא",
+"market": "IL",
+"date": "2026-12-10",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "10:30",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 1036,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1785327"
+}
+]
 }
 ],
 "profiles": {
@@ -5679,16 +5707,24 @@
 "country": "IL",
 "exchange": "TASE"
 },
-"אטראו שוקי הון": {
-"name": "אטראו שוקי הון",
+"ויליפוד אינטרנש": {
+"name": "ויליפוד אינטרנש",
 "tags": [
 "TASE"
 ],
 "country": "IL",
 "exchange": "TASE"
 },
-"ויליפוד אינטרנש": {
-"name": "ויליפוד אינטרנש",
+"איסתא": {
+"name": "איסתא",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"אטראו שוקי הון": {
+"name": "אטראו שוקי הון",
 "tags": [
 "TASE"
 ],
