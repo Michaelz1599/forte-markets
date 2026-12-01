@@ -1,17 +1,24 @@
-"""One-off probe (to be removed): the request body of TASE's index/components API, from GitHub's runners."""
-import json, re, requests
+"""One-off probe (to be removed): TASE index numbers and paging of index/components, from GitHub's runners."""
+import json, time, requests
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
      "Accept": "application/json, text/plain, */*", "Accept-Language": "he-IL", "Origin": "https://market.tase.co.il",
      "Referer": "https://market.tase.co.il/", "Content-Type": "application/json"}
 s = requests.Session()
-t = s.get("https://market.tase.co.il/main-JPYF42CD.js", headers={"User-Agent": H["User-Agent"]}, timeout=60).text
-for key in ["index/components\"", "index/components'", "index/components`", "export/indexcomponents", "componentsdeftradedate"]:
-    for m in list(re.finditer(re.escape(key), t))[:3]:
-        print(f"--- {key} @{m.start()}: " + t[max(0, m.start() - 500): m.start() + 300].replace("\n", " "))
 U = "https://api.tase.co.il/api/index/components"
-bodies = [{"oId": "137", "lang": "0"}, {"oId": 137, "lang": "0", "pageNum": 1, "TotalRec": 1},
-          {"indexId": 137, "lang": 0}, {"IndexId": "137", "Lang": "0"}, {"indexId": "137", "lang": "0", "date": ""},
-          {"oId": "137", "lang": "1", "pType": 1}]
-for b in bodies:
-    r = s.post(U, json=b, headers=H, timeout=30)
-    print(f"== {json.dumps(b)}: {r.status_code} {len(r.content)}B :: {r.text[:700]}")
+def comp(oid, page=1):
+    r = s.post(U, json={"oId": oid, "lang": "0", "pageNum": page, "TotalRec": 1}, headers=H, timeout=30)
+    return r.json() if r.status_code == 200 else {"err": r.status_code}
+j = comp(137); print("TA125 p1:", len(j.get("Items", [])), "TotalRec", j.get("TotalRec"), "TradeDate", j.get("TradeDate"), j.get("TradeDateEOD"))
+print("keys:", list(j["Items"][0].keys()))
+n, tot = 0, 0.0
+for p in range(1, 10):
+    it = comp(137, p).get("Items", [])
+    if not it: break
+    n += len(it); tot += sum(x.get("Weight") or 0 for x in it)
+print("TA125 all pages:", n, "weight sum", round(tot, 3))
+for oid in list(range(140, 200)) + list(range(600, 610)) + [705, 706, 707, 708, 709, 710, 711, 712]:
+    j = comp(oid)
+    it = j.get("Items") or []
+    if it:
+        print(f"oId {oid}: TotalRec {j.get('TotalRec')} first: {[x['ShortName'] for x in it[:4]]}")
+    time.sleep(0.15)
