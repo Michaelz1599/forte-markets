@@ -1,0 +1,12 @@
+# Temporary (to be removed): probe TASE's index-components API from a GitHub runner.
+name: expo-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q requests && python tools/expo/tase_probe.py
