@@ -375,7 +375,8 @@ def main():
                        "asOf": idx[BENCH].get("asOf"), "msg": f"{len(IDX) - len(stale_idx)}/{len(IDX)} מדדים" + (f" · ישנים: {', '.join(stale_idx)}" if stale_idx else "")})
 
     # 2. universe: every TASE share that trades (not suspended), plus index members
-    shares = {first_y(s["y"])[0]: s for s in tall["stocks"] if "s" not in s.get("f", "")}
+    meta = {first_y(s["y"])[0]: s for s in tall["stocks"]}       # names and sectors, suspended shares included (index members)
+    shares = {k: s for k, s in meta.items() if "s" not in s.get("f", "")}
     in_idx = {k for e in idx.values() for k in e["h"] if not k.startswith("TASE:")}
     universe = sorted(set(shares) | in_idx)
     log(f"universe: {len(universe)} TASE shares ({len(bench)} in TA-125)")
@@ -427,7 +428,7 @@ def main():
         t = us_cusip.get(isin[2:11]) if isin.startswith("US") else None
         return us_sec.get(t) if t else us_sec.get(sh.get("sym") or "") or us_sec.get(s.replace(".TA", ""))
     for s in universe:
-        sh, f0, p0 = shares.get(s, {}), fund.get(s, {}), px.get(s, {})
+        sh, f0, p0 = meta.get(s, {}), fund.get(s, {}), px.get(s, {})
         twin = us_twin(s, sh) if (not p0 and "roe" not in f0) else None
         sub = sh.get("sec") or ""
         code = l1_of(sub)
