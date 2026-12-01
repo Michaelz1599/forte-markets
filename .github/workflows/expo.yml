@@ -1,4 +1,5 @@
-# Daily market data for the foreign-equity exposure dashboard (דשבורד חשיפות – תיק מניות חו"ל, a local HTML file).
+# Daily market data for the exposure dashboard (דשבורד חשיפות, a local HTML file): the US side (market.json, after the
+# US close) and since 1.12.2026 the Israeli side (il.json, after the TASE close: tools/expo/build_il.py).
 # After each US session: ETF holdings from the issuers' daily files, Yahoo prices, and a rotating slice of Yahoo
 # fundamentals, turned into factor scores (tools/expo/build.py). Writes data/expo/market.json, which the dashboard
 # reads from raw.githubusercontent.com when it is opened. Public market data only: fund holdings never come here.
@@ -13,7 +14,9 @@ on:
     workflows: ["forte-markets-update"]
     types: [completed]
   schedule:
-    - cron: "40 21 * * 1-5"   # backups, in case the main pipeline does not run: after the US close
+    - cron: "55 15 * * 1-5"   # backups, in case the main pipeline does not run: after the TASE close (Israel side)
+    - cron: "40 17 * * 1-5"
+    - cron: "40 21 * * 1-5"   # after the US close
     - cron: "50 23 * * 1-5"
     - cron: "20 2 * * 2-6"
     - cron: "20 4 * * 2-6"
@@ -25,6 +28,9 @@ on:
       fund_budget:
         description: "Seconds for the fundamentals"
         default: "900"
+      only:
+        description: "us / il / both"
+        default: "both"
 permissions:
   contents: write
 concurrency:
@@ -38,29 +44,34 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
-      - name: Gate (skip when the data is already as of the last US close)
+      - name: Gate (skip when the data is already as of the last US / TASE close)
         id: gate
         if: github.event_name != 'workflow_dispatch'
-        run: python3 tools/expo/gate.py >> "$GITHUB_OUTPUT"
+        run: |
+          python3 tools/expo/gate.py >> "$GITHUB_OUTPUT"
+          python3 tools/expo/gate.py --il >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
-        if: steps.gate.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true' || steps.gate.outputs.skip_il != 'true'
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -q -r requirements.txt
-        if: steps.gate.outputs.skip != 'true'
-      - name: Build data/expo
-        if: steps.gate.outputs.skip != 'true'
+        if: steps.gate.outputs.skip != 'true' || steps.gate.outputs.skip_il != 'true'
+      - name: Build data/expo (US)
+        if: steps.gate.outputs.skip != 'true' && inputs.only != 'il'
         run: python tools/expo/build.py --fund-max "${{ inputs.fund_max || '160' }}" --fund-budget "${{ inputs.fund_budget || '900' }}"
+      - name: Build data/expo/il.json (Israel)
+        if: always() && steps.gate.outputs.skip_il != 'true' && inputs.only != 'us'
+        run: python tools/expo/build_il.py --fund-max "${{ inputs.fund_max || '160' }}" --fund-budget "${{ inputs.fund_budget || '900' }}"
       - name: Commit
-        if: always() && steps.gate.outputs.skip != 'true'
+        if: always() && (steps.gate.outputs.skip != 'true' || steps.gate.outputs.skip_il != 'true')
         run: |
           git config user.name "forte-markets-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/expo
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -q -m "expo: daily $(TZ=Asia/Jerusalem date +%Y-%m-%d)"
+          git commit -q -m "expo: daily $(TZ=Asia/Jerusalem date '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do
             git pull --rebase -q origin main && git push -q origin HEAD:main && { echo pushed; exit 0; }
             sleep $((i * 10))

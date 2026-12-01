@@ -95,3 +95,29 @@ def test_gate():
     assert G.decide({"asof": "2026-11-25", "built": "2026-11-26T05:00Z"}, utc("2026-11-26T23:30"))[0] is False
     # Sunday: the last session is Friday
     assert G.decide({"asof": "2026-11-27", "built": "2026-11-28T03:00Z"}, utc("2026-11-29T10:00"))[0] is True
+
+
+def test_gate_il():
+    import datetime as dt
+    gs = importlib.util.spec_from_file_location("expo_gate2", Path(__file__).resolve().parents[1] / "tools" / "expo" / "gate.py")
+    G = importlib.util.module_from_spec(gs)
+    gs.loader.exec_module(G)
+    utc = lambda s: dt.datetime.fromisoformat(s).replace(tzinfo=dt.timezone.utc)
+    # Tue 1.12.2026 18:00 UTC = 20:00 Israel: today's TASE session is over
+    assert G.decide({"asof": "2026-11-30", "built": "2026-11-30T16:00Z"}, utc("2026-12-01T18:00"), il=True)[0] is False
+    assert G.decide({"asof": "2026-12-01", "built": "2026-12-01T16:30Z"}, utc("2026-12-01T18:00"), il=True)[0] is True
+    # Tue 13:00 UTC: the session is still open, so Monday is the last one
+    assert G.decide({"asof": "2026-11-30", "built": "2026-11-30T16:00Z"}, utc("2026-12-01T13:00"), il=True)[0] is True
+    # Saturday: Friday's short session (until 14:30)
+    assert G.decide({"asof": "2026-12-04", "built": "2026-12-04T13:00Z"}, utc("2026-12-05T10:00"), il=True)[0] is True
+
+
+def test_norm_name():
+    spec2 = importlib.util.spec_from_file_location("expo_build_il", Path(__file__).resolve().parents[1] / "tools" / "expo" / "build_il.py")
+    BI = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(BI)
+    assert BI.norm_name("מזרחי טפחות ע'ש") == BI.norm_name("מזרחי טפחות")
+    assert BI.norm_name('בזק 1 ש"ח') == BI.norm_name("בזק")
+    assert BI.norm_name('מליסרון מר 1 שח') == BI.norm_name("מליסרון")
+    assert BI.norm_name('דמרי מ"ר 1 ש"ח') == BI.norm_name("דמרי")
+    assert BI.norm_name("הבורסה לני\"ע") == BI.norm_name("הבורסה לניע")
