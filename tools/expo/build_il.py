@@ -111,7 +111,20 @@ def norm_name(s: str) -> str:
     s = re.sub(r"\d+(\.\d+)?\s*ש[\"'״׳]?ח", " ", s)                      # par value: 1 ש"ח, 0.01 שח
     s = re.sub(r"(^|\s)(מ[\"'״׳]?ר|מר|ע[\"'״׳]?ש|יה[\"'״׳]?ש|בע[\"'״׳]?מ|רגיל|סטוק|מניות רגילות|ד)(?=\s|$)", " ", s)
     s = re.sub(r"[\s\"'״׳`.\-–(),]", "", s)
-    return s
+    return re.sub(r"^\d+(?=\D)", "", s)                                   # series digit glued in front: 1שניב
+
+
+def prefix_match(n: str, table: dict) -> str | None:
+    """'דלק ייזום נכסים בע"מ' -> the TASE share 'דלק ייזום': the longest TASE name the given name starts with, or the
+    one TASE name that starts with the given name ('תיגבור' -> 'תיגבור קבוצה'). None when it is not unique."""
+    if len(n) < 3:
+        return None
+    a = [k for k in table if len(k) >= 3 and n.startswith(k)]
+    if a:
+        best = max(a, key=len)
+        return table[best] if sum(1 for k in a if len(k) == len(best)) == 1 else None
+    b = [k for k in table if k.startswith(n)]
+    return table[b[0]] if len(b) == 1 else None
 
 
 def tase_post(oid: int, page: int, s) -> dict:
@@ -402,8 +415,10 @@ def main():
     # 5. per-stock records
     sec, rows = {}, {}
     l1_of = lambda sub: L1.get(sectors.get(sub, {}).get("l1", ""), "X")
+    us_sec = B.load_json(US_MARKET, {}).get("SEC", {})
     for s in universe:
         sh, f0, p0 = shares.get(s, {}), fund.get(s, {}), px.get(s, {})
+        twin = us_sec.get(sh.get("sym") or "") if (not p0 and "roe" not in f0) else None
         sub = sh.get("sec") or ""
         code = l1_of(sub)
         th = [SUB[sub]] if sub in SUB else []
@@ -416,7 +431,7 @@ def main():
         if isin_of.get(s):
             rec["isin"] = isin_of[s]
         # market value: TASE's (index members) else shares x last close (Yahoo quotes in agorot: ILA)
-        mcap_ils = mv.get(s) * 1e6 if mv.get(s) else None
+        mcap_ils = mv.get(s) * 1e6 if mv.get(s) and not twin else None
         if mcap_ils is None and f0.get("so") and p0.get("px"):
             mcap_ils = f0["so"] * p0["px"] / (100 if (f0.get("cur") or "ILA") == "ILA" else 1)
         if mcap_ils:
@@ -440,9 +455,21 @@ def main():
         fd = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in fd.items() if v is not None}
         if fd:
             rec["fd"] = fd
+        if twin and (twin.get("mc") or twin.get("fd")):
+            # a dual-listed company that Yahoo does not quote in Tel Aviv (Palo Alto since its TASE listing): the data
+            # of its US listing (same company; returns in dollars, beta vs SPY)
+            rec.update({k: twin[k] for k in ("mc", "pe", "dy") if twin.get(k) is not None})
+            if twin.get("mc"):
+                rec["mcil"] = round(twin["mc"] * usdils, 2)
+            fd = {**{k: v for k, v in (twin.get("fd") or {}).items() if k != "beta"}, **fd}
+            fd.pop("beta", None)
+            rec["fd"] = fd
+            rec["c"] = twin.get("c") or rec["c"]
+            rec["fa"] = twin.get("fa") or rec.get("fa")
+            rec["twin"] = sh.get("sym")
         if not rec.get("mc"):
             rec["nd"] = 1
-        rec["src"] = ("הבורסה (שווי, משקל במדד) · " if s in mv else "") + \
+        rec["src"] = (f"נתוני החברה מהמסחר שלה בארה\"ב ({sh.get('sym')}) · " if rec.get("twin") else "") + ("הבורסה (משקל במדד) · " if s in mv else "") + \
             (f"Yahoo Finance: נתונים פיננסיים {dmy(f0['at'])}" if rec.get("fa") else "Yahoo Finance: אין נתונים פיננסיים") + \
             (f", מחיר {dmy(p0.get('d'))}" if p0 else "")
         sec[s] = rec
@@ -471,7 +498,6 @@ def main():
         if v.get("isin"):
             ids[v["isin"]] = s
     issuers = B.load_json(ISSUERS, {}).get("issuers", {})
-    us_sec = B.load_json(US_MARKET, {}).get("SEC", {})
     unk = []
     for hld in B.load_json(HOLD, {}).get("holdings", []):
         n, i = hld.get("n"), hld.get("i")
@@ -482,11 +508,20 @@ def main():
             y = issuers[i]["y"]
             key = y if (y in sec or y in us_sec or not y.endswith(".TA")) else None
         if key is None and hld.get("k") == "stock":
-            key = nnames.get(norm_name(n))
+            key = nnames.get(norm_name(n)) or prefix_match(norm_name(n), nnames)
         if key:
             names[n] = key
         elif hld.get("k") in ("stock", "etf"):
             unk.append(n)
+    # foreign shares the funds hold that the US side has no data on (Rockhopper, RKH.L): a minimal record, so they
+    # count as foreign holdings instead of unresolved
+    xsec = {}
+    for n, k in names.items():
+        if k in sec or k in IDX or k in us_sec or k == "BOND" or k.endswith(".TA") or k in IDX_ISSUER.values():
+            continue
+        iss = next((issuers[h["i"]] for h in B.load_json(HOLD, {}).get("holdings", []) if h.get("n") == n and h.get("i") in issuers), {})
+        xsec[k] = {"n": iss.get("en") or iss.get("he") or n, "s": "FOR", "c": 'חו"ל', "th": ["il_foreign"], "nd": 1,
+                   "src": "מניה זרה שאין עליה נתונים בדשבורד"}
     log(f"names: {len(names)} from Forte's holdings lists, {len(nnames)} TASE names; unresolved stock/ETF names {len(unk)}: {unk[:12]}")
 
     # 7. coverage, write
@@ -504,7 +539,7 @@ def main():
            "v": 1, "asof": asof, "built": built, "ok": ok, "sources": sources, "usdils": round(usdils, 4), "fcov": fcov,
            "nfund": sum(1 for v in sec.values() if v.get("fa")), "bench": BENCH, "SS_SECT": ss,
            "SECT": {v: k for k, v in L1.items()}, "THEMES": THEMES, "JKP": jkp_block(), "IDX": idx,
-           "NAMES": dict(sorted(names.items())), "NNAMES": nnames, "IDS": ids, "SEC": sec}
+           "NAMES": dict(sorted(names.items())), "NNAMES": nnames, "IDS": ids, "XSEC": xsec, "SEC": sec}
     B.write(OUT, out)
     B.write(FUND, {"_comment": "Cache of tools/expo/build_il.py: Yahoo fundamentals per TASE share (items), last prices (px).",
                    "items": dict(sorted(fund.items())), "px": px, "usdils": usdils})
