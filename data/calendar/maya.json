@@ -1,5 +1,5 @@
 {
-"asof": "2026-11-30T21:51+00:00",
+"asof": "2026-12-01T05:59+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -4962,90 +4962,6 @@
 ]
 },
 {
-"id": "גוטו-2026-11-30",
-"ticker": "גוטו",
-"market": "IL",
-"date": "2026-11-30",
-"session": "TBD",
-"period": "Q3 2026",
-"status": "confirmed",
-"release": {
-"text": "שעת הפרסום לא צוינה במאיה"
-},
-"call": {
-"time": null,
-"tz": null,
-"confirmed": true,
-"note": "שיחת משקיעים ביום חמישי 3.12, 10:30 שעון ישראל",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"maya": 1939,
-"sources": [
-{
-"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
-"url": "https://maya.tase.co.il/he/reports/1779545"
-}
-]
-},
-{
-"id": "הכשרת הישוב-2026-11-30",
-"ticker": "הכשרת הישוב",
-"market": "IL",
-"date": "2026-11-30",
-"session": "TBD",
-"period": "Q3 2026",
-"status": "confirmed",
-"release": {
-"text": "שעת הפרסום לא צוינה במאיה"
-},
-"call": {
-"time": null,
-"tz": null,
-"confirmed": true,
-"note": "שיחת משקיעים ביום חמישי 3.12, 11:00 שעון ישראל",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"maya": 612,
-"sources": [
-{
-"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
-"url": "https://maya.tase.co.il/he/reports/1781052"
-}
-]
-},
-{
-"id": "ישראייר גרופ-2026-11-30",
-"ticker": "ישראייר גרופ",
-"market": "IL",
-"date": "2026-11-30",
-"session": "TBD",
-"period": "Q3 2026",
-"status": "confirmed",
-"release": {
-"text": "שעת הפרסום לא צוינה במאיה"
-},
-"call": {
-"time": null,
-"tz": null,
-"confirmed": true,
-"note": "שיחת משקיעים ביום שלישי 1.12, 10:30 שעון ישראל",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"maya": 1238,
-"sources": [
-{
-"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
-"url": "https://maya.tase.co.il/he/reports/1777384"
-}
-]
-},
-{
 "id": "כלל עסקי ביטוח-2026-11-30",
 "ticker": "כלל עסקי ביטוח",
 "market": "IL",
@@ -5382,6 +5298,34 @@
 ]
 },
 {
+"id": "ישראייר גרופ-2026-12-01",
+"ticker": "ישראייר גרופ",
+"market": "IL",
+"date": "2026-12-01",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "10:30",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 1238,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1777384"
+}
+]
+},
+{
 "id": "אלומיי קפיטל-2026-12-02",
 "ticker": "אלומיי קפיטל",
 "market": "IL",
@@ -5466,6 +5410,62 @@
 ]
 },
 {
+"id": "גוטו-2026-12-03",
+"ticker": "גוטו",
+"market": "IL",
+"date": "2026-12-03",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "10:30",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 1939,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1779545"
+}
+]
+},
+{
+"id": "הכשרת הישוב-2026-12-03",
+"ticker": "הכשרת הישוב",
+"market": "IL",
+"date": "2026-12-03",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "11:00",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 612,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1781052"
+}
+]
+},
+{
 "id": "ויליפוד אינטרנש-2026-12-09",
 "ticker": "ויליפוד אינטרנש",
 "market": "IL",
@@ -5531,6 +5531,78 @@
 "country": "IL",
 "exchange": "TASE"
 },
+"אלקטרה צריכה": {
+"name": "אלקטרה צריכה",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"דמרי": {
+"name": "דמרי",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"סולאיר": {
+"name": "סולאיר",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"מודיעין יהש": {
+"name": "מודיעין יהש",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"אלומיי קפיטל": {
+"name": "אלומיי קפיטל",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"גוטו": {
+"name": "גוטו",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"הכשרת הישוב": {
+"name": "הכשרת הישוב",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"ויליפוד אינטרנש": {
+"name": "ויליפוד אינטרנש",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"איסתא": {
+"name": "איסתא",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
 "אקסל": {
 "name": "אקסל",
 "tags": [
@@ -5547,24 +5619,8 @@
 "country": "IL",
 "exchange": "TASE"
 },
-"גוטו": {
-"name": "גוטו",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
 "אלומה": {
 "name": "אלומה",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"הכשרת הישוב": {
-"name": "הכשרת הישוב",
 "tags": [
 "TASE"
 ],
@@ -5661,62 +5717,6 @@
 },
 "מיטרוניקס": {
 "name": "מיטרוניקס",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"דמרי": {
-"name": "דמרי",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"אלקטרה צריכה": {
-"name": "אלקטרה צריכה",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"סולאיר": {
-"name": "סולאיר",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"אלומיי קפיטל": {
-"name": "אלומיי קפיטל",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"מודיעין יהש": {
-"name": "מודיעין יהש",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"ויליפוד אינטרנש": {
-"name": "ויליפוד אינטרנש",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"איסתא": {
-"name": "איסתא",
 "tags": [
 "TASE"
 ],
