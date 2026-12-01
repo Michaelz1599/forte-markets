@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-01T10:23+00:00",
+"asof": "2026-12-01T21:49+00:00",
 "events": [
 {
 "id": "KOF-2026-10-26",
@@ -25149,7 +25149,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 223845564000.0,
+"mcap": 242437521000.0,
 "name": "CrowdStrike Holdings, Inc.",
 "sources": [
 {
@@ -25187,7 +25187,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 56762393000.0,
+"mcap": 59271303000.0,
 "name": "Hewlett Packard Enterprise Company",
 "sources": [
 {
@@ -25225,7 +25225,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50761290000.0,
+"mcap": 51099603000.0,
 "name": "Agilent Technologies, Inc.",
 "sources": [
 {
@@ -25263,7 +25263,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 39306867000.0,
+"mcap": 42748617000.0,
 "name": "Zscaler, Inc.",
 "sources": [
 {
@@ -25275,44 +25275,6 @@
 "period": "רבעון נוכחי",
 "eps": 0.12,
 "epsN": 12.0,
-"source": "Nasdaq (Zacks)",
-"quality": "normal"
-}
-},
-{
-"id": "ZM-2026-11-23",
-"ticker": "ZM",
-"market": "US",
-"date": "2026-11-23",
-"session": "TBD",
-"period": "Oct/2026",
-"status": "listed",
-"release": {
-"text": "שעה לא צוינה",
-"tz": "America/New_York"
-},
-"call": {
-"time": null,
-"tz": "America/New_York",
-"confirmed": false,
-"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"nasdaq": true,
-"mcap": 25900695600.0,
-"name": "Zoom Communications, Inc.",
-"sources": [
-{
-"label": "Nasdaq · Earnings Calendar",
-"url": "https://www.nasdaq.com/market-activity/earnings"
-}
-],
-"consensus": {
-"period": "רבעון נוכחי",
-"eps": 1.0,
-"epsN": 8.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
@@ -25339,7 +25301,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 25740972000.0,
+"mcap": 26599006200.0,
 "name": "Symbotic Inc.",
 "sources": [
 {
@@ -25351,6 +25313,44 @@
 "period": "רבעון נוכחי",
 "eps": 0.08,
 "epsN": 5.0,
+"source": "Nasdaq (Zacks)",
+"quality": "normal"
+}
+},
+{
+"id": "ZM-2026-11-23",
+"ticker": "ZM",
+"market": "US",
+"date": "2026-11-23",
+"session": "TBD",
+"period": "Oct/2026",
+"status": "listed",
+"release": {
+"text": "שעה לא צוינה",
+"tz": "America/New_York"
+},
+"call": {
+"time": null,
+"tz": "America/New_York",
+"confirmed": false,
+"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
+"webcast": null,
+"dial": null
+},
+"links": {},
+"nasdaq": true,
+"mcap": 25480794100.0,
+"name": "Zoom Communications, Inc.",
+"sources": [
+{
+"label": "Nasdaq · Earnings Calendar",
+"url": "https://www.nasdaq.com/market-activity/earnings"
+}
+],
+"consensus": {
+"period": "רבעון נוכחי",
+"eps": 1.0,
+"epsN": 8.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
@@ -25377,7 +25377,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 17024360400.0,
+"mcap": 16802510800.0,
 "name": "Jacobs Solutions Inc.",
 "sources": [
 {
@@ -25415,7 +25415,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 201527214000.0,
+"mcap": 208800907000.0,
 "name": "Dell Technologies Inc.",
 "sources": [
 {
@@ -25453,7 +25453,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 167006044000.0,
+"mcap": 169356673000.0,
 "name": "Analog Devices, Inc.",
 "sources": [
 {
@@ -25491,7 +25491,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 122042548000.0,
+"mcap": 121185526000.0,
 "name": "Medtronic plc",
 "sources": [
 {
@@ -25529,7 +25529,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 52391039000.0,
+"mcap": 50244481000.0,
 "name": "Autodesk, Inc.",
 "sources": [
 {
@@ -25567,7 +25567,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 43299340000.0,
+"mcap": 42268799000.0,
 "name": "Workday, Inc.",
 "sources": [
 {
@@ -25605,7 +25605,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 28992579600.0,
+"mcap": 27648911400.0,
 "name": "HP Inc.",
 "sources": [
 {
@@ -25643,7 +25643,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 27614625800.0,
+"mcap": 27387803600.0,
 "name": "Dollar Tree, Inc.",
 "sources": [
 {
@@ -25681,7 +25681,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 21849432100.0,
+"mcap": 21549520900.0,
 "name": "Best Buy Co., Inc.",
 "sources": [
 {
@@ -25719,7 +25719,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 15826540500.0,
+"mcap": 15039278100.0,
 "name": "Burlington Stores, Inc.",
 "sources": [
 {
@@ -25731,44 +25731,6 @@
 "period": "רבעון נוכחי",
 "eps": 1.67,
 "epsN": 7.0,
-"source": "Nasdaq (Zacks)",
-"quality": "normal"
-}
-},
-{
-"id": "DKS-2026-11-24",
-"ticker": "DKS",
-"market": "US",
-"date": "2026-11-24",
-"session": "TBD",
-"period": "Oct/2026",
-"status": "listed",
-"release": {
-"text": "שעה לא צוינה",
-"tz": "America/New_York"
-},
-"call": {
-"time": null,
-"tz": "America/New_York",
-"confirmed": false,
-"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"nasdaq": true,
-"mcap": 14620415000.0,
-"name": "Dick's Sporting Goods Inc",
-"sources": [
-{
-"label": "Nasdaq · Earnings Calendar",
-"url": "https://www.nasdaq.com/market-activity/earnings"
-}
-],
-"consensus": {
-"period": "רבעון נוכחי",
-"eps": 1.38,
-"epsN": 8.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
@@ -25795,7 +25757,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13567848400.0,
+"mcap": 13952873500.0,
 "name": "The J.M. Smucker Company",
 "sources": [
 {
@@ -25807,6 +25769,44 @@
 "period": "רבעון נוכחי",
 "eps": 2.57,
 "epsN": 5.0,
+"source": "Nasdaq (Zacks)",
+"quality": "normal"
+}
+},
+{
+"id": "DKS-2026-11-24",
+"ticker": "DKS",
+"market": "US",
+"date": "2026-11-24",
+"session": "TBD",
+"period": "Oct/2026",
+"status": "listed",
+"release": {
+"text": "שעה לא צוינה",
+"tz": "America/New_York"
+},
+"call": {
+"time": null,
+"tz": "America/New_York",
+"confirmed": false,
+"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
+"webcast": null,
+"dial": null
+},
+"links": {},
+"nasdaq": true,
+"mcap": 13387892700.0,
+"name": "Dick's Sporting Goods Inc",
+"sources": [
+{
+"label": "Nasdaq · Earnings Calendar",
+"url": "https://www.nasdaq.com/market-activity/earnings"
+}
+],
+"consensus": {
+"period": "רבעון נוכחי",
+"eps": 1.38,
+"epsN": 8.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
@@ -25833,7 +25833,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12682051600.0,
+"mcap": 12769325100.0,
 "name": "Nutanix, Inc.",
 "sources": [
 {
@@ -25871,7 +25871,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 176399729000.0,
+"mcap": 177672356000.0,
 "name": "Deere & Company",
 "sources": [
 {
@@ -25909,7 +25909,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12137748500.0,
+"mcap": 12127976400.0,
 "name": "Li Auto Inc.",
 "sources": [
 {
@@ -25930,11 +25930,11 @@
 "ticker": "RBRK",
 "market": "US",
 "date": "2026-11-30",
-"session": "AMC",
+"session": "TBD",
 "period": "Oct/2026",
 "status": "listed",
 "release": {
-"text": "after market close",
+"text": "שעה לא צוינה",
 "tz": "America/New_York"
 },
 "call": {
@@ -25947,7 +25947,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 23402598400.0,
+"mcap": 24198645800.0,
 "name": "Rubrik, Inc.",
 "sources": [
 {
@@ -25985,7 +25985,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 186154795000.0,
+"mcap": 186097746000.0,
 "name": "BHP Group Limited",
 "sources": [
 {
@@ -26016,7 +26016,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 123239522000.0,
+"mcap": 127089115000.0,
 "name": "Marvell Technology, Inc.",
 "sources": [
 {
@@ -26054,7 +26054,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 36268351000.0,
+"mcap": 37796286000.0,
 "name": "Okta, Inc.",
 "sources": [
 {
@@ -26092,7 +26092,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 33915670500.0,
+"mcap": 33234096100.0,
 "name": "NetApp, Inc.",
 "sources": [
 {
@@ -26130,7 +26130,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 30755749900.0,
+"mcap": 29597777900.0,
 "name": "Copart, Inc.",
 "sources": [
 {
@@ -26168,7 +26168,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 25787695100.0,
+"mcap": 26413619200.0,
 "name": "MongoDB, Inc.",
 "sources": [
 {
@@ -26206,7 +26206,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 25622706200.0,
+"mcap": 25969043500.0,
 "name": "Trip.com Group Limited",
 "sources": [
 {
@@ -26244,7 +26244,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 21721604100.0,
+"mcap": 22635049000.0,
 "name": "Credo Technology Group Holding Ltd",
 "sources": [
 {
@@ -26282,7 +26282,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 163126837000.0,
+"mcap": 159299879000.0,
 "name": "Salesforce, Inc.",
 "sources": [
 {
@@ -26320,7 +26320,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 109923140000.0,
+"mcap": 110520353000.0,
 "name": "Bank Of Montreal",
 "sources": [
 {
@@ -26358,7 +26358,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 103647707000.0,
+"mcap": 103839236000.0,
 "name": "Bank of Nova Scotia (The)",
 "sources": [
 {
@@ -26396,7 +26396,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 97475109000.0,
+"mcap": 102738887000.0,
 "name": "Snowflake Inc.",
 "sources": [
 {
@@ -26434,7 +26434,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 11844325400.0,
+"mcap": 11894700000.0,
 "name": "Five Below, Inc.",
 "sources": [
 {
@@ -26444,7 +26444,7 @@
 ],
 "consensus": {
 "period": "רבעון נוכחי",
-"eps": 1.17,
+"eps": 1.18,
 "epsN": 8.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
@@ -26472,7 +26472,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 11644750800.0,
+"mcap": 11701953500.0,
 "name": "Netskope, Inc.",
 "sources": [
 {
@@ -26510,7 +26510,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 259920085000.0,
+"mcap": 260498407000.0,
 "name": "Royal Bank Of Canada",
 "sources": [
 {
@@ -26548,7 +26548,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 190215324000.0,
+"mcap": 189472113000.0,
 "name": "Toronto Dominion Bank (The)",
 "sources": [
 {
@@ -26586,7 +26586,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 93970145000.0,
+"mcap": 94658888000.0,
 "name": "Canadian Imperial Bank of Commerce",
 "sources": [
 {
@@ -26624,7 +26624,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 43974443000.0,
+"mcap": 42881561000.0,
 "name": "Veeva Systems Inc.",
 "sources": [
 {
@@ -26662,7 +26662,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 40963232000.0,
+"mcap": 39604879000.0,
 "name": "Kroger Company (The)",
 "sources": [
 {
@@ -26700,7 +26700,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 30630434800.0,
+"mcap": 30438498300.0,
 "name": "Dollar General Corporation",
 "sources": [
 {
@@ -26738,7 +26738,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 27471675400.0,
+"mcap": 27783376900.0,
 "name": "Ulta Beauty, Inc.",
 "sources": [
 {
@@ -26776,7 +26776,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 23494481900.0,
+"mcap": 23705298900.0,
 "name": "Samsara Inc.",
 "sources": [
 {
@@ -26814,7 +26814,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 15084897300.0,
+"mcap": 14456904700.0,
 "name": "DocuSign, Inc.",
 "sources": [
 {
@@ -26852,7 +26852,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13839346700.0,
+"mcap": 13394247700.0,
 "name": "Brown Forman Corporation",
 "sources": [
 {
@@ -26883,7 +26883,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13839346700.0,
+"mcap": 13394247700.0,
 "name": "Brown Forman Corporation",
 "sources": [
 {
@@ -26895,44 +26895,6 @@
 "period": "רבעון נוכחי",
 "eps": 0.46,
 "epsN": 4.0,
-"source": "Nasdaq (Zacks)",
-"quality": "normal"
-}
-},
-{
-"id": "HRL-2026-12-03",
-"ticker": "HRL",
-"market": "US",
-"date": "2026-12-03",
-"session": "BMO",
-"period": "Oct/2026",
-"status": "listed",
-"release": {
-"text": "before market open",
-"tz": "America/New_York"
-},
-"call": {
-"time": null,
-"tz": "America/New_York",
-"confirmed": false,
-"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"nasdaq": true,
-"mcap": 12503969800.0,
-"name": "Hormel Foods Corporation",
-"sources": [
-{
-"label": "Nasdaq · Earnings Calendar",
-"url": "https://www.nasdaq.com/market-activity/earnings"
-}
-],
-"consensus": {
-"period": "רבעון נוכחי",
-"eps": 0.38,
-"epsN": 5.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
@@ -26959,7 +26921,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12453347300.0,
+"mcap": 12359147500.0,
 "name": "Guidewire Software, Inc.",
 "sources": [
 {
@@ -26971,6 +26933,44 @@
 "period": "רבעון נוכחי",
 "eps": 0.36,
 "epsN": 7.0,
+"source": "Nasdaq (Zacks)",
+"quality": "normal"
+}
+},
+{
+"id": "HRL-2026-12-03",
+"ticker": "HRL",
+"market": "US",
+"date": "2026-12-03",
+"session": "BMO",
+"period": "Oct/2026",
+"status": "listed",
+"release": {
+"text": "before market open",
+"tz": "America/New_York"
+},
+"call": {
+"time": null,
+"tz": "America/New_York",
+"confirmed": false,
+"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
+"webcast": null,
+"dial": null
+},
+"links": {},
+"nasdaq": true,
+"mcap": 12256312300.0,
+"name": "Hormel Foods Corporation",
+"sources": [
+{
+"label": "Nasdaq · Earnings Calendar",
+"url": "https://www.nasdaq.com/market-activity/earnings"
+}
+],
+"consensus": {
+"period": "רבעון נוכחי",
+"eps": 0.38,
+"epsN": 5.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
@@ -26997,7 +26997,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 11842871300.0,
+"mcap": 11565245400.0,
 "name": "The Cooper Companies, Inc.",
 "sources": [
 {
@@ -27035,7 +27035,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 14242240500.0,
+"mcap": 13815600100.0,
 "name": "Toll Brothers, Inc.",
 "sources": [
 {
@@ -27045,7 +27045,7 @@
 ],
 "consensus": {
 "period": "רבעון נוכחי",
-"eps": 4.89,
+"eps": 4.88,
 "epsN": 7.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
@@ -27073,7 +27073,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 80500810000.0,
+"mcap": 81903583000.0,
 "name": "Synopsys, Inc.",
 "sources": [
 {
@@ -27111,7 +27111,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 54708044000.0,
+"mcap": 52567818000.0,
 "name": "AutoZone, Inc.",
 "sources": [
 {
@@ -27149,7 +27149,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 31400284200.0,
+"mcap": 32695140400.0,
 "name": "Sunbelt Rentals Holdings, Inc.",
 "sources": [
 {
@@ -27187,7 +27187,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 26427258900.0,
+"mcap": 25394221100.0,
 "name": "Caseys General Stores, Inc.",
 "sources": [
 {
@@ -27225,7 +27225,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13427842000.0,
+"mcap": 13650497500.0,
 "name": "SailPoint, Inc.",
 "sources": [
 {
@@ -27263,7 +27263,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13288556500.0,
+"mcap": 12900089900.0,
 "name": "GameStop Corporation",
 "sources": [
 {
@@ -27301,7 +27301,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 11405214700.0,
+"mcap": 10671336400.0,
 "name": "lululemon athletica inc.",
 "sources": [
 {
@@ -27339,7 +27339,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 1490995510000.0,
+"mcap": 1548088120000.0,
 "name": "Broadcom Inc.",
 "sources": [
 {
@@ -27377,7 +27377,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 91380269000.0,
+"mcap": 88126554000.0,
 "name": "Adobe Inc.",
 "sources": [
 {
@@ -27415,7 +27415,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 486471827000.0,
+"mcap": 478460051000.0,
 "name": "Costco Wholesale Corporation",
 "sources": [
 {
@@ -27453,7 +27453,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 36385231000.0,
+"mcap": 39197295000.0,
 "name": "Ciena Corporation",
 "sources": [
 {
@@ -27491,7 +27491,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 323932848000.0,
+"mcap": 333941408000.0,
 "name": "Oracle Corporation",
 "sources": [
 {
@@ -27529,7 +27529,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 20480831500.0,
+"mcap": 19574431700.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27567,7 +27567,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 20480831500.0,
+"mcap": 19574431700.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27598,7 +27598,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18056063000.0,
+"mcap": 18101180400.0,
 "name": "Nordson Corporation",
 "sources": [
 {
@@ -27636,7 +27636,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 24292706300.0,
+"mcap": 25325541400.0,
 "name": "Jabil Inc.",
 "sources": [
 {
@@ -27674,7 +27674,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10072183800.0,
+"mcap": 10039997400.0,
 "name": "Toro Company (The)",
 "sources": [
 {
@@ -27712,7 +27712,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 732831940000.0,
+"mcap": 782117830000.0,
 "name": "Micron Technology, Inc.",
 "sources": [
 {
@@ -27750,7 +27750,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 161723924000.0,
+"mcap": 159390089000.0,
 "name": "Accenture plc",
 "sources": [
 {
@@ -27788,7 +27788,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 90763428000.0,
+"mcap": 89659556000.0,
 "name": "Cintas Corporation",
 "sources": [
 {
@@ -27826,7 +27826,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 55431725000.0,
+"mcap": 53872153000.0,
 "name": "Nike, Inc.",
 "sources": [
 {
@@ -27864,7 +27864,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 47921418000.0,
+"mcap": 47823585000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27902,7 +27902,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 47921418000.0,
+"mcap": 47823585000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27933,7 +27933,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 19168534500.0,
+"mcap": 18387890200.0,
 "name": "General Mills, Inc.",
 "sources": [
 {
@@ -27971,7 +27971,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12454103000.0,
+"mcap": 12646691800.0,
 "name": "Korea Electric Power Corporation",
 "sources": [
 {
@@ -28009,7 +28009,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 11396400100.0,
+"mcap": 11333619700.0,
 "name": "FactSet Research Systems Inc.",
 "sources": [
 {
@@ -28047,7 +28047,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 42051973000.0,
+"mcap": 41044550000.0,
 "name": "Paychex, Inc.",
 "sources": [
 {
@@ -28085,7 +28085,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 37850776000.0,
+"mcap": 38509634000.0,
 "name": "Carnival Corporation Ltd.",
 "sources": [
 {
@@ -28123,7 +28123,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 27523221500.0,
+"mcap": 27636363300.0,
 "name": "Darden Restaurants, Inc.",
 "sources": [
 {

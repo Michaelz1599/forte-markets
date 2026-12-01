@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-01T10:23+00:00",
+"asof": "2026-12-01T21:50+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5520,6 +5520,34 @@
 "url": "https://maya.tase.co.il/he/reports/1785327"
 }
 ]
+},
+{
+"id": "פרופדו-2026-12-22",
+"ticker": "פרופדו",
+"market": "IL",
+"date": "2026-12-22",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "14:00",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 2389,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1785959"
+}
+]
 }
 ],
 "profiles": {
@@ -5597,6 +5625,14 @@
 },
 "איסתא": {
 "name": "איסתא",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"פרופדו": {
+"name": "פרופדו",
 "tags": [
 "TASE"
 ],
