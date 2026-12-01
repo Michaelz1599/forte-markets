@@ -2,9 +2,9 @@
  "_comment": "News of the week for the marketing team (חדשות השבוע): talking points on Israeli (il) and US (us) companies. current = THIS week (Sunday to Saturday, Israel time; label like '15–21.11.2026', across months '29.11–5.12.2026'), partial true while the week runs: opened every Sunday morning by the weekly marketing task (weekend news and what the week holds) and refreshed every morning by the daily marketing task (the news so far, and what is still ahead). hist = summaries of closed weeks, newest first (up to 26, partial false): the Sunday task writes the final summary of the week that ended. A point: title, text (2-3 sentences with numbers), why (one line to say to an investor), keys (issuer keys in issuers.json, shown as clickable chips), src [{t, u}] (u may be '#calendar' for the dashboard's own earnings calendar). The coming days' reports and macro releases are added automatically by the pipeline (payload 'upcoming').",
  "current": {
   "week": "29.11–5.12.2026",
-  "asof": "2026-12-01T07:56+02:00",
+  "asof": "2026-12-01T12:17+02:00",
   "partial": true,
-  "headline": "המגעים לאחדות נתקעו: איזנקוט הודיע ב-30.11 שהמגעים עם הליכוד במבוי סתום ומנסה להשלים ממשלה עם יהדות התורה לפני שהמנדט פוקע ב-6.12; בתל אביב כלל הציגה את הרווח הרבעוני הגבוה בענף ובזן צנחה 9%, ובארה\"ב אלפבית הובילה ריבאונד ב-AI, הואנג מופיע היום בקונגרס ודוח התעסוקה (4.12) הוא המבחן האחרון לפני החלטת הפד ב-9.12.",
+  "headline": "המגעים לאחדות נתקעו: איזנקוט הודיע ב-30.11 שהמגעים עם הליכוד במבוי סתום ומנסה להשלים ממשלה עם יהדות התורה לפני שהמנדט פוקע ב-6.12; בתל אביב כלל הציגה את הרווח הרבעוני הגבוה בענף ובזן צנחה 9%, ובארה\"ב אלפבית הובילה ריבאונד ב-AI, שמועה על פריצת הצפנה בידי AI הזניקה את מניות הסייבר, הואנג מופיע היום בקונגרס ודוח התעסוקה (4.12) הוא המבחן האחרון לפני החלטת הפד ב-9.12.",
   "il": [
    {
     "title": "איזנקוט: המגעים עם הליכוד הגיעו למבוי סתום, והוא מנסה להשלים ממשלה עם יהדות התורה לפני שהמנדט פוקע ב-6.12",
@@ -135,6 +135,29 @@
     ]
    },
    {
+    "title": "בהלת ההצפנה: שמועה שמעבדת AI פרצה את RSA הזניקה את מניות הסייבר, Anthropic פרסמה ממצא על הצפנה פוסט-קוונטית ו-OpenAI הגבילה מחקר",
+    "text": "ב-29.11 התפשטו ברשת X שמועות שמעבדת AI פרצה את הצפנת RSA-2048, ואילון מאסק כתב ששמע על כך מכמה אנשים, בלי ראיות. ב-30.11 פרסמה Anthropic, לפי Reuters, ממצא מתמטי של מודלים שלה שטרם שוחררו, שמפחית את הביטחון לטווח ארוך בשניים מתקני ההצפנה הפוסט-קוונטית, אך הדגישה שאין לו השלכה מעשית על מערכות קיימות; לפי The Information, OpenAI הורתה לחוקריה להפסיק להשתמש ב-AI למחקר שעלול לפרוץ הצפנה. מניית פאלו אלטו זינקה 10.1% (11.1% בת\"א), ולפי Yahoo Finance גם Cloudflare ו-Zscaler עלו בחדות במהלך המסחר.",
+    "why": "אין שום ראיה ש-RSA נפרצה, ומומחים רואים בממצא של Anthropic תוצאה תיאורטית; השוק מתמחר את הפרשה כביקוש עתידי למעבר להצפנה חדשה ולכן כחדשות טובות לחברות הסייבר, אבל עליות שנשענות על שמועות נוטות להיות תנודתיות.",
+    "keys": [
+     "PANW",
+     "idx_cyber"
+    ],
+    "src": [
+     {
+      "t": "Reuters (Lufkin Daily News, הממצא של Anthropic)",
+      "u": "https://lufkindailynews.com/news_reuters/business/anthropic-says-mathematical-find-raises-questions-about-some-forms-of-post-quantum-encryption/article_4da75297-1a77-5bb7-b38b-3cbd8ea00d17.html"
+     },
+     {
+      "t": "Yahoo Finance (פאלו אלטו ושמועות ההצפנה)",
+      "u": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-soars-10-ai-160219595.html"
+     },
+     {
+      "t": "Investing.com (OpenAI מגבילה מחקר הצפנה)",
+      "u": "https://il.investing.com/news/stock-market-news/article-93CH-1045232"
+     }
+    ]
+   },
+   {
     "title": "ריבאונד ב-AI אחרי נובמבר הגרוע מאז מרץ: אלפבית +7.4%, מורגן סטנלי מעדיפה את ברודקום על אנבידיה, והערב מדווחות מארוול וקרדו",
     "text": "ב-30.11 הובילה אלפבית, עם זינוק של 7.4%, את ההתאוששות במניות ה-AI, ברודקום עלתה 3.8% אחרי שמורגן סטנלי בחרה בה כמניית השבבים המועדפת (מחיר יעד 505 דולר) במקום אנבידיה, ומדד השבבים עלה 2.7%; ובכל זאת, בנובמבר כולו ירדו ה-S&P 500 ב-3.1% ונאסד\"ק ב-3.8%, הירידה החודשית החדה מאז מרץ. הערב (1.12) מדווחות מארוול וקרדו, שירדו בנובמבר בכ-28% ובכ-23%, ומחר (2.12) סיילספורס וסנופלייק, שיראו אם לקוחות הענן ממשיכים להגדיל את ההוצאה על תוכנה ו-AI.",
     "why": "אחרי הירידות בנובמבר הציפיות מהחברות האלה נמוכות יותר, כך שתחזית טובה עשויה להפתיע לטובה, אבל כל סימן להאטה בהשקעות ה-AI עלול לחדש את המכירות במגזר.",
@@ -181,22 +204,6 @@
      {
       "t": "גלובס (המסחר בת\"א, 27.11)",
       "u": "https://www.globes.co.il/news/article.aspx?did=1001565247"
-     }
-    ]
-   },
-   {
-    "title": "ה-WSJ: טסלה ו-SpaceX קרובות להסכם מיזוג במניות, אולי עוד לפני אסיפת בעלי המניות של טסלה ביום חמישי",
-    "text": "לפי ה-WSJ (29.11), שתי החברות של מאסק קרובות לעסקת מיזוג במניות שעשויה להיחתם לפני סוף השנה, ולפי Yahoo Finance חלק מהמעורבים קיוו להסכם עוד לפני אסיפת בעלי המניות של טסלה ב-3.12. יחס ההחלפה עדיין פתוח, ואנליסטים מניחים פרמיה של 20%–35% למחזיקי טסלה; מניית טסלה עלתה ב-30.11 ב-3.4% וכמעט 20% בשבוע.",
-    "why": "בעסקת מניות, יחס ההחלפה יקבע אם מחזיקי טסלה ירוויחו, והאישור מחייב רוב מכלל המניות; עד שיוכרז הסכם מדובר בדיווחים בלבד.",
-    "keys": [],
-    "src": [
-     {
-      "t": "AFP (Dawn, לפי ה-WSJ)",
-      "u": "https://www.dawn.com/news/2048236/spacex-tesla-near-merger-deal-wall-street-journal"
-     },
-     {
-      "t": "Yahoo Finance (הפרמיה והאנליסטים)",
-      "u": "https://finance.yahoo.com/markets/stocks/article/tesla-stock-rises-spacex-shares-slip-as-merger-talks-advance-135950990.html"
      }
     ]
    },
