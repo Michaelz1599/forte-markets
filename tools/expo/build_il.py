@@ -357,6 +357,9 @@ def main():
             p = prev.get("IDX", {}).get(k)
             if p:
                 e.update({kk: p[kk] for kk in ("h", "asOf", "src", "ff") if kk in p}, stale=1)
+                for kk in p.get("h", {}):
+                    if prev.get("SEC", {}).get(kk, {}).get("isin"):
+                        isin_of[kk] = prev["SEC"][kk]["isin"]
             else:
                 e.update(h={}, asOf=None, stale=1, src="אין נתונים")
             log(f"index {k} ({oid}): FAILED {type(ex).__name__}: {str(ex)[:140]}")
@@ -416,9 +419,16 @@ def main():
     sec, rows = {}, {}
     l1_of = lambda sub: L1.get(sectors.get(sub, {}).get("l1", ""), "X")
     us_sec = B.load_json(US_MARKET, {}).get("SEC", {})
+    us_cusip = {x["cu"]: t for t, x in us_sec.items() if x.get("cu")}
+
+    def us_twin(s, sh):
+        # the US listing of a dual-listed share: by CUSIP inside the ISIN (TASE keeps 'CYBR' as Palo Alto's symbol), then by symbol
+        isin = isin_of.get(s) or ""
+        t = us_cusip.get(isin[2:11]) if isin.startswith("US") else None
+        return us_sec.get(t) if t else us_sec.get(sh.get("sym") or "") or us_sec.get(s.replace(".TA", ""))
     for s in universe:
         sh, f0, p0 = shares.get(s, {}), fund.get(s, {}), px.get(s, {})
-        twin = us_sec.get(sh.get("sym") or "") if (not p0 and "roe" not in f0) else None
+        twin = us_twin(s, sh) if (not p0 and "roe" not in f0) else None
         sub = sh.get("sec") or ""
         code = l1_of(sub)
         th = [SUB[sub]] if sub in SUB else []
@@ -466,10 +476,10 @@ def main():
             rec["fd"] = fd
             rec["c"] = twin.get("c") or rec["c"]
             rec["fa"] = twin.get("fa") or rec.get("fa")
-            rec["twin"] = sh.get("sym")
+            rec["twin"] = next((t for t, x in us_sec.items() if x is twin), sh.get("sym"))
         if not rec.get("mc"):
             rec["nd"] = 1
-        rec["src"] = (f"נתוני החברה מהמסחר שלה בארה\"ב ({sh.get('sym')}) · " if rec.get("twin") else "") + ("הבורסה (משקל במדד) · " if s in mv else "") + \
+        rec["src"] = (f"נתוני החברה מהמסחר שלה בארה\"ב ({rec['twin']}) · " if rec.get("twin") else "") + ("הבורסה (משקל במדד) · " if s in mv else "") + \
             (f"Yahoo Finance: נתונים פיננסיים {dmy(f0['at'])}" if rec.get("fa") else "Yahoo Finance: אין נתונים פיננסיים") + \
             (f", מחיר {dmy(p0.get('d'))}" if p0 else "")
         sec[s] = rec
