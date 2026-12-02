@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-01T21:50+00:00",
+"asof": "2026-12-02T00:20+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5551,30 +5551,6 @@
 }
 ],
 "profiles": {
-"ישראייר גרופ": {
-"name": "ישראייר גרופ",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"אלקטרה צריכה": {
-"name": "אלקטרה צריכה",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"דמרי": {
-"name": "דמרי",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
 "סולאיר": {
 "name": "סולאיר",
 "tags": [
@@ -5633,6 +5609,30 @@
 },
 "פרופדו": {
 "name": "פרופדו",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"ישראייר גרופ": {
+"name": "ישראייר גרופ",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"אלקטרה צריכה": {
+"name": "אלקטרה צריכה",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"דמרי": {
+"name": "דמרי",
 "tags": [
 "TASE"
 ],
