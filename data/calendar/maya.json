@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-02T21:49+00:00",
+"asof": "2026-12-03T00:20+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5551,30 +5551,6 @@
 }
 ],
 "profiles": {
-"סולאיר": {
-"name": "סולאיר",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"מודיעין יהש": {
-"name": "מודיעין יהש",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"אלומיי קפיטל": {
-"name": "אלומיי קפיטל",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
 "גוטו": {
 "name": "גוטו",
 "tags": [
@@ -5609,6 +5585,30 @@
 },
 "פרופדו": {
 "name": "פרופדו",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"סולאיר": {
+"name": "סולאיר",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"מודיעין יהש": {
+"name": "מודיעין יהש",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"אלומיי קפיטל": {
+"name": "אלומיי קפיטל",
 "tags": [
 "TASE"
 ],
