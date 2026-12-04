@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-03T21:49+00:00",
+"asof": "2026-12-04T00:20+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5551,22 +5551,6 @@
 }
 ],
 "profiles": {
-"גוטו": {
-"name": "גוטו",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"הכשרת הישוב": {
-"name": "הכשרת הישוב",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
 "ויליפוד אינטרנש": {
 "name": "ויליפוד אינטרנש",
 "tags": [
@@ -5585,6 +5569,22 @@
 },
 "פרופדו": {
 "name": "פרופדו",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"גוטו": {
+"name": "גוטו",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"הכשרת הישוב": {
+"name": "הכשרת הישוב",
 "tags": [
 "TASE"
 ],
