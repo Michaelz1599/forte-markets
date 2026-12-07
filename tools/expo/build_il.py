@@ -42,6 +42,9 @@ sys.path.insert(0, str(ROOT))
 _spec = importlib.util.spec_from_file_location("expo_build", ROOT / "tools" / "expo" / "build.py")
 B = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(B)
+_spec2 = importlib.util.spec_from_file_location("il_factors", ROOT / "tools" / "expo" / "il_factors.py")
+FX = importlib.util.module_from_spec(_spec2)
+_spec2.loader.exec_module(FX)
 
 OUT = ROOT / "data" / "expo" / "il.json"
 FUND = ROOT / "data" / "expo" / "fund_il.json"
@@ -84,6 +87,40 @@ THEMES = [["il_banks", "בנקים"], ["il_ins", "ביטוח"], ["il_finsvc", "�
           ["il_retail", "קמעונאות וצריכה"], ["il_food", "מזון"], ["il_telco", "תקשורת ומדיה"],
           ["il_services", "שירותים, תיירות ותעופה"], ["il_hold", "השקעה ואחזקות"], ["il_ind", "תעשייה וחומרים"],
           ["il_foreign", 'מניות חו"ל'], ["il_dual", "חברות דואליות (נסחרות גם בחו\"ל)"]]
+# investment themes of the Israeli view, on top of the sub-sector themes: [id, name, description, rule]. A rule takes TASE
+# sub-sectors, symbols, dual listing, and (for the foreign shares in a portfolio) the US data's themes.
+INV = [
+    ["it_housing", "שוק הדיור בישראל", "יזמות וקבלנות מגורים וחומרי בניין",
+     {"subs": ["בנייה"], "syms": ["ACKR.TA", "HAMAT.TA", "KLIL.TA", "SPEN.TA"]}],
+    ["it_demo", "צמיחה דמוגרפית", "נהנות מגידול האוכלוסייה: בנייה למגורים, יצרני מזון, רשתות מזון ויבואני מזון, יצרני חשמל",
+     {"subs": ["בנייה", "מזון"], "syms": ["SAE.TA", "RMLI.TA", "YHNF.TA", "VCTR.TA", "TTAM.TA", "MAXO.TA", "ECP.TA", "NTML.TA",
+                                          "WILC.TA", "WLFD.TA", "DIPL.TA", "OPCE.TA", "MSKE.TA"]}],
+    ["it_chips_ai", "שבבים ו-AI", 'מוליכים למחצה בת"א, ובתיק גם מניות חו"ל מתמות ה-AI',
+     {"subs": ["מוליכים למחצה"], "us": ["ai_chips", "ai_cloud", "ai_power", "ai_soft", "ai_edge"]}],
+    ["it_cyber", "סייבר", 'פאלו אלטו (סייברארק) ואלוט, ובתיק גם מניות סייבר בחו"ל', {"syms": ["PANW.TA", "ALLT.TA"], "us": ["cyber"]}],
+    ["it_defense", "ביטחון ותעופה", "ביטחוניות וספקיות לתעשיית התעופה",
+     {"subs": ["ביטחוניות"], "syms": ["BSEN.TA", "ASHO.TA", "TATT.TA"], "us": ["defense"]}],
+    ["it_gas", "גז טבעי ונפט", "שותפויות הגז והנפט ובעלות המאגרים", {"subs": ["חיפושי נפט וגז"]}],
+    ["it_green", "אנרגיה ירוקה", "ייצור חשמל מתחדש, אגירה וקלינטק", {"subs": ["אנרגיה מתחדשת", "קלינטק"]}],
+    ["it_savings", "שוק ההון והחיסכון", "ביטוח ופנסיה, בתי השקעות והבורסה – נהנים מגידול החיסכון",
+     {"subs": ["ביטוח"], "syms": ["TASE.TA", "MTAV.TA", "IBI.TA", "MRIN.TA", "MPP.TA", "ANLT.TA", "ALTF.TA", "MTRD.TA",
+                                  "ATRY.TA", "PSHM.TA", "IBIU.TA"]}],
+    ["it_consumer", "הצרכן הישראלי", "קמעונאות, מזון, אופנה, תקשורת ויבואני רכב",
+     {"subs": ["רשתות שיווק", "מזון", "אופנה והלבשה", "תקשורת ומדיה"], "syms": ["DLEA.TA", "UNMI.TA", "CRSM.TA", "HLMS.TA"]}],
+    ["it_tourism", "תיירות ותעופה", "מלונאות, תיירות וחברות תעופה", {"subs": ["מלונאות ותיירות"], "syms": ["ELAL.TA", "ISRG.TA"]}],
+    ["it_dollar", "חשיפה לדולר (יצואניות ודואליות)", 'רוב ההכנסות בחו"ל: דואליות, ביטחוניות, שבבים, פארמה ונדל"ן בחו"ל – רגישות לשער השקל',
+     {"subs": ["ביטחוניות", "מוליכים למחצה", "פארמה", 'נדל"ן מניב בחו"ל'], "syms": ["ICL.TA", "DELG.TA"], "dual": True}],
+]
+
+
+def inv_tags(sym: str, sub: str, dual: bool) -> list[str]:
+    out = []
+    for tid, _, _, r in INV:
+        if sub in r.get("subs", []) or sym in r.get("syms", []) or (dual and r.get("dual")):
+            out.append(tid)
+    return out
+
+
 SUB = {"בנקים": "il_banks", "ביטוח": "il_ins", "שרותים פיננסיים": "il_finsvc", "אשראי חוץ בנקאי": "il_nbfi",
        'נדל"ן מניב בישראל': "il_re_il", 'נדל"ן מניב בחו"ל': "il_re_abroad", "בנייה": "il_constr",
        "חיפושי נפט וגז": "il_gas", "אנרגיה": "il_fuel", "אנרגיה מתחדשת": "il_renew", "קלינטק": "il_renew",
@@ -220,6 +257,35 @@ def div_yield(close: pd.Series, div: pd.Series | None, last: pd.Timestamp) -> fl
     return round(y * 100, 2)
 
 
+def statements(tk) -> list[dict]:
+    """Annual statements, newest first: fiscal year end, revenue, net income to common, equity, total assets, total debt
+    (reporting currency). The factor returns after JKP's last month (il_factors.py) use them point in time."""
+    inc, bal = tk.income_stmt, tk.balance_sheet
+    cols = {}
+    pick = lambda df, keys, col: next((num(df.at[k, col]) for k in keys if df is not None and k in df.index and col in df.columns
+                                       and num(df.at[k, col]) is not None), None)
+    for df in (inc, bal):
+        if df is None or df.empty:
+            continue
+        for c in df.columns:
+            cols.setdefault(pd.Timestamp(c).date().isoformat(), c)
+    out = []
+    for fy in sorted(cols, reverse=True)[:5]:
+        c = pd.Timestamp(fy)
+        ci = next((x for x in (inc.columns if inc is not None else []) if pd.Timestamp(x).date().isoformat() == fy), None)
+        cb = next((x for x in (bal.columns if bal is not None else []) if pd.Timestamp(x).date().isoformat() == fy), None)
+        h = {"fy": fy,
+             "rev": pick(inc, ("Total Revenue", "Operating Revenue"), ci) if ci is not None else None,
+             "ni": pick(inc, ("Net Income Common Stockholders", "Net Income", "Net Income Continuous Operations"), ci) if ci is not None else None,
+             "eq": pick(bal, ("Common Stock Equity", "Stockholders Equity", "Total Equity Gross Minority Interest"), cb) if cb is not None else None,
+             "ta": pick(bal, ("Total Assets",), cb) if cb is not None else None,
+             "debt": pick(bal, ("Total Debt",), cb) if cb is not None else None}
+        h = {k: (round(v) if isinstance(v, float) else v) for k, v in h.items() if v is not None}
+        if len(h) > 1:
+            out.append(h)
+    return out
+
+
 def fundamentals_il(sym: str) -> dict:
     """Yahoo quote summary + annual income statement of one TASE share. Ratios only, plus the amounts P/E and P/B
     need (net income, equity, in the reporting currency fcur)."""
@@ -235,6 +301,10 @@ def fundamentals_il(sym: str) -> dict:
          "de": f("debtToEquity", 0.01), "qs1": f("revenueGrowth", 100), "ni": num(info.get("netIncomeToCommon")),
          "eq": (bv * so) if (bv and so) else None, "so": so, "mcapY": num(info.get("marketCap")),
          "cur": info.get("currency"), "fcur": info.get("financialCurrency"), "name": info.get("shortName") or info.get("longName")}
+    try:
+        r["hist"] = statements(tk)
+    except Exception as e:
+        r["histErr"] = type(e).__name__[:40]
     try:
         inc = tk.income_stmt
         if inc is not None and not inc.empty:
@@ -260,7 +330,10 @@ def fundamentals_il(sym: str) -> dict:
 
 
 def refresh(fund: dict, syms: list[str], budget_s: float, max_n: int) -> tuple[int, int, list[str]]:
-    order = sorted(syms, key=lambda s: ("at" in fund.get(s, {}) and "err" not in fund.get(s, {}), fund.get(s, {}).get("at", ""), s))
+    """syms largest first. Never fetched, failed, or without the statement history first (largest first), then the oldest."""
+    rank = {s: i for i, s in enumerate(syms)}
+    ok = lambda s: "at" in fund.get(s, {}) and "err" not in fund.get(s, {}) and "hist" in fund.get(s, {})
+    order = sorted(syms, key=lambda s: (ok(s), fund.get(s, {}).get("at", "") if ok(s) else "", rank[s]))
     todo, t0, done, failed, errs = order[:max_n], time.time(), 0, 0, []
     from concurrent.futures import ThreadPoolExecutor
 
@@ -288,7 +361,7 @@ def first_y(y: str) -> list[str]:
     return [x for x in str(y or "").split("|") if x]
 
 
-def jkp_block() -> dict | None:
+def jkp_block(ext: dict | None = None) -> dict | None:
     j = B.load_json(JKP, None)
     if not j:
         return None
@@ -305,7 +378,7 @@ def jkp_block() -> dict | None:
     return {"asof": j["asof"], "src": j["src"]["page"], "file": j["src"]["url"], "weighting": j["src"]["weighting"],
             "cols": ["ret", "vol", "sharpe", "cum", "n"], "periods": j["periods"], "map": JKP_MAP,
             "months": months[-keep:], "mkt": {"st": pick(j["mkt"]["st"]), "r": [round(x, 4) for x in j["mkt"]["r"][-keep:]]},
-            "themes": th}
+            "themes": th, "ext": ext}
 
 
 def main():
@@ -382,13 +455,14 @@ def main():
     log(f"universe: {len(universe)} TASE shares ({len(bench)} in TA-125)")
 
     # 3. prices (Yahoo), USD/ILS
-    px, close, div, fixed = {}, pd.DataFrame(), pd.DataFrame(), []
+    px, close, div, fixed, usd_s = {}, pd.DataFrame(), pd.DataFrame(), [], None
     usdils = None
     if not a.offline:
         try:
-            close, div = yahoo_bars(universe + [BENCH_Y, "ILS=X"])
+            close, div = yahoo_bars(universe + [BENCH_Y, "ILS=X"], days=1900)   # 5 years: factor returns need 2 before 2023
             if "ILS=X" in close:
-                usdils = float(close["ILS=X"].dropna().iloc[-1])
+                usd_s = close["ILS=X"].dropna()
+                usdils = float(usd_s.iloc[-1])
                 close = close.drop(columns=["ILS=X"])
             fixed = fix_units(close)
             st = B.price_stats(close, bench=BENCH_Y)
@@ -409,7 +483,7 @@ def main():
 
     # 4. fundamentals rotation (Yahoo)
     if not a.offline:
-        done, failed, errs = refresh(fund, universe, a.fund_budget, a.fund_max)
+        done, failed, errs = refresh(fund, sorted(universe, key=lambda s: -(mv.get(s) or 0)), a.fund_budget, a.fund_max)
         have = sum(1 for s in bench if fund.get(s, {}).get("at") and "err" not in fund.get(s, {}))
         sources.append({"key": "fund", "name": "נתונים פיננסיים לפקטורים (Yahoo)", "ok": have >= 0.8 * len(bench), "asOf": B.today_il(),
                         "msg": f"עודכנו {done}, נכשלו {failed} · יש נתונים ל-{have}/{len(bench)} ממניות ת\"א-125" + (f" · {'; '.join(errs[:2])}" if errs else "")})
@@ -435,6 +509,7 @@ def main():
         th = [SUB[sub]] if sub in SUB else []
         if "d" in sh.get("f", ""):
             th.append("il_dual")
+        th += inv_tags(s, sub, "d" in sh.get("f", ""))
         rec = {"n": sh.get("name") or f0.get("name") or s, "sym": sh.get("sym") or s.replace(".TA", ""), "s": code, "sub": sub,
                "c": "ישראל", "th": th, "il": 1, "w": round(bench.get(s, 0.0), 6), "sp": int(s in bench)}
         if sh.get("id"):
@@ -493,6 +568,22 @@ def main():
         sec[s].update(sc)
     for s in sec:                       # size: percentile of market value among the TA-125 members
         pass
+    # factor returns after JKP's last month (il_factors.py), from the same prices and the statement history
+    ext = None
+    if not close.empty:
+        try:
+            t0 = time.time()
+            ext = FX.build(close, div, BENCH_Y, usd_s, {k: v["mcil"] * 1e9 for k, v in sec.items() if v.get("mcil")}, fund,
+                           B.load_json(JKP, None))
+            nh = sum(1 for k in bench if fund.get(k, {}).get("hist"))
+            log(f"factor returns: {ext and len(ext['months'])} months to {ext and ext['asof']}, corr {ext and ext['corr']}; "
+                f"TA-125 with statements {nh}/{len(bench)}; {time.time() - t0:.0f}s")
+            if ext:
+                ext["nhist"] = [nh, len(bench)]
+        except Exception as e:
+            log(f"factor returns failed: {type(e).__name__}: {e}")
+    elif prev.get("JKP", {}).get("ext"):
+        ext = prev["JKP"]["ext"]
     mcs = sorted(sec[s]["mc"] for s in bench if sec.get(s, {}).get("mc"))
     rk = B.pct_ranker(mcs)
     for s, v in sec.items():
@@ -549,7 +640,7 @@ def main():
     out = {"_comment": "Built by tools/expo/build_il.py (see its docstring). Public market data only, no fund holdings.",
            "v": 1, "asof": asof, "built": built, "ok": ok, "sources": sources, "usdils": round(usdils, 4), "fcov": fcov,
            "nfund": sum(1 for v in sec.values() if v.get("fa")), "bench": BENCH, "SS_SECT": ss,
-           "SECT": {v: k for k, v in L1.items()}, "THEMES": THEMES, "JKP": jkp_block(), "IDX": idx,
+           "SECT": {v: k for k, v in L1.items()}, "THEMES": THEMES, "INV": [[t, n, d, r.get("us", [])] for t, n, d, r in INV], "JKP": jkp_block(ext), "IDX": idx,
            "NAMES": dict(sorted(names.items())), "NNAMES": nnames, "IDS": ids, "XSEC": xsec, "SEC": sec}
     B.write(OUT, out)
     B.write(FUND, {"_comment": "Cache of tools/expo/build_il.py: Yahoo fundamentals per TASE share (items), last prices (px).",

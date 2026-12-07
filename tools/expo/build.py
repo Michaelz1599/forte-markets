@@ -500,7 +500,7 @@ def factor_scores(rows: dict, sp: set[str]) -> dict:
         rankers[m] = pct_ranker(vals) if len(vals) >= 50 else None
     out = {}
     for s, r in rows.items():
-        sc = {}
+        sc, fp = {}, {}
         for fk, ms in FACTORS.items():
             ps = []
             for m, sign in ms:
@@ -510,8 +510,11 @@ def factor_scores(rows: dict, sp: set[str]) -> dict:
                 if v is None or rankers[m] is None:
                     continue
                 p = rankers[m](v)
+                fp[m] = [round(float(v), 4), round(float(p), 3)]     # the metric and its percentile among the benchmark members
                 ps.append(p if sign > 0 else 1 - p)
             sc[fk] = round(float(np.mean(ps)), 3) if len(ps) >= MIN_METRICS[fk] else None
+        if fp:
+            sc["fp"] = fp
         out[s] = sc
     return out
 

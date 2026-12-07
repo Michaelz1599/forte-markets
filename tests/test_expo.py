@@ -121,3 +121,36 @@ def test_norm_name():
     assert BI.norm_name('מליסרון מר 1 שח') == BI.norm_name("מליסרון")
     assert BI.norm_name('דמרי מ"ר 1 ש"ח') == BI.norm_name("דמרי")
     assert BI.norm_name("הבורסה לני\"ע") == BI.norm_name("הבורסה לניע")
+
+
+def test_il_factors_synthetic():
+    """Value planted in the returns shows up in the value theme; months, partial month and JKP correlation come out."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "expo"))
+    import il_factors as F
+    rng = np.random.default_rng(1)
+    days = pd.bdate_range("2021-06-01", "2026-12-04")
+    n = 160
+    syms = [f"S{i}.TA" for i in range(n)]
+    ep = rng.uniform(-0.05, 0.2, n)                       # earnings yield, fixed over time
+    daily = rng.normal(0.0002, 0.015, (len(days), n)) + (ep - 0.07) * 0.004   # cheap shares earn more
+    close = pd.DataFrame(100 * np.exp(np.cumsum(daily, axis=0)), index=days, columns=syms)
+    close["^TA125.TA"] = 100 * np.exp(np.cumsum(daily.mean(axis=1)))
+    div = pd.DataFrame(0.0, index=days, columns=syms)
+    mcap = {s: float(rng.uniform(0.2e9, 40e9)) for s in syms}
+    fund = {}
+    for k, s in enumerate(syms):
+        hist = []
+        for y in range(2020, 2026):
+            eq = mcap[s] * 0.5
+            hist.append({"fy": f"{y}-12-31", "ni": ep[k] * mcap[s] * close[s].iloc[-1] / close[s].iloc[-1], "eq": eq,
+                         "ta": eq * 3, "rev": eq, "debt": eq})
+        fund[s] = {"fcur": "ILS", "hist": hist}
+    jm = [str(p) for p in pd.period_range("2023-01", "2025-12", freq="M")]
+    jkp = {"months": jm, "series": {"value": list(rng.normal(0, 0.02, len(jm)))}, "mkt": {"r": list(rng.normal(0, 0.03, len(jm)))}}
+    out = F.build(close, div, "^TA125.TA", None, mcap, fund, jkp)
+    assert out and out["months"][0] == "2023-01" and out["months"][-1] == "2026-12" and out["partial"]
+    v = [x for x in out["themes"]["value"] if x is not None]
+    assert len(v) > 40 and np.mean(v) > 0.003
+    assert "value" in out["corr"] and out["corr"]["value"][1] == 36
+    assert all(len(r) == len(out["months"]) for r in out["themes"].values())
