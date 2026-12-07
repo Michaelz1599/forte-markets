@@ -279,13 +279,14 @@ def build(close: pd.DataFrame, div: pd.DataFrame, bench_y: str, usd: pd.Series |
 
 def calibrate(close, div, bench_y, usd, mcap_now, fund, jkp, fin, log) -> None:
     """Agreement with JKP for a few universe settings, and of every characteristic with its JKP theme (logged only)."""
-    grid = [{"bp_min": b, "inc_min": 1e8, "cap_usd": 13e9, "finx": f} for b in (1.5e9, 3e9) for f in (True, False)]
+    grid = [{"bp_min": b, "inc_min": i, "cap_usd": 13e9, "finx": True} for b in (1.5e9, 3e9) for i in (1e8, 5e8, 1.5e9)]
     for g in grid:
         o = build(close, div, bench_y, usd, mcap_now, fund, jkp, fin, g)
         if not o:
             continue
         cs = {k: v[0] for k, v in o["corr"].items() if k != "mkt"}
-        log(f"calib {g}: mean corr {np.mean(list(cs.values())):.3f} · " + " ".join(f"{k}={v:.2f}" for k, v in cs.items()))
+        log(f"calib {g}: mean corr {np.mean(list(cs.values())):.3f} · " + " ".join(f"{k}={v:.2f}" for k, v in cs.items())
+            + " · annual ours/JKP " + " ".join(f"{k}={v[2]*100:.0f}/{v[3]*100:.0f}" for k, v in o["corr"].items()))
     o = build(close, div, bench_y, usd, mcap_now, fund, jkp, fin)
     jm = {m: k for k, m in enumerate(jkp["months"])}
     every = {"value": ["ep", "bm", "dy", "sp"], "momentum": ["r12_1", "r9_1", "r6_1", "hi52"], "quality": ["roe", "roa", "lev", "gpa", "atbe"],
