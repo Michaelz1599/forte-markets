@@ -54,6 +54,21 @@ def basket_index(px: pd.DataFrame, members: list[str], min_n: int = 3) -> pd.Ser
     return ((1 + m).cumprod() * 100).reindex(px.index)
 
 
+def member_closes(px: pd.DataFrame, members: list[str]) -> pd.DataFrame:
+    """The members' closes, with Yahoo's TASE quirks removed from Tel Aviv listings: a jump of the quoting unit
+    (shekels / agorot) and one-day bad ticks (israel.fix_units, israel.drop_spikes). Others are left as they are."""
+    c = px[[m for m in members if m in px.columns]]
+    ta = [m for m in c.columns if m.endswith(".TA")]
+    if ta:
+        from .israel import drop_spikes, fix_units
+        bars = {"close": c[ta].copy()}
+        fix_units(bars)
+        drop_spikes(bars)
+        c = c.copy()
+        c[ta] = bars["close"]
+    return c
+
+
 def with_baskets(px: pd.DataFrame, u: dict) -> pd.DataFrame:
     """The price table plus one column per basket item ("B:..."), computed from the members' closes."""
     if px.empty:
@@ -62,10 +77,41 @@ def with_baskets(px: pd.DataFrame, u: dict) -> pd.DataFrame:
     for g in u["groups"]:
         for it in g["items"]:
             if it.get("basket"):
-                b = basket_index(px, it["basket"])
+                b = basket_index(member_closes(px, it["basket"]), it["basket"]).reindex(px.index)
                 if b.notna().sum() > 60:
                     px[it["sym"]] = b
     return px
+
+
+def basket_ohl(px: pd.DataFrame, ohl: dict[str, pd.DataFrame], sym: str, members: list[str]) -> dict[str, pd.Series]:
+    """Open, high and low of an equal-weight basket, in the same terms as its close (basket_index): each day starts
+    from the previous level, and the open / high / low are that level times the members' average open / high / low
+    relative to their own previous close. Members without a valid bar that day count with their close, so the high is
+    never below the close or the open and the low never above them. Empty when the members have no candles."""
+    c = member_closes(px, members)
+    have = [m for m in c.columns if all(m in ohl[f].columns for f in OHL_FIELDS)]
+    if sym not in px.columns or len(have) < 3:
+        return {}
+    c = c.dropna(how="all")
+    prev = c.shift(1)          # the previous day with any member's close, as in basket_index
+    rel_c = c / prev
+    rel = {}
+    for f in OHL_FIELDS:       # a member without candles counts with its close (reindex leaves it empty)
+        x = ohl[f].reindex(index=c.index, columns=c.columns) / prev
+        rel[f] = x.where((x > 0.4) & (x < 2.5))      # a unit change or a bad tick: use the close instead
+    o = rel["open"].fillna(rel_c)
+    h = pd.concat([rel["high"].fillna(rel_c), o, rel_c]).groupby(level=0).max().reindex(c.index)
+    lo = pd.concat([rel["low"].fillna(rel_c), o, rel_c]).groupby(level=0).min().reindex(c.index)
+    ok = rel_c.notna() & (rel_c > 0.4) & (rel_c < 2.5)
+    lvl = px[sym].reindex(c.index).ffill().shift(1)
+    n_ok = ok.sum(axis=1)
+    out = {}
+    for f, x in (("open", o), ("high", h), ("low", lo)):
+        out[f] = (lvl * x.where(ok).mean(axis=1)).where(n_ok >= 3)
+    close = px[sym].reindex(c.index)      # the close counts members differently on a rare extreme day: keep it inside
+    out["high"] = pd.concat([out["high"], out["open"], close], axis=1).max(axis=1, skipna=False)
+    out["low"] = pd.concat([out["low"], out["open"], close], axis=1).min(axis=1, skipna=False)
+    return out
 
 
 ATH_JSON = ROOT / "data" / "derived" / "ath.json"
@@ -582,14 +628,19 @@ def ohlc_payloads(px: pd.DataFrame, years: int = 10, u: dict | None = None) -> d
     keep = None
     if u:
         keep = {it["sym"] for g in u["groups"] for it in g["items"]} | {it["sym"] for it in u.get("hidden", [])} | set(u.get("highs", []))
+    baskets = {it["sym"]: it["basket"] for g in u["groups"] for it in g["items"] if it.get("basket")} if u else {}
     out = {}
     for c in px.columns:
-        if (keep is not None and c not in keep) or c not in ohl["high"].columns:
+        bk = basket_ohl(px, ohl, c, baskets[c]) if c in baskets and (keep is None or c in keep) else None
+        if (keep is not None and c not in keep) or (c not in ohl["high"].columns and not bk):
             continue
         s = px.loc[px.index >= start, c].dropna()
         if len(s) < 2:
             continue
-        o, h, l = (ohl[f][c].reindex(s.index) if c in ohl[f].columns else pd.Series(index=s.index, dtype=float) for f in OHL_FIELDS)
+        if bk:
+            o, h, l = (bk[f].reindex(s.index) for f in OHL_FIELDS)
+        else:
+            o, h, l = (ohl[f][c].reindex(s.index) if c in ohl[f].columns else pd.Series(index=s.index, dtype=float) for f in OHL_FIELDS)
         n_ok = int((o.notna() & h.notna() & l.notna()).sum())
         if n_ok < 20:
             continue
