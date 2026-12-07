@@ -20,14 +20,15 @@ import numpy as np
 import pandas as pd
 
 # JKP theme -> [(characteristic, +1 high is long / -1 low is long)]. Chosen among JKP's own characteristics of each theme
-# by how well the result follows JKP's Israeli series in 2023-2025 (calibrate(), EXPO_CALIB=1): e.g. net margin and sales
-# to price are left out (they did not follow), leverage is in quality (JKP's quality includes safety).
+# by how well the result follows JKP's Israeli series in 2023-2025 (calibrate(), EXPO_CALIB=1, 7.12.2026: monthly
+# correlation 0.6-0.9 by theme): net margin, ROE and sales to price are left out (they did not follow), gross profit to
+# assets and leverage make quality (JKP's quality includes safety). The levels can differ more than the direction.
 CHARS = {
     "value": [("ep", 1), ("bm", 1), ("dy", 1)],
     "momentum": [("r12_1", 1), ("r9_1", 1), ("r6_1", 1), ("hi52", 1)],
-    "quality": [("roa", 1), ("lev", -1)],
+    "quality": [("gpa", 1), ("lev", -1)],
     "profitability": [("ope", 1), ("gpa", 1)],
-    "profit_growth": [("dni", 1), ("sg", 1)],
+    "profit_growth": [("dni", 1)],
     "low_risk": [("beta", -1), ("vol", -1), ("vol21", -1), ("rmax21", -1)],
     "size": [("mcap", -1)],
     "investment": [("ag", -1), ("bg", -1)],

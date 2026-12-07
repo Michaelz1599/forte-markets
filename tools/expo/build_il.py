@@ -109,8 +109,9 @@ INV = [
     ["it_consumer", "הצרכן הישראלי", "קמעונאות, מזון, אופנה, תקשורת ויבואני רכב",
      {"subs": ["רשתות שיווק", "מזון", "אופנה והלבשה", "תקשורת ומדיה"], "syms": ["DLEA.TA", "UNMI.TA", "CRSM.TA", "HLMS.TA"]}],
     ["it_tourism", "תיירות ותעופה", "מלונאות, תיירות וחברות תעופה", {"subs": ["מלונאות ותיירות"], "syms": ["ELAL.TA", "ISRG.TA"]}],
-    ["it_dollar", "חשיפה לדולר (יצואניות ודואליות)", 'רוב ההכנסות בחו"ל: דואליות, ביטחוניות, שבבים, פארמה ונדל"ן בחו"ל – רגישות לשער השקל',
-     {"subs": ["ביטחוניות", "מוליכים למחצה", "פארמה", 'נדל"ן מניב בחו"ל'], "syms": ["ICL.TA", "DELG.TA"], "dual": True}],
+    ["it_dollar", "חשיפה לדולר (יצואניות, דואליות ומניות חו\"ל)",
+     'רוב ההכנסות בחו"ל: דואליות, ביטחוניות, שבבים, פארמה ונדל"ן בחו"ל, וגם כל מניות חו"ל שבתיק – רגישות לשער השקל',
+     {"subs": ["ביטחוניות", "מוליכים למחצה", "פארמה", 'נדל"ן מניב בחו"ל'], "syms": ["ICL.TA", "DELG.TA"], "dual": True, "foreign": True}],
 ]
 
 
@@ -652,7 +653,7 @@ def main():
     out = {"_comment": "Built by tools/expo/build_il.py (see its docstring). Public market data only, no fund holdings.",
            "v": 1, "asof": asof, "built": built, "ok": ok, "sources": sources, "usdils": round(usdils, 4), "fcov": fcov,
            "nfund": sum(1 for v in sec.values() if v.get("fa")), "bench": BENCH, "SS_SECT": ss,
-           "SECT": {v: k for k, v in L1.items()}, "THEMES": THEMES, "INV": [[t, n, d, r.get("us", [])] for t, n, d, r in INV], "JKP": jkp_block(ext), "IDX": idx,
+           "SECT": {v: k for k, v in L1.items()}, "THEMES": THEMES, "INV": [[t, n, d, r.get("us", []), int(bool(r.get("foreign")))] for t, n, d, r in INV], "JKP": jkp_block(ext), "IDX": idx,
            "NAMES": dict(sorted(names.items())), "NNAMES": nnames, "IDS": ids, "XSEC": xsec, "SEC": sec}
     B.write(OUT, out)
     B.write(FUND, {"_comment": "Cache of tools/expo/build_il.py: Yahoo fundamentals per TASE share (items), last prices (px).",
