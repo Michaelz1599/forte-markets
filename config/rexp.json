@@ -1,0 +1,17 @@
+{
+  "_comment": "Rate expectations (pipeline/rexp.py). Decision dates of the Fed (FOMC, the statement day; the new rate applies from the next day) and of the Bank of Israel (the announcement day and the day the rate applies). Add the next year's dates when the central bank publishes them (Fed: federalreserve.gov/monetarypolicy/fomccalendars.htm, BoI: boi.org.il/roles/monetary-policy/interestdates). The Fed's 26-27.10.2027 meeting has no policy decision and is left out.",
+  "us": {
+    "meetings": ["2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09",
+                 "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17", "2028-01-26"],
+    "months_ahead": 18,
+    "zq_from": "2023-01-01"
+  },
+  "il": {
+    "meetings": [["2026-09-01", "2026-09-03"], ["2026-10-21", "2026-10-25"], ["2026-11-23", "2026-11-26"],
+                 ["2027-01-04", "2027-01-07"], ["2027-02-22", "2027-02-25"], ["2027-04-05", "2027-04-08"], ["2027-05-24", "2027-05-27"],
+                 ["2027-07-05", "2027-07-08"], ["2027-08-18", "2027-08-22"], ["2027-09-27", "2027-09-30"], ["2027-11-22", "2027-11-25"],
+                 ["2028-01-03", "2028-01-06"], ["2028-02-21", "2028-02-24"], ["2028-04-03", "2028-04-06"]],
+    "pool_days": 5,
+    "min_months": 2
+  }
+}
