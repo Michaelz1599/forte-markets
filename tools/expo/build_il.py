@@ -29,6 +29,7 @@ import datetime as dt
 import importlib.util
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -257,6 +258,9 @@ def div_yield(close: pd.Series, div: pd.Series | None, last: pd.Timestamp) -> fl
     return round(y * 100, 2)
 
 
+HIST_V = 2      # statement history version: records of an older version are fetched again first
+
+
 def statements(tk) -> list[dict]:
     """Annual statements, newest first: fiscal year end, revenue, net income to common, equity, total assets, total debt
     (reporting currency). The factor returns after JKP's last month (il_factors.py) use them point in time."""
@@ -277,6 +281,8 @@ def statements(tk) -> list[dict]:
         h = {"fy": fy,
              "rev": pick(inc, ("Total Revenue", "Operating Revenue"), ci) if ci is not None else None,
              "ni": pick(inc, ("Net Income Common Stockholders", "Net Income", "Net Income Continuous Operations"), ci) if ci is not None else None,
+             "gp": pick(inc, ("Gross Profit",), ci) if ci is not None else None,
+             "oi": pick(inc, ("Operating Income", "Total Operating Income As Reported"), ci) if ci is not None else None,
              "eq": pick(bal, ("Common Stock Equity", "Stockholders Equity", "Total Equity Gross Minority Interest"), cb) if cb is not None else None,
              "ta": pick(bal, ("Total Assets",), cb) if cb is not None else None,
              "debt": pick(bal, ("Total Debt",), cb) if cb is not None else None}
@@ -302,7 +308,7 @@ def fundamentals_il(sym: str) -> dict:
          "eq": (bv * so) if (bv and so) else None, "so": so, "mcapY": num(info.get("marketCap")),
          "cur": info.get("currency"), "fcur": info.get("financialCurrency"), "name": info.get("shortName") or info.get("longName")}
     try:
-        r["hist"] = statements(tk)
+        r["hist"], r["hv"] = statements(tk), HIST_V
     except Exception as e:
         r["histErr"] = type(e).__name__[:40]
     try:
@@ -332,7 +338,7 @@ def fundamentals_il(sym: str) -> dict:
 def refresh(fund: dict, syms: list[str], budget_s: float, max_n: int) -> tuple[int, int, list[str]]:
     """syms largest first. Never fetched, failed, or without the statement history first (largest first), then the oldest."""
     rank = {s: i for i, s in enumerate(syms)}
-    ok = lambda s: "at" in fund.get(s, {}) and "err" not in fund.get(s, {}) and "hist" in fund.get(s, {})
+    ok = lambda s: "at" in fund.get(s, {}) and "err" not in fund.get(s, {}) and fund.get(s, {}).get("hv") == HIST_V
     order = sorted(syms, key=lambda s: (ok(s), fund.get(s, {}).get("at", "") if ok(s) else "", rank[s]))
     todo, t0, done, failed, errs = order[:max_n], time.time(), 0, 0, []
     from concurrent.futures import ThreadPoolExecutor
@@ -573,8 +579,14 @@ def main():
     if not close.empty:
         try:
             t0 = time.time()
-            ext = FX.build(close, div, BENCH_Y, usd_s, {k: v["mcil"] * 1e9 for k, v in sec.items() if v.get("mcil")}, fund,
-                           B.load_json(JKP, None))
+            mc_now = {k: v["mcil"] * 1e9 for k, v in sec.items() if v.get("mcil")}
+            fin = {k for k, v in sec.items() if v.get("s") in FIN}
+            jk = B.load_json(JKP, None)
+            if os.environ.get("EXPO_CALIB") == "1" and jk:
+                FX.calibrate(close, div, BENCH_Y, usd_s, mc_now, fund, jk, fin, log)
+            ext = FX.build(close, div, BENCH_Y, usd_s, mc_now, fund, jk, fin)
+            if ext:
+                ext.pop("_char", None)
             nh = sum(1 for k in bench if fund.get(k, {}).get("hist"))
             log(f"factor returns: {ext and len(ext['months'])} months to {ext and ext['asof']}, corr {ext and ext['corr']}; "
                 f"TA-125 with statements {nh}/{len(bench)}; {time.time() - t0:.0f}s")

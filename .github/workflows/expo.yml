@@ -31,6 +31,9 @@ on:
       only:
         description: "us / il / both"
         default: "both"
+      calib:
+        description: "1 = log how the Israeli factor-return estimate agrees with JKP under a few settings"
+        default: "0"
 permissions:
   contents: write
 concurrency:
@@ -63,6 +66,8 @@ jobs:
         run: python tools/expo/build.py --fund-max "${{ inputs.fund_max || '160' }}" --fund-budget "${{ inputs.fund_budget || '900' }}"
       - name: Build data/expo/il.json (Israel)
         if: always() && steps.gate.outputs.skip_il != 'true' && inputs.only != 'us'
+        env:
+          EXPO_CALIB: ${{ inputs.calib || '0' }}
         run: python tools/expo/build_il.py --fund-max "${{ inputs.fund_max || '160' }}" --fund-budget "${{ inputs.fund_budget || '900' }}"
       - name: Commit
         if: always() && (steps.gate.outputs.skip != 'true' || steps.gate.outputs.skip_il != 'true')
