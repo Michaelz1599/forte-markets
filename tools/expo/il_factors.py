@@ -19,12 +19,15 @@ import math
 import numpy as np
 import pandas as pd
 
-CHARS = {   # JKP theme -> [(characteristic, +1 high is long / -1 low is long)]
-    "value": [("ep", 1), ("bm", 1), ("dy", 1), ("sp", 1)],
+# JKP theme -> [(characteristic, +1 high is long / -1 low is long)]. Chosen among JKP's own characteristics of each theme
+# by how well the result follows JKP's Israeli series in 2023-2025 (calibrate(), EXPO_CALIB=1): e.g. net margin and sales
+# to price are left out (they did not follow), leverage is in quality (JKP's quality includes safety).
+CHARS = {
+    "value": [("ep", 1), ("bm", 1), ("dy", 1)],
     "momentum": [("r12_1", 1), ("r9_1", 1), ("r6_1", 1), ("hi52", 1)],
-    "quality": [("roe", 1), ("roa", 1), ("lev", -1)],
-    "profitability": [("roe", 1), ("ope", 1), ("gpa", 1), ("nm", 1)],
-    "profit_growth": [("sg", 1), ("dni", 1)],
+    "quality": [("roa", 1), ("lev", -1)],
+    "profitability": [("ope", 1), ("gpa", 1)],
+    "profit_growth": [("dni", 1), ("sg", 1)],
     "low_risk": [("beta", -1), ("vol", -1), ("vol21", -1), ("rmax21", -1)],
     "size": [("mcap", -1)],
     "investment": [("ag", -1), ("bg", -1)],
@@ -93,10 +96,10 @@ def characteristics(t_end: pd.Timestamp, i: int, me, tri, wr, dr, bench_w, divs,
         cov = ((xw - xw.mean()) * (bw - bw.mean())).sum() / (n - 1)
         var = ((bw - bw.mean()) ** 2).sum() / (n - 1)
         betas = (cov / var).where((n >= 52) & (var > 0)).dropna().to_dict()
-    d = dr[dr.index <= t_end].iloc[-252:]
+    d = dr[(dr.index <= t_end) & (dr.index > t_end - pd.Timedelta(days=365))]
     vol = d.std() * math.sqrt(252)
     dcount = d.count()
-    d21 = d.iloc[-21:]
+    d21 = d[d.index > t_end - pd.Timedelta(days=31)]
     vol21, rmax21, c21 = d21.std() * math.sqrt(252), d21.max(), d21.count()
     hi52 = (hi[hi.index <= t_end].iloc[-1] if hi is not None and (hi.index <= t_end).any() else None)
     d12 = divs[(divs.index > t_end - pd.DateOffset(years=1)) & (divs.index <= t_end)].sum() if divs is not None else None
@@ -123,7 +126,7 @@ def characteristics(t_end: pd.Timestamp, i: int, me, tri, wr, dr, bench_w, divs,
             r["beta"] = float(betas[s])
         if dcount.get(s, 0) >= 120:
             r["vol"] = float(vol[s])
-        if c21.get(s, 0) >= 15:
+        if c21.get(s, 0) >= 12:
             r["vol21"], r["rmax21"] = float(vol21[s]), float(rmax21[s])
         if d12 is not None and s in d12:
             y = float(d12[s]) / p
@@ -205,13 +208,14 @@ def build(close: pd.DataFrame, div: pd.DataFrame, bench_y: str, usd: pd.Series |
     cfg = {"bp_min": BP_MIN, "inc_min": INC_MIN, "cap_usd": CAP_USD, "finx": True, **(cfg or {})}
     CH = chars or CHARS
     close = close.sort_index()
-    hi = close.rolling(252, min_periods=150).max()
+    hi = close.rolling("365D", min_periods=150).max()
     me, tr = _monthly(close, div)
     tri = (1 + tr.fillna(0)).cumprod()
     tri = tri.where(me.notna())
     wk = close.resample("W-FRI").last()
     wr = wk.pct_change(fill_method=None)
-    dr = close.pct_change(fill_method=None)
+    # daily returns share by share (TASE traded Sunday-Thursday until 2026, the joint calendar has empty days)
+    dr = pd.concat({c: close[c].dropna().pct_change() for c in close.columns}, axis=1).reindex(close.index)
     dr = dr.where(dr.abs() < 0.6)
     last_px = {s: float(close[s].dropna().iloc[-1]) for s in close.columns if close[s].notna().any()}
     divs = div if div is not None and not div.empty else None
@@ -274,8 +278,7 @@ def build(close: pd.DataFrame, div: pd.DataFrame, bench_y: str, usd: pd.Series |
 
 def calibrate(close, div, bench_y, usd, mcap_now, fund, jkp, fin, log) -> None:
     """Agreement with JKP for a few universe settings, and of every characteristic with its JKP theme (logged only)."""
-    grid = [{"bp_min": b, "inc_min": i, "cap_usd": c, "finx": f} for b in (0.8e9, 1.5e9, 3e9) for i in (5e7, 2e8)
-            for c in (13e9, 1e13) for f in (True, False)]
+    grid = [{"bp_min": b, "inc_min": 1e8, "cap_usd": 13e9, "finx": f} for b in (1.5e9, 3e9) for f in (True, False)]
     for g in grid:
         o = build(close, div, bench_y, usd, mcap_now, fund, jkp, fin, g)
         if not o:
@@ -284,7 +287,12 @@ def calibrate(close, div, bench_y, usd, mcap_now, fund, jkp, fin, log) -> None:
         log(f"calib {g}: mean corr {np.mean(list(cs.values())):.3f} · " + " ".join(f"{k}={v:.2f}" for k, v in cs.items()))
     o = build(close, div, bench_y, usd, mcap_now, fund, jkp, fin)
     jm = {m: k for k, m in enumerate(jkp["months"])}
-    for th, cs in CHARS.items():
+    every = {"value": ["ep", "bm", "dy", "sp"], "momentum": ["r12_1", "r9_1", "r6_1", "hi52"], "quality": ["roe", "roa", "lev", "gpa", "atbe"],
+             "profitability": ["roe", "roa", "ope", "gpa", "nm"], "profit_growth": ["sg", "dni"], "low_risk": ["beta", "vol", "vol21", "rmax21"],
+             "size": ["mcap"], "investment": ["ag", "bg"], "low_leverage": ["lev", "atbe"]}
+    sg = {"lev": -1, "atbe": -1, "beta": -1, "vol": -1, "vol21": -1, "rmax21": -1, "mcap": -1, "ag": -1, "bg": -1}
+    for th, names in every.items():
+        cs = [(c, sg.get(c, 1)) for c in names]
         out = []
         for c, sign in cs:
             pc = o["_char"].get(c, {})
