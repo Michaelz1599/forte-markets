@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-06T05:51+00:00",
+"asof": "2026-12-07T05:49+00:00",
 "events": [
 {
 "id": "KOF-2026-10-26",
@@ -27236,7 +27236,7 @@
 "consensus": {
 "period": "רבעון נוכחי",
 "eps": 1.16,
-"epsN": 1.0,
+"epsN": null,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
