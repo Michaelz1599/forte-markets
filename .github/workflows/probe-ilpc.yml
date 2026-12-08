@@ -1,0 +1,40 @@
+name: probe-ilpc (temporary backfill)
+on:
+  push:
+    branches: ["probe/il-putcall"]
+permissions:
+  contents: write
+concurrency:
+  group: probe-ilpc
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -q -r requirements.txt
+      - name: smoke test
+        run: |
+          python - <<'PY'
+          import datetime as dt, time
+          from pipeline import ilpc
+          t = time.time()
+          for d in (dt.date(2026, 12, 7), dt.date(2025, 3, 6), dt.date(2026, 12, 6)):
+              print(d, ilpc.fetch_day(d), f"{time.time() - t:.1f}s")
+          PY
+      - name: backfill in chunks (each chunk is committed)
+        run: |
+          git config user.name "probe"; git config user.email "probe@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            python -c "from pipeline import ilpc; r, m = ilpc.update(budget_s=1800, threads=4); print('CHUNK', $i, m)" | tee -a probe_log.txt
+            git add -f data/derived/il_pc_daily.csv probe_log.txt
+            git commit -q -m "probe: put/call backfill chunk $i" || true
+            git push -q origin HEAD:probe/il-putcall || true
+            if grep -q "עוד לא נבדקו" <(tail -1 probe_log.txt); then continue; else break; fi
+          done
