@@ -208,3 +208,41 @@ def run(force: bool = False) -> tuple[dict, str]:
            + (f" · נושאים שלא תואמים לרשימת הפקטורים: {', '.join(bad)}" if bad else "")
            + (f" · פקטורים בלי נושא: {', '.join(unk[:6])}" if unk else ""))
     return out, msg
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The months after JKP's last file: Forte's estimate built the JKP way (tools/expo/il_factors.py, written to
+# data/expo/il.json by the expo-daily job). The site shows it beside JKP's own series, with how closely it followed JKP
+# in the months where both exist. The expo job runs after the site's update, so the site carries its previous run.
+EXPO = ROOT / "data" / "expo" / "il.json"
+
+
+def expo_ext(asof: str, path=None) -> dict | None:
+    """The estimate's months after `asof` ('YYYY-MM'), or None when there is none."""
+    p = path or EXPO
+    try:
+        ext = (json.loads(p.read_text(encoding="utf-8")).get("JKP") or {}).get("ext") or {}
+    except (OSError, ValueError):
+        return None
+    months = ext.get("months") or []
+    keep = [k for k, m in enumerate(months) if m > asof]
+    if not keep:
+        return None
+    pick = lambda xs: [xs[k] if xs and k < len(xs) else None for k in keep]
+    themes = {t: pick(v) for t, v in (ext.get("themes") or {}).items() if any(x is not None for x in pick(v))}
+    if not themes:
+        return None
+    return {"months": [months[k] for k in keep], "asof": ext.get("asof"), "partial": bool(ext.get("partial")),
+            "themes": themes, "mkt": pick(ext.get("mkt") or []), "corr": ext.get("corr") or {}, "chars": ext.get("chars") or {},
+            "method": ext.get("method") or {}, "overlap_from": (ext.get("method") or {}).get("first")}
+
+
+def site_payload() -> dict | None:
+    """data/jkp_il.json for the site: JKP's own file plus the estimate's later months under "ext"."""
+    if not OUT.exists():
+        return None
+    out = json.loads(OUT.read_text(encoding="utf-8"))
+    ext = expo_ext(out.get("asof", ""))
+    if ext:
+        out["ext"] = ext
+    return out

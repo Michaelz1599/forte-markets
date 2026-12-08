@@ -13,7 +13,7 @@ import sys
 import traceback
 from zoneinfo import ZoneInfo
 
-from . import analogs, compute, drivers, breadth, earnings, housing, ilcharts, israel, jkp, liveus, macro, markets, marketing, maya, ram, rexp, rs, sources, uscal, usflows, valuation
+from . import analogs, compute, drivers, breadth, earnings, housing, ilcharts, ilmacro, ilpc, israel, jkp, liveus, macro, markets, marketing, maya, ram, rexp, rs, sources, uscal, usflows, valuation
 from .common import (ROOT, SITE_DIR, STATE_DIR, Status, cutoff_date, dump_json, il_live_date, merge_series, read_series, today_utc,
                      write_series)
 
@@ -253,6 +253,21 @@ def run(offline: bool = False, live: bool = False) -> int:
         res = step(st, "jkp", "ישראל: פקטורים (JKP Global Factor Data)", jkp.run)
         if res:
             st.add("jkp", "ישראל: פקטורים (JKP Global Factor Data)", True, res[0]["asof"], res[1])
+        # 10b2. Put/Call of the TA-35 options (Sentiment tab, Israel): the days not yet fetched from TASE, newest first,
+        # within a time budget (the history fills back to 2018 over a few runs); then the 5-day and open-interest ratios
+        res = step(st, "ilpc", "ישראל: Put/Call של אופציות ת\"א 35 (הבורסה)", lambda: ilpc.update(budget_s=150))
+        if res:
+            rows, msg = res
+            for sid, pts in ilpc.series(rows).items():
+                if pts:
+                    merge_series(sid, pts)
+            last = max((d for d, r in rows.items() if r.get("n")), default=None)
+            st.add("ilpc", "ישראל: Put/Call של אופציות ת\"א 35 (הבורסה)", last is not None, last, msg)
+        # 10b3. Forte's Israeli version of the VP section (Macro tab, Israel): the 10-year bond against a fair value and
+        # a macro risk index, from the Israeli series stored above
+        res = step(st, "ilmacro", "ישראל: שווי הוגן לאג\"ח 10 שנים ומדד סיכון מאקרו (מודל פורטה)", ilmacro.run)
+        if res:
+            st.add("ilmacro", "ישראל: שווי הוגן לאג\"ח 10 שנים ומדד סיכון מאקרו (מודל פורטה)", True, res[0]["mri"]["last"]["month"], res[1])
         # 10c. Marketing tab: the mega caps and the held stocks (day / month / year), news headlines per held company,
         # and the Israeli corporate spread over government bonds (Tel Bond indices)
         res = step(st, "mkt_px", "שיווק: מחירי המניות הגדולות והאחזקות", lambda: marketing.update_prices())
@@ -392,8 +407,9 @@ def build(st: Status, u: dict, px) -> None:
             dump_json(tmp / "data" / "ilc" / "index.json", ilc_idx)
     except Exception:
         traceback.print_exc()
-    if jkp.OUT.exists():   # Israeli factors (JKP), loaded by the Momentum tab's Israel view
-        shutil.copy(jkp.OUT, tmp / "data" / "jkp_il.json")
+    jp = jkp.site_payload()   # Israeli factors (JKP, and Forte's estimate for the later months), Momentum tab, Israel
+    if jp:
+        dump_json(tmp / "data" / "jkp_il.json", jp)
     an_file = analogs.OUT
     dump_json(tmp / "data" / "macro.json", {"series": macro.payload(),
                                              "analogs": json.loads(an_file.read_text(encoding="utf-8")) if an_file.exists() else {},

@@ -580,11 +580,12 @@ def indicator_defs(cfg: dict | None = None) -> list[dict]:
            "eis_rel": ("Yahoo Finance", "https://www.ishares.com/us/products/239681/")}
     out = []
     for i, s in enumerate(cfg["series"]):
-        sname, surl = src.get(s["id"], ("מחושב ממחירי מניות ת\"א ומדדי ת\"א (Yahoo Finance)", "https://market.tase.co.il/"))
+        sname, surl = src.get(s["id"], (s.get("src") or "מחושב ממחירי מניות ת\"א ומדדי ת\"א (Yahoo Finance)", s.get("srcUrl") or "https://market.tase.co.il/"))
         out.append({"id": s["id"], "order": 950 + i, "group": "il_" + s["sec"], "tab": "israel", "name": s["name"], "short": s.get("short", ""),
                     "freq": s.get("freq", "d"), "pol": s.get("pol", 0), "dec": s.get("dec", 2), "unit": s.get("unit", ""), "pin": False, "comp": False,
                     "auto": True, "src": sname, "srcUrl": surl, "desc": s.get("desc", ""), **({"staleDays": s["stale"]} if s.get("stale") else {}),
-                    **({"chg": "pt"} if s.get("unit") == "%" else {})})
+                    **({"chg": "pt"} if s.get("unit") == "%" else {}),
+                    **{k: s[k] for k in ("sig", "refs", "nopct", "chg", "note") if k in s}})
     return out
 
 
@@ -606,4 +607,7 @@ def site_payload() -> dict:
                 ks = [k for k in ks if k >= cut or k in keep]
         ser[s["id"]] = {"t": [(dt.date.fromisoformat(k) - epoch).days for k in ks], "v": [pts[k] for k in ks]}
     tables = json.loads(DERIVED.read_text(encoding="utf-8")) if DERIVED.exists() else {}
+    models = ROOT / "data" / "derived" / "il_models.json"   # Forte's Israeli fair value and macro risk index (ilmacro.py)
+    if models.exists():
+        tables["models"] = json.loads(models.read_text(encoding="utf-8"))
     return {"series": ser, **tables, "components": cfg["components"], "reuse": cfg.get("reuse", {})}

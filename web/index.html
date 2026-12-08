@@ -4431,6 +4431,8 @@ const MAC_US_DESC = {
 const MAC_IL = [
   { id: 'il-growth', name: 'צמיחה ומחזור העסקים · ישראל', desc: 'קצב הצמיחה הריאלית של המשק, ותאוצת הצמיחה: האם היא מאיצה או מאטה. נתונים רבעוניים.', ids: ['il_gdp_yoy', 'il_gdp_acc'],
     chart: { ids: ['il_gdp_yoy'], years: 25, mark: [0, ''], title: 'צמיחה ריאלית שנתית בישראל' } },
+  { id: 'il-vp', name: 'סיכון מאקרו ושווי הוגן · ישראל (מודל פורטה)', desc: 'הגרסה הישראלית של הסעיף של Variant Perception, כמודל של פורטה: מדד סיכון מאקרו מארבעה רכיבים (נזילות, צמיחה, אינפלציה ומדיניות), ותשואת אג"ח 10 שנים מול שווי הוגן. VP לא מפרסמים נתונים לישראל.',
+    ids: ['il_mri', 'il_mri_liq', 'il_mri_gro', 'il_mri_inf', 'il_mri_pol', 'il_fv10_gap', 'il_fv10', 'il_fv10_15'], vp: true },
   { id: 'il-infl', name: 'אינפלציה · ישראל', desc: 'מדד המחירים לצרכן, השינוי החודשי, וציפיות האינפלציה לשנה משוק ההון. יעד בנק ישראל: 1% עד 3%.', ids: ['il_cpi_yoy', 'il_cpi_mom', 'il_exp1y'],
     chart: { ids: ['il_cpi_yoy', 'il_exp1y'], years: 10, mark: [3, 'הגבול העליון של היעד, 3%'], title: 'אינפלציה שנתית ואינפלציה צפויה לשנה' }, drivers: true },
   { id: 'il-rates', name: 'ריבית ותשואות · ישראל', desc: 'ריבית בנק ישראל, אג"ח ממשלתי לשנתיים ול-10 שנים, הריבית הריאלית, והפער מול ארה"ב (במקום CDS של ישראל).', ids: ['boi_rate', 'il_2y', 'il_10y', 'il_real_rate', 'il_spread'], rates: true },
@@ -4552,6 +4554,22 @@ function drawRam() {
   } else macLines('ram-ch-spot', { ids: ['ram_ddr5_16gb', 'ram_ddr4_16gb', 'ram_ddr4_8gb'], years: 2, title: '' });
   macLines('ram-ch-retail', { ids: ['ram_retail_ddr5', 'ram_retail_ddr4'], years: 2, title: '' });
 }
+// Macro · Israel: Forte's Israeli version of the VP section (pipeline/ilmacro.py; the model details come in data/israel.json)
+function ilVpHtml() {
+  const M = IL && IL.models, fv = M && M.fv, mri = M && M.mri;
+  const pct = v => (v == null ? '—' : ltr(fmtPct(v)));
+  const m0 = fv && fv.models && fv.models[0], m1 = fv && fv.models && fv.models[1];
+  const coef = m => m ? `${fmtN(m.coef.boi, 2)} × ריבית בנק ישראל + ${fmtN(m.coef.exp, 2)} × אינפלציה צפויה + ${fmtN(m.coef.us, 2)} × אג"ח ארה"ב ${m.coef.c >= 0 ? '+' : '−'} ${fmtN(Math.abs(m.coef.c), 2)} (<bdi dir="ltr">${jkpMon(m.from)}–${jkpMon(m.to)}</bdi>, R² ${fmtN(m.r2, 2)}, סטיית התקן של הפער ${fmtN(m.sd, 2)})` : '';
+  const zone = z => z && z.n ? `${pct(z.avg)} (${z.n} חודשים)` : '—';
+  const a6 = mri && mri.after && mri.after['6'], a12 = mri && mri.after && mri.after['12'];
+  const items = mri && mri.inputs ? Object.entries(mri.pillars || {}).map(([p, x]) => `<li><b>${esc(x.name)}${x.last != null ? ` · ${Math.round(x.last)}` : ''}:</b> ${(x.items || []).map(c => { const i = mri.inputs[c]; return i ? `${esc(i.label)} <span class="muted">(${Math.round(i.pct)}, <bdi dir="ltr">${jkpMon(i.month)}</bdi>)</span>` : ''; }).filter(Boolean).join(' · ')}</li>`).join('') : '';
+  return `<div class="ix-grid">${macChart('mac-ch-il-mri', 'מדד סיכון המאקרו · ישראל', 'sm2', '<span class="small muted">0 עד 100 · מעל 60 תומך בסיכון, מתחת ל-40 מכביד · העמודים בטבלה</span>')}${macChart('mac-ch-il-fv', 'אג"ח ממשלת ישראל ל-10 שנים מול שווי הוגן', 'sm2', '<span class="small muted">התשואה ושני המודלים, %</span>')}</div>
+    <details class="lagd"><summary>איך המודלים בנויים, ומה הם אמרו בעבר</summary><div class="rs-notes small">
+      <p><b>מדד סיכון המאקרו:</b> כל רכיב מדורג מול 10 השנים שלו (לפחות 5), 0 עד 100, כשגבוה = טוב לנכסי סיכון. כל עמוד הוא ממוצע הרכיבים שלו, והמדד הוא ממוצע ארבעת העמודים (לפחות שלושה). נתון שמתפרסם לעתים רחוקות (תמ"ג, רבעוני) נשאר עד הפרסום הבא. העמודים והרכיבים בקריאה האחרונה (בסוגריים: הדירוג והחודש):</p>${items ? `<ul>${items}</ul>` : ''}
+      ${a6 ? `<p><b>מה קרה אחרי, ת"א 35 (<bdi dir="ltr">${jkpMon(a6.from)}</bdi> עד היום):</b> אחרי חודש שבו המדד היה מעל 60, ת"א 35 עלה בממוצע ${zone(a6.hi)} ב-6 החודשים הבאים; אחרי 40 עד 60, ${zone(a6.mid)}; ואחרי מתחת ל-40, ${zone(a6.lo)}. ב-12 חודשים: ${zone(a12 && a12.hi)}, ${zone(a12 && a12.mid)} ו-${zone(a12 && a12.lo)}. המתאם בין המדד לתשואה ב-6 החודשים הבאים: ${fmtN(a6.corr, 2)}. כלומר המדד מתאר את הרקע המאקרו, אבל בעבר כמעט לא חזה את השוק לבדו.</p>` : ''}
+      ${m0 ? `<p><b>שווי הוגן לאג"ח 10 שנים:</b> רגרסיה חודשית של התשואה על ריבית בנק ישראל, האינפלציה הצפויה לשנה ותשואת אג"ח ארה"ב ל-10 שנים. המודל הראשי, על 10 השנים האחרונות: תשואה = ${coef(m0)}. המודל השני, על 15 שנים: ${coef(m1)}. כמו אצל VP, שני החלונות מראים כמה המסקנה תלויה בתקופה. בחודש האחרון (<bdi dir="ltr">${jkpMon(fv.last.month)}</bdi>): תשואה ${fmtN(fv.last.y, 2)}%, מודל 10 שנים ${fmtN(m0.fv, 2)}%, מודל 15 שנים ${m1 ? fmtN(m1.fv, 2) + '%' : '—'}.${fv.oos && fv.oos.corr12 != null ? ` בבדיקה לאחור בלי מבט קדימה (המודל נאמד כל חודש רק על 10 השנים שלפניו), הפער כמעט לא חזה את כיוון התשואה ב-12 החודשים הבאים (מתאם ${fmtN(fv.oos.corr12, 2)} מ-<bdi dir="ltr">${jkpMon(fv.oos.from)}</bdi>).` : ''} התשואה ל-10 שנים מ-FRED (OECD) מתפרסמת פעם בחודש, באיחור.</p>` : ''}
+      <p><b>מקורות:</b> בנק ישראל (ריבית, ציפיות אינפלציה, ציפיות ריבית), הלמ"ס (אינפלציה, תמ"ג), FRED (אג"ח 10 שנים לפי OECD, אבטלה, אג"ח ארה"ב), Yahoo Finance (שקל, ת"א 35). זה מודל של פורטה ולא של Variant Perception.</p></div></details>`;
+}
 function renderMacro() {
   const el = $('#macBody'), gen = $('#macGen');
   disposeIdxCharts();
@@ -4608,6 +4626,7 @@ function renderMacro() {
     if (x.rates) extra += `<div class="ix-grid">${macChart('il-ch-rate', 'ריבית ואינפלציה')}${macChart('il-ch-spread', 'פער התשואות מול ארה"ב', 'sm2', '<span class="small muted">10 שנים, נקודות אחוז</span>')}</div>`
       + polPanel('il', 'ישראל') + macNote(`${MAC_NOTE.polAll} ${MAC_NOTE.polIl} הפער מול ארה"ב = תשואת אג"ח ממשלת ישראל ל-10 שנים פחות תשואת אג"ח ממשלת ארה"ב ל-10 שנים: מחליף את ה-CDS של ישראל, שאין לו מקור חינמי.`);
     if (x.rexp) extra = rexpHtml('il');
+    if (x.vp) extra = ilVpHtml();
     if (x.buffett) extra += bfPanel('buffett_il', 'ישראל') + macNote(`${MAC_NOTE.bfAll} ${MAC_NOTE.bfIl} לחיצה על שורה בטבלה פותחת אחוזונים ופירוט.`);
     return macSecHtml(x.id, x.name, x.desc, extra, macTable(x.ids, { first: 'אינדיקטור' }));
   };
@@ -4623,6 +4642,8 @@ function renderMacro() {
   // every chart whose element is on the page (the other country's are not there, and draw nothing)
   for (const [id, cfg] of Object.entries({ ...MAC_CHARTS, ...MAC_CHARTS_US })) macLines('mac-ch-' + id, cfg);
   for (const x of MAC_IL) if (x.chart) macLines('mac-ch-' + x.id, x.chart);
+  macLines('mac-ch-il-mri', { ids: ['il_mri'], years: 10, mark: [50, 'ניטרלי'], title: '' });   // the four pillars are in the table (each opens its chart)
+  macLines('mac-ch-il-fv', { ids: ['il_10y', 'il_fv10', 'il_fv10_15'], years: 10, title: '' });
   macLines('mac-pol-us', { ids: ['fed_rate', 'ust2y', 'us_exp1y'], years: 5, title: '' });
   macLines('mac-pol-il', { ids: ['boi_rate', 'il_2y', 'il_exp1y'], years: 5, title: '' });
   macLines('il-ch-rate', { ids: ['boi_rate', 'il_cpi_yoy'], years: 10, title: '' });
@@ -4744,7 +4765,7 @@ function loadIsrael() {
 }
 const IL_SECTIONS = {
   breadth: ['רוחב שוק', 'כמה ממניות ת"א 125 משתתפות בתנועה. מחושב מכל מניות המדד (ההרכב העדכני), כל מניה במשקל שווה.', ['il_pct50', 'il_pct200', 'il_adr10', 'il_hl', 'il_mcsi']],
-  trend: ['מגמה, תנודתיות ותיאבון לסיכון', 'ת"א 35 מול הממוצע, מדד הפחד VTA35 והתנודתיות בפועל, ומי מוביל: הבנקים והמניות הבינוניות מול המדד.', ['ta35_ma200', 'vta35', 'ta35_rv20', 'il_ew_rel3', 'il_banks_rel3']],
+  trend: ['מגמה, תנודתיות ותיאבון לסיכון', 'ת"א 35 מול הממוצע, מדד הפחד VTA35, יחס ה-Put/Call באופציות על ת"א 35 והתנודתיות בפועל, ומי מוביל: הבנקים והמניות הבינוניות מול המדד.', ['ta35_ma200', 'vta35', 'il_pc5', 'il_pc_oi', 'ta35_rv20', 'il_ew_rel3', 'il_banks_rel3']],
   foreign: ['כסף זר ושקל', 'במקום נתוני פעילות זרים בבורסה: זרימת הכסף ל-EIS בניו יורק, ביצועי ישראל מול ארה"ב, והשקל.', ['eis_cmf', 'eis_rel', 'ta35_usd', 'usdils_dev', 'usdils', 'eurils']],
   macro: ['מאקרו ישראל', 'ריבית, אינפלציה, אג"ח ממשלתי והפער מול ארה"ב (במקום CDS של ישראל), אבטלה, מחירי דירות ותמחור השוק (אינדיקטור באפט).', ['boi_rate', 'il_cpi_yoy', 'il_cpi_mom', 'il_real_rate', 'il_10y', 'il_spread', 'il_unemp', 'il_house_yoy', 'buffett_il']],
 };
@@ -4921,8 +4942,9 @@ function renderIlSentiment() {
   const notes = `<details class="lagd"><summary>מה יש כאן, ממה זה מחושב, ומה חסר</summary><div class="rs-notes small">
     <p><b>מדד הסנטימנט הישראלי:</b> ממוצע האחוזונים של ${(IL.components || []).length || 10} הרכיבים בטבלה, כל אחד מול 5 השנים שקדמו לו, אחרי התאמת כיוון. נדרשים לפחות 5 רכיבים ביום.</p>
     <p><b>רוחב השוק:</b> מחושב מ-${IL.n} מתוך ${IL.listed || 125} מניות ת"א 125 לפי ההרכב העדכני של המדד${ilMissing()}, כשכל מניה במשקל שווה, ולכן הוא לא זהה למדד הרשמי של הבורסה, שמשוקלל לפי שווי שוק. כשהרכב המדד משתנה, הרשימה מתעדכנת ידנית.</p>
-    <p><b>מה שאין לו מקור חינמי, ומה במקומו:</b> CDS של ישראל ← פער התשואות מול ארה"ב (בלשונית מאקרו, בתצוגת ישראל). פעילות משקיעים זרים בבורסה ← זרימת הכסף ל-EIS ועוצמת השקל. Put/Call ישראלי וסקרי משקיעים מקומיים לא זמינים.</p>
-    <p><b>מקורות:</b> הבורסה בת"א (VTA35), Yahoo Finance (מניות ומדדי ת"א, EIS, שקל), FRED, הלמ"ס ובנק ישראל.</p></div></details>`;
+    <p><b>מה שאין לו מקור חינמי, ומה במקומו:</b> CDS של ישראל ← פער התשואות מול ארה"ב (בלשונית מאקרו, בתצוגת ישראל). פעילות משקיעים זרים בבורסה ← זרימת הכסף ל-EIS ועוצמת השקל. סקרי משקיעים מקומיים לא זמינים.</p>
+    <p><b>Put/Call:</b> מטבלת ה-Put VS Call של הבורסה לאופציות על ת"א 35, כל הסדרות (שבועיות וחודשיות), מ-2018. כמות הפוטים חלקי כמות הקולים ב-5 ימי המסחר האחרונים, ובנפרד היחס בין הפוזיציות הפתוחות. נכלל במדד הסנטימנט הישראלי.</p>
+    <p><b>מקורות:</b> הבורסה בת"א (VTA35, Put/Call), Yahoo Finance (מניות ומדדי ת"א, EIS, שקל), FRED, הלמ"ס ובנק ישראל.</p></div></details>`;
   el.innerHTML = tiles + hero + ilSec('breadth') + ilSec('trend') + ilSec('foreign') + notes;
   macLines('il-ch-breadth', { ids: ['il_pct200', 'il_pct50'], years: 3, mark: [50, ''], title: '' });
 }
@@ -4938,13 +4960,15 @@ function renderIlMomentum() {
   const secs = (IL.sectors || []).filter(x => x.m3 != null).slice().sort((a, b) => b.m3 - a.m3);
   const topRs = (IL.stocks || []).filter(r => r.rs != null).slice().sort((a, b) => b.rs - a.rs || (b.raw ?? -9) - (a.raw ?? -9))[0];
   const ta = S.mk.items['^TA125.TA'];
-  const jt = JKP && (JKP.themes || []).map(t => ({ t, s: jkpSt(t, 'y1') })).filter(o => o.s && o.s.cum != null).sort((a, b) => b.s.cum - a.s.cum);
+  const xe = JKP && jkpExt();
+  const jt = xe ? xe.rows.filter(o => o.ytd != null).map(o => ({ t: o.t, s: { cum: o.ytd } })).sort((a, b) => b.s.cum - a.s.cum)
+    : JKP && (JKP.themes || []).map(t => ({ t, s: jkpSt(t, 'y1') })).filter(o => o.s && o.s.cum != null).sort((a, b) => b.s.cum - a.s.cum);
   const tiles = `<section class="tiles idx-tiles">
     ${pos != null ? `<div class="tile"><span class="k">מניות ת"א 125 עם מומנטום חיובי</span><span class="val">${ltr(fmtN(pos * 100, 0) + '%')}</span><span class="s">12-1 חודשים · ${stks.length} מניות</span></div>` : ''}
     ${ta && ta.y1 != null ? `<button type="button" class="tile mtile" data-x="^TA125.TA"><span class="k">ת"א 125, 12 חודשים</span><span class="val">${ltr(fmtPct(ta.y1))}</span><span class="s">3 חודשים ${ltr(fmtPct(ta.m3))} · מתחילת השנה ${ltr(fmtPct(ta.ytd))}</span></button>` : ''}
     ${secs[0] ? `<div class="tile"><span class="k">הסקטור המוביל, 3 חודשים</span><span class="val">${esc(secs[0].name)}</span><span class="s">${ltr(fmtPct(secs[0].m3))} · החלש: ${esc(secs[secs.length - 1].name)} ${ltr(fmtPct(secs[secs.length - 1].m3))}</span></div>` : ''}
     ${topRs ? `<div class="tile"><span class="k">החזקה לפי RS ‏(6-1)</span><span class="val">${esc(topRs.name)}</span><span class="s">RS ${topRs.rs} · ${ltr(fmtPct(topRs.raw))} · ${esc(names[topRs.sec] || topRs.sec || '')}</span></div>` : ''}
-    ${jt && jt.length ? `<div class="tile"><span class="k">הפקטור המוביל בישראל · JKP, ${jkpPerName('y1')}</span><span class="val">${esc(jt[0].t.name)}</span><span class="s">${ltr(fmtPct(jt[0].s.cum))} · החלש: ${esc(jt[jt.length - 1].t.name)} ${ltr(fmtPct(jt[jt.length - 1].s.cum))}</span></div>` : ''}
+    ${jt && jt.length ? `<div class="tile"><span class="k">${xe ? `הפקטור המוביל בישראל מתחילת ${xe.year} (אומדן)` : `הפקטור המוביל בישראל · JKP, ${jkpPerName('y1')}`}</span><span class="val">${esc(jt[0].t.name)}</span><span class="s">${ltr(fmtPct(jt[0].s.cum))} · החלש: ${esc(jt[jt.length - 1].t.name)} ${ltr(fmtPct(jt[jt.length - 1].s.cum))}</span></div>` : ''}
   </section>`;
   const sectors = `<section class="panel" id="il-sectors"><div class="panel-head"><div><h2>סקטורים בת"א</h2><p class="small muted" style="margin:2px 0 0">סלים במשקל שווה ממניות ת"א 125 בכל סקטור, מהחזק לחלש ב-3 חודשים. לחיצה על כותרת עמודה ממיינת.</p></div></div>
     <div class="tbl-wrap"><table class="ft itbl ftab"><thead><tr><th>#</th><th>סקטור</th><th>מניות</th><th>שבוע</th><th>חודש</th><th>3 ח'</th><th>מתחילת השנה</th><th>12 ח'</th><th>מול ת"א 125, 3 ח'</th></tr></thead><tbody>
@@ -5019,6 +5043,32 @@ function jkpCells(st, opts = {}) {
   return `${heatTd(st.ret, .15)}<td>${st.vol == null ? '—' : ltr(fmtN(st.vol * 100, 1) + '%')}</td><td class="${sh > 0 ? 'up-g' : sh < 0 ? 'up-f' : ''}"><b>${ltr(fmtS(sh, 2))}</b></td>`
     + `<td class="${st.alpha > 0 ? 'up-g' : st.alpha < 0 ? 'up-f' : ''}">${ltr(fmtPct(st.alpha))}</td><td>${ltr(fmtN(st.beta, 2))}</td>${opts.ir ? `<td>${ltr(fmtS(st.ir, 2))}</td>` : ''}${heatTd(st.cum, .3)}`;
 }
+// Forte's estimate for the months after JKP's last file (tools/expo/il_factors.py, attached by pipeline/jkp.py as JKP.ext)
+function jkpExt() {
+  const e = JKP && JKP.ext; if (!e || !e.months || !e.months.length || !e.themes) return null;
+  if (jkpExt.c && jkpExt.c.src === e) return jkpExt.c;
+  const n = e.months.length, year = e.months[n - 1].slice(0, 4);
+  const yi = e.months.map((m, k) => (m.startsWith(year) ? k : -1)).filter(k => k >= 0);
+  const comp = (r, ks) => { let c = 1, any = false; for (const k of ks) { const x = r[k]; if (x == null) continue; c *= 1 + x; any = true; } return any ? c - 1 : null; };
+  const last3 = [n - 3, n - 2, n - 1].filter(k => k >= 0);
+  const byId = Object.fromEntries((JKP.themes || []).map(t => [t.id, t]));
+  const rows = Object.entries(e.themes).map(([id, r]) => ({ id, t: byId[id] || { id, name: id, en: id }, r, ytd: comp(r, yi), m3: comp(r, last3), corr: (e.corr || {})[id] }));
+  const mkt = e.mkt && e.mkt.some(x => x != null) ? { r: e.mkt, ytd: comp(e.mkt, yi), m3: comp(e.mkt, last3), corr: (e.corr || {}).mkt } : null;
+  return (jkpExt.c = { src: e, months: e.months, asof: e.asof, partial: e.partial, themes: e.themes, rows, mkt, year, chars: e.chars || {}, method: e.method || {} });
+}
+function jkpExtHtml(xe) {
+  const ms = xe.months, last = ms.length - 1;
+  const rows = xe.rows.slice().sort((a, b) => (b.ytd ?? -9) - (a.ytd ?? -9));
+  const corrTd = c => (c ? `<td title="${c[1]} חודשים משותפים · ממוצע שנתי: אומדן ${fmtPct(c[2])}, JKP ${fmtPct(c[3])}"><b>${ltr(fmtN(c[0], 2))}</b></td>` : '<td>—</td>');
+  const head = `<tr><th>נושא</th>${ms.map((m, k) => `<th>${jkpMon(m)}${k === last && xe.partial ? '*' : ''}</th>`).join('')}<th>מתחילת ${xe.year}</th><th>3 ח' אחרונים</th><th>מתאם עם JKP</th></tr>`;
+  const body = rows.map(o => `<tr><td><span class="jdot" style="background:${jkpColor(o.id)}"></span><b>${esc(o.t.name)}</b><div class="small muted">${esc((xe.chars[o.id] || []).map(c => c[2]).join(', '))}</div></td>${o.r.map(x => heatTd(x, .05)).join('')}${heatTd(o.ytd, .2)}${heatTd(o.m3, .1)}${corrTd(o.corr)}</tr>`).join('')
+    + (xe.mkt ? `<tr><td><b>שוק המניות בישראל</b><div class="small muted">בשקלים, משוקלל לפי שווי</div></td>${xe.mkt.r.map(x => heatTd(x, .1)).join('')}${heatTd(xe.mkt.ytd, .4)}${heatTd(xe.mkt.m3, .15)}${corrTd(xe.mkt.corr)}</tr>` : '');
+  const missing = (JKP.themes || []).filter(t => !xe.themes[t.id]).map(t => t.name);
+  const md = xe.method || {};
+  return `<div class="panel inner" id="jkpExt"><div class="panel-head"><div><h3>מאז JKP: <bdi dir="ltr">${jkpMon(ms[0])}</bdi> עד ${fmtDate(xe.asof)} · אומדן של פורטה</h3><p class="small muted" style="margin:2px 0 0">התשואה החודשית של כל נושא אחרי החודש האחרון של JKP, מהחזק לחלש מתחילת השנה. מתחת לכל נושא: המאפיינים שמהם הוא בנוי.</p></div></div>
+    <div class="tbl-wrap"><table class="ft itbl fl-heat"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    <p class="small muted" style="margin:0">${xe.partial ? `* ${jkpMon(ms[last])}: מתחילת החודש עד ${fmtDate(xe.asof)}. ` : ''}<b>איך זה נבנה:</b> בסוף כל חודש המניות בבורסה מחולקות לשלישים לפי כל מאפיין${md.bp_min ? ` (נקודות החיתוך מהמניות ששוות יותר מ-${fmtN(md.bp_min / 1e9, 1)} מיליארד ₪)` : ''}, הפקטור הוא השליש הטוב פחות השליש החלש בחודש שאחרי, במשקל לפי שווי עם תקרה, ונושא הוא ממוצע המאפיינים שבו, כמו אצל JKP אבל עם פחות מאפיינים. דוח שנתי נכנס ${md.lag || 91} ימים אחרי סוף השנה. המחירים והדוחות מ-Yahoo Finance, ולכן התשואות בשקלים. <b>"מתאם עם JKP"</b> = המתאם החודשי בין האומדן לסדרה של JKP בחודשים שבהם יש את שניהם (<bdi dir="ltr">${jkpMon(md.first || ms[0])}–${jkpMon(JKP.asof)}</bdi>); מעבר עם העכבר מראה את הממוצע השנתי של כל אחד, שיכול להיות שונה. ${missing.length ? `אין אומדן ל: ${esc(missing.join(', '))}.` : ''}</p></div>`;
+}
 function jkpHtml() {
   const head = `<div class="panel-head"><div><h2>פקטורים בישראל · JKP</h2><p class="small muted" style="margin:2px 0 0">הביצועים של 13 נושאים ו-153 פקטורים בבורסה בתל אביב, לפי Global Factor Data של Jensen, ‏Kelly ו-Pedersen: כל פקטור קונה את השליש ה"טוב" של המניות לפי המאפיין ומוכר את השליש ה"חלש" (long-short), במשקל לפי שווי שוק עם תקרה, ונושא הוא ממוצע של הפקטורים שבו.</p></div>`;
   if (!JKP) return `<section class="panel" id="il-jkp">${head}</div><p class="muted" style="margin:0">נתוני הפקטורים של JKP לא זמינים כרגע. הם יופיעו אחרי העדכון הבא של האתר.</p></section>`;
@@ -5026,7 +5076,8 @@ function jkpHtml() {
   const per = JKP_PER.some(p => p[0] === S.jkpPer) ? S.jkpPer : 'y1';
   const sel = jkpSel();
   const rel = JKP.src && JKP.src.modified ? fmtDate(JKP.src.modified.slice(0, 10)) : '';
-  const note = `<div class="jkp-note"><b>הנתונים עד ${jkpMon(JKP.asof)}.</b> JKP מעדכנים את הנתונים בערך פעם בשנה${rel ? ` (השחרור האחרון: ${rel})` : ' (השחרור האחרון, באוגוסט 2026, מסתיים בדצמבר 2025)'}, ולכן זו תמונה של ביצועי הפקטורים לאורך זמן ולא של המומנטום בחודשים האחרונים. בכל ריצה לילית האתר בודק אם יצא שחרור חדש ומתעדכן לבד.</div>`;
+  const xe = jkpExt();
+  const note = `<div class="jkp-note"><b>הנתונים של JKP עד ${jkpMon(JKP.asof)}.</b> JKP מעדכנים את הנתונים בערך פעם בשנה${rel ? ` (השחרור האחרון: ${rel})` : ' (השחרור האחרון, באוגוסט 2026, מסתיים בדצמבר 2025)'}, והאתר בודק כל לילה אם יצא שחרור חדש. ${xe ? `<b>מ-${jkpMon(xe.months[0])} עד ${fmtDate(xe.asof)}</b> מוצג אומדן של פורטה שנבנה בשיטה של JKP מ-${xe.rows.length} נושאים (בטבלה "מאז JKP" למטה, ובגרף בקו מקווקו). הכיוון של האומדן עקב אחרי JKP בשנים שבהן יש את שניהם, אבל הרמות יכולות להיות שונות.` : 'לכן זו תמונה של ביצועי הפקטורים לאורך זמן ולא של המומנטום בחודשים האחרונים.'}</div>`;
   const perSeg = JKP_PER.map(([k]) => `<button type="button" data-v="${k}" aria-pressed="${per === k}">${k === 'y1' ? jkpPerName('y1') : jkpPerName(k)}</button>`).join('');
   const mk = jkpSt(JKP.mkt, per);
   const th = (JKP.themes || []).map(t => ({ t, s: jkpSt(t, per) }));
@@ -5065,7 +5116,7 @@ function jkpHtml() {
         return `<tr><td><b>${esc(o.t.name)}</b></td>${ms.map((m, i) => heatTd(r[off + i], .05)).join('')}${heatTd(y && y.cum, .3)}</tr>`; }).join('')}
       <tr><td><b>שוק המניות בישראל</b></td>${ms.map((m, i) => heatTd(JKP.mkt.r[off + i], .15)).join('')}${heatTd((jkpSt(JKP.mkt, 'y1') || {}).cum, .6)}</tr>
       </tbody></table></div></details>` : '';
-  const chart = `<div class="panel inner"><div class="panel-head"><h3>תשואה מצטברת לפי נושא · ${jkpRange(per)}</h3><div class="seg" role="group" aria-label="סוג התשואה" id="jkpAdj"><button type="button" data-v="0" aria-pressed="${!S.jkpAdj}">תשואה</button><button type="button" data-v="1" aria-pressed="${!!S.jkpAdj}">בניטרול השוק</button></div></div>
+  const chart = `<div class="panel inner"><div class="panel-head"><h3>תשואה מצטברת לפי נושא · ${jkpRange(per)}${xe && !S.jkpAdj ? ` <span class="small muted">· מקווקו: אומדן עד ${fmtDate(xe.asof)}</span>` : ''}</h3><div class="seg" role="group" aria-label="סוג התשואה" id="jkpAdj"><button type="button" data-v="0" aria-pressed="${!S.jkpAdj}">תשואה</button><button type="button" data-v="1" aria-pressed="${!!S.jkpAdj}">בניטרול השוק</button></div></div>
     <div class="chart cx sm2" id="jkpChart" role="img" aria-label="תשואה מצטברת של נושאי הפקטורים בישראל"></div>
     <p class="small muted" style="margin:0">${seg === 'themes' ? 'לחיצה על נושא בטבלה מוסיפה אותו לגרף או מסירה אותו. ' : ''}"בניטרול השוק" = התשואה פחות בטא × תשואת השוק בתקופה, כלומר רק החלק שלא מוסבר בתנועה של כל השוק.${!(JKP_PER.find(p => p[0] === per) || [0, 0])[1] || per === 'y10' ? ' בתקופות הארוכות הסולם לוגריתמי: אותו מרחק = אותו אחוז שינוי.' : ''}</p></div>`;
   const src = JKP.src || {};
@@ -5074,6 +5125,7 @@ function jkpHtml() {
     ${note}
     <div class="xtools"><span class="small muted">תקופה</span><div class="seg" role="group" aria-label="תקופה" id="jkpPer">${perSeg}</div><span class="small muted">${jkpRange(per)} · מיון לפי שארפ; לחיצה על כותרת עמודה ממיינת</span></div>
     ${tiles}
+    ${xe && seg === 'themes' ? jkpExtHtml(xe) : ''}
     ${table}
     ${chart}
     ${heat}
@@ -5090,7 +5142,7 @@ function drawJkp() {
   const n = (JKP_PER.find(p => p[0] === per) || [0, 0])[1], ms = JKP.months, i0 = n ? Math.max(0, ms.length - n) : 0;
   const tOf = m => { const [y, mo] = m.split('-'); return Date.UTC(+y, +mo, 0); };
   const ids = (JKP.themes || []).filter(t => jkpSel().has(t.id));
-  const mr = JKP.mkt.r, log = !n || n >= 120;
+  const mr = JKP.mkt.r, log = !n || n >= 120, xe = jkpExt();
   const series = ids.map(t => {
     const r = JKP.series[t.id] || [], b = S.jkpAdj ? ((jkpSt(t, per) || {}).beta || 0) : 0;
     let c = 1, started = false; const data = [];
@@ -5101,13 +5153,19 @@ function drawJkp() {
       c *= 1 + x - b * (mr[i] || 0); data.push(pt(tOf(ms[i])));
     }
     const col = jkpColor(t.id);
-    return { name: t.name, type: 'line', data, showSymbol: n && n <= 36, symbolSize: 4, lineStyle: { width: t.id === 'momentum' ? 2.6 : 1.6, color: col }, itemStyle: { color: col } };
-  });
+    const main = { name: t.name, type: 'line', data, showSymbol: n && n <= 36, symbolSize: 4, lineStyle: { width: t.id === 'momentum' ? 2.6 : 1.6, color: col }, itemStyle: { color: col } };
+    // Forte's estimate after JKP's last month, from where the line ends (not in the market-neutral view: no beta for it)
+    const xr = xe && !S.jkpAdj && xe.themes[t.id];
+    if (!xr || !data.length) return [main];
+    const cont = [data[data.length - 1]];
+    xe.months.forEach((m, k) => { const x = xr[k]; if (x == null) return; c *= 1 + x; cont.push(pt(tOf(m))); });
+    return [main, { name: t.name + ' (אומדן)', type: 'line', data: cont, showSymbol: false, lineStyle: { width: 1.6, type: 'dashed', color: col }, itemStyle: { color: col } }];
+  }).flat();
   if (!series.length) { el.innerHTML = '<p class="muted" style="padding:16px">בחרו נושא בטבלה כדי להציג אותו בגרף.</p>'; return; }
   const ink = tok('--ink'), muted = tok('--muted'), line = tok('--line'), line2 = tok('--line-2'), surface = tok('--surface');
   const c = echarts.init(el); idxCharts.push(c);
-  c.setOption({ ...chartBase(), grid: { left: 64, right: 16, top: 40, bottom: 30 }, legend: { top: 0, right: 0, selectedMode: false, textStyle: { color: ink, fontSize: 11 }, itemWidth: 14, itemHeight: 3 },
-    tooltip: { trigger: 'axis', backgroundColor: surface, borderColor: line, textStyle: { color: ink }, formatter: ps => { const d = new Date(ps[0].value[0]); return `<div dir="rtl" style="text-align:right">${d.getUTCMonth() + 1}/${d.getUTCFullYear()}${ps.slice().sort((a, b) => b.value[1] - a.value[1]).map(p => `<br>${p.marker}${esc(p.seriesName)}: <b dir="ltr">${fmtS(log ? (p.value[1] - 1) * 100 : p.value[1], 1)}%</b>`).join('')}</div>`; } },
+  c.setOption({ ...chartBase(), grid: { left: 64, right: 16, top: 40, bottom: 30 }, legend: { top: 0, right: 0, selectedMode: false, data: series.filter(x => !/\(אומדן\)$/.test(x.name)).map(x => x.name), textStyle: { color: ink, fontSize: 11 }, itemWidth: 14, itemHeight: 3 },
+    tooltip: { trigger: 'axis', backgroundColor: surface, borderColor: line, textStyle: { color: ink }, formatter: ps => { const d = new Date(ps[0].value[0]); const seen = new Set(); ps = ps.filter(p => { const k = p.seriesName.replace(' (אומדן)', ''); if (seen.has(k)) return false; seen.add(k); return true; }); return `<div dir="rtl" style="text-align:right">${d.getUTCMonth() + 1}/${d.getUTCFullYear()}${ps.slice().sort((a, b) => b.value[1] - a.value[1]).map(p => `<br>${p.marker}${esc(p.seriesName)}: <b dir="ltr">${fmtS(log ? (p.value[1] - 1) * 100 : p.value[1], 1)}%</b>`).join('')}</div>`; } },
     xAxis: { type: 'time', axisLabel: { color: muted, hideOverlap: true }, axisLine: { lineStyle: { color: line } } },
     yAxis: log ? { type: 'log', logBase: 2, axisLabel: { color: muted, formatter: v => (Math.abs(v - 1) < 1e-9 ? '0' : fmtS((v - 1) * 100, 0)) + '%' }, splitLine: { lineStyle: { color: line2 } }, name: 'סולם לוגריתמי', nameTextStyle: { color: muted, fontSize: 10 } }
       : { type: 'value', scale: true, axisLabel: { color: muted, formatter: v => v + '%' }, splitLine: { lineStyle: { color: line2 } } },
