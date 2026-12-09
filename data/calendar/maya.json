@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-09T06:14+00:00",
+"asof": "2026-12-09T21:46+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5550,6 +5550,34 @@
 ]
 },
 {
+"id": "אב-גד-2026-12-14",
+"ticker": "אב-גד",
+"market": "IL",
+"date": "2026-12-14",
+"session": "TBD",
+"period": "Q3 2026",
+"status": "confirmed",
+"release": {
+"text": "מועד פרסום הדוח לא נרשם במאיה; רשומה שיחת ועידה"
+},
+"call": {
+"time": "10:00",
+"tz": "Asia/Jerusalem",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 1829,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/reports/1787470"
+}
+]
+},
+{
 "id": "פרופדו-2026-12-22",
 "ticker": "פרופדו",
 "market": "IL",
@@ -5574,6 +5602,34 @@
 {
 "label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
 "url": "https://maya.tase.co.il/he/reports/1785959"
+}
+]
+},
+{
+"id": "TEVA-2027-01-27",
+"ticker": "TEVA",
+"market": "IL",
+"date": "2027-01-27",
+"session": "BMO",
+"period": "FY 2026",
+"status": "confirmed",
+"release": {
+"text": "שעת הפרסום לא צוינה במאיה"
+},
+"call": {
+"time": "08:00",
+"tz": "America/New_York",
+"confirmed": true,
+"note": null,
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 629,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/corporate-actions/financial-scheduled"
 }
 ]
 }
@@ -5603,8 +5659,24 @@
 "country": "IL",
 "exchange": "TASE"
 },
+"אב-גד": {
+"name": "אב-גד",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
 "פרופדו": {
 "name": "פרופדו",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"TEVA": {
+"name": "טבע · TEVA",
 "tags": [
 "TASE"
 ],
@@ -7109,14 +7181,6 @@
 },
 "UMH": {
 "name": "יו.אמ.איץ' · UMH",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"TEVA": {
-"name": "טבע · TEVA",
 "tags": [
 "TASE"
 ],
