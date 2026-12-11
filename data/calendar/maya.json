@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-10T21:50+00:00",
+"asof": "2026-12-11T00:22+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5635,22 +5635,6 @@
 }
 ],
 "profiles": {
-"בסט קבוצה": {
-"name": "בסט קבוצה",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"איסתא": {
-"name": "איסתא",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
 "אב-גד": {
 "name": "אב-גד",
 "tags": [
@@ -5669,6 +5653,22 @@
 },
 "TEVA": {
 "name": "טבע · TEVA",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"בסט קבוצה": {
+"name": "בסט קבוצה",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"איסתא": {
+"name": "איסתא",
 "tags": [
 "TASE"
 ],
