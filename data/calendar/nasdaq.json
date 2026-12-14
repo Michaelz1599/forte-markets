@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-14T05:54+00:00",
+"asof": "2026-12-14T21:50+00:00",
 "events": [
 {
 "id": "KOF-2026-10-26",
@@ -27080,7 +27080,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12763281400.0,
+"mcap": 12694170600.0,
 "name": "Toll Brothers, Inc.",
 "sources": [
 {
@@ -27118,7 +27118,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 84774306000.0,
+"mcap": 83361939000.0,
 "name": "Synopsys, Inc.",
 "sources": [
 {
@@ -27156,7 +27156,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50891112000.0,
+"mcap": 50948084000.0,
 "name": "AutoZone, Inc.",
 "sources": [
 {
@@ -27194,7 +27194,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 32068919300.0,
+"mcap": 32105775100.0,
 "name": "Sunbelt Rentals Holdings, Inc.",
 "sources": [
 {
@@ -27232,7 +27232,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 27346589700.0,
+"mcap": 27295684600.0,
 "name": "Caseys General Stores, Inc.",
 "sources": [
 {
@@ -27270,7 +27270,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13451020300.0,
+"mcap": 14158665700.0,
 "name": "SailPoint, Inc.",
 "sources": [
 {
@@ -27308,7 +27308,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12738251800.0,
+"mcap": 10501610500.0,
 "name": "GameStop Corporation",
 "sources": [
 {
@@ -27346,7 +27346,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 1540259450000.0,
+"mcap": 1674589370000.0,
 "name": "Broadcom Inc.",
 "sources": [
 {
@@ -27384,7 +27384,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 79402639000.0,
+"mcap": 80910787000.0,
 "name": "Adobe Inc.",
 "sources": [
 {
@@ -27422,7 +27422,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10127128600.0,
+"mcap": 10496387100.0,
 "name": "Chewy, Inc.",
 "sources": [
 {
@@ -27460,7 +27460,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 473245614000.0,
+"mcap": 465505550000.0,
 "name": "Costco Wholesale Corporation",
 "sources": [
 {
@@ -27498,7 +27498,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 33122218000.0,
+"mcap": 34460889000.0,
 "name": "Ciena Corporation",
 "sources": [
 {
@@ -27536,7 +27536,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 292576690000.0,
+"mcap": 293846680000.0,
 "name": "Oracle Corporation",
 "sources": [
 {
@@ -27574,7 +27574,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 190301733000.0,
+"mcap": 188662039000.0,
 "name": "BHP Group Limited",
 "sources": [
 {
@@ -27605,7 +27605,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 49460146000.0,
+"mcap": 50863309000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27643,7 +27643,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 49460146000.0,
+"mcap": 50863309000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27674,7 +27674,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 17672851500.0,
+"mcap": 18157436900.0,
 "name": "Nordson Corporation",
 "sources": [
 {
@@ -27712,7 +27712,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 23793281000.0,
+"mcap": 23916556300.0,
 "name": "Jabil Inc.",
 "sources": [
 {
@@ -27750,7 +27750,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18042353700.0,
+"mcap": 18059008000.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27788,7 +27788,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18042353700.0,
+"mcap": 18059008000.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27819,7 +27819,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 803991260000.0,
+"mcap": 857207800000.0,
 "name": "Micron Technology, Inc.",
 "sources": [
 {
@@ -27857,7 +27857,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 161047544000.0,
+"mcap": 160296157000.0,
 "name": "Accenture plc",
 "sources": [
 {
@@ -27895,7 +27895,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 87475642000.0,
+"mcap": 88583479000.0,
 "name": "Cintas Corporation",
 "sources": [
 {
@@ -27933,7 +27933,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50634179000.0,
+"mcap": 50738151000.0,
 "name": "Nike, Inc.",
 "sources": [
 {
@@ -27971,7 +27971,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 17061866500.0,
+"mcap": 16864032800.0,
 "name": "General Mills, Inc.",
 "sources": [
 {
@@ -27981,7 +27981,7 @@
 ],
 "consensus": {
 "period": "רבעון נוכחי",
-"eps": 0.96,
+"eps": 0.95,
 "epsN": 7.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
@@ -28009,7 +28009,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12800763900.0,
+"mcap": 12813602800.0,
 "name": "Korea Electric Power Corporation",
 "sources": [
 {
@@ -28047,7 +28047,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 11130465300.0,
+"mcap": 10868058100.0,
 "name": "FactSet Research Systems Inc.",
 "sources": [
 {
@@ -28085,7 +28085,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 39141601000.0,
+"mcap": 39612215000.0,
 "name": "Carnival Corporation Ltd.",
 "sources": [
 {
@@ -28123,7 +28123,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 26377080800.0,
+"mcap": 26240176100.0,
 "name": "Darden Restaurants, Inc.",
 "sources": [
 {
@@ -28161,7 +28161,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 40111878000.0,
+"mcap": 39378559000.0,
 "name": "Paychex, Inc.",
 "sources": [
 {
