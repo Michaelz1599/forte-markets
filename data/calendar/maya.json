@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-14T21:50+00:00",
+"asof": "2026-12-15T00:22+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5635,14 +5635,6 @@
 }
 ],
 "profiles": {
-"אב-גד": {
-"name": "אב-גד",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
 "פרופדו": {
 "name": "פרופדו",
 "tags": [
@@ -5653,6 +5645,14 @@
 },
 "TEVA": {
 "name": "טבע · TEVA",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"אב-גד": {
+"name": "אב-גד",
 "tags": [
 "TASE"
 ],
