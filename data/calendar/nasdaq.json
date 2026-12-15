@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-15T05:58+00:00",
+"asof": "2026-12-15T15:52+00:00",
 "events": [
 {
 "id": "KOF-2026-10-26",
@@ -27080,7 +27080,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12694170600.0,
+"mcap": 12242650100.0,
 "name": "Toll Brothers, Inc.",
 "sources": [
 {
@@ -27118,7 +27118,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 83361939000.0,
+"mcap": 86916801000.0,
 "name": "Synopsys, Inc.",
 "sources": [
 {
@@ -27156,7 +27156,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50948084000.0,
+"mcap": 50420511000.0,
 "name": "AutoZone, Inc.",
 "sources": [
 {
@@ -27194,7 +27194,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 32105775100.0,
+"mcap": 31299037200.0,
 "name": "Sunbelt Rentals Holdings, Inc.",
 "sources": [
 {
@@ -27232,7 +27232,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 27295684600.0,
+"mcap": 27939766300.0,
 "name": "Caseys General Stores, Inc.",
 "sources": [
 {
@@ -27270,7 +27270,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 14158665700.0,
+"mcap": 13997576200.0,
 "name": "SailPoint, Inc.",
 "sources": [
 {
@@ -27308,7 +27308,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10501610500.0,
+"mcap": 10183533600.0,
 "name": "GameStop Corporation",
 "sources": [
 {
@@ -27346,7 +27346,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 1674589370000.0,
+"mcap": 1661796090000.0,
 "name": "Broadcom Inc.",
 "sources": [
 {
@@ -27384,7 +27384,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 80910787000.0,
+"mcap": 79758754000.0,
 "name": "Adobe Inc.",
 "sources": [
 {
@@ -27422,7 +27422,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10496387100.0,
+"mcap": 10596697100.0,
 "name": "Chewy, Inc.",
 "sources": [
 {
@@ -27460,7 +27460,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 465505550000.0,
+"mcap": 460037784000.0,
 "name": "Costco Wholesale Corporation",
 "sources": [
 {
@@ -27498,7 +27498,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 34460889000.0,
+"mcap": 35432108000.0,
 "name": "Ciena Corporation",
 "sources": [
 {
@@ -27519,11 +27519,11 @@
 "ticker": "ORCL",
 "market": "US",
 "date": "2026-12-14",
-"session": "AMC",
+"session": "TBD",
 "period": "Nov/2026",
 "status": "listed",
 "release": {
-"text": "after market close",
+"text": "שעה לא צוינה",
 "tz": "America/New_York"
 },
 "call": {
@@ -27712,7 +27712,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 23916556300.0,
+"mcap": 23963770900.0,
 "name": "Jabil Inc.",
 "sources": [
 {
@@ -27750,7 +27750,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18059008000.0,
+"mcap": 17338169300.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27788,7 +27788,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18059008000.0,
+"mcap": 17338169300.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27829,7 +27829,7 @@
 ],
 "consensus": {
 "period": "רבעון נוכחי",
-"eps": 38.01,
+"eps": 38.22,
 "epsN": 8.0,
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
@@ -28085,7 +28085,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 39612215000.0,
+"mcap": 38213820000.0,
 "name": "Carnival Corporation Ltd.",
 "sources": [
 {
@@ -28123,7 +28123,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 26240176100.0,
+"mcap": 26313719800.0,
 "name": "Darden Restaurants, Inc.",
 "sources": [
 {
@@ -28161,7 +28161,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 39378559000.0,
+"mcap": 38901547000.0,
 "name": "Paychex, Inc.",
 "sources": [
 {
