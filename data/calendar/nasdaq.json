@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-15T15:52+00:00",
+"asof": "2026-12-16T00:21+00:00",
 "events": [
 {
 "id": "KOF-2026-10-26",
@@ -27536,7 +27536,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 293846680000.0,
+"mcap": 298140369000.0,
 "name": "Oracle Corporation",
 "sources": [
 {
@@ -27574,7 +27574,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 188662039000.0,
+"mcap": 181143077000.0,
 "name": "BHP Group Limited",
 "sources": [
 {
@@ -27605,7 +27605,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50863309000.0,
+"mcap": 51010056000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27643,7 +27643,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50863309000.0,
+"mcap": 51010056000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27674,7 +27674,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18157436900.0,
+"mcap": 18075557900.0,
 "name": "Nordson Corporation",
 "sources": [
 {
@@ -27819,7 +27819,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 857207800000.0,
+"mcap": 837837780000.0,
 "name": "Micron Technology, Inc.",
 "sources": [
 {
@@ -27857,7 +27857,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 160296157000.0,
+"mcap": 156948398000.0,
 "name": "Accenture plc",
 "sources": [
 {
@@ -27895,7 +27895,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 88583479000.0,
+"mcap": 87578886000.0,
 "name": "Cintas Corporation",
 "sources": [
 {
@@ -27933,7 +27933,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50738151000.0,
+"mcap": 51272860000.0,
 "name": "Nike, Inc.",
 "sources": [
 {
@@ -27971,7 +27971,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 16864032800.0,
+"mcap": 16799870000.0,
 "name": "General Mills, Inc.",
 "sources": [
 {
@@ -28009,7 +28009,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12813602800.0,
+"mcap": 13571120100.0,
 "name": "Korea Electric Power Corporation",
 "sources": [
 {
@@ -28047,7 +28047,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10868058100.0,
+"mcap": 10579902500.0,
 "name": "FactSet Research Systems Inc.",
 "sources": [
 {
