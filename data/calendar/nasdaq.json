@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-16T09:47+00:00",
+"asof": "2026-12-17T00:24+00:00",
 "events": [
 {
 "id": "KOF-2026-10-26",
@@ -27080,7 +27080,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 12242650100.0,
+"mcap": 11896177700.0,
 "name": "Toll Brothers, Inc.",
 "sources": [
 {
@@ -27118,7 +27118,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 86916801000.0,
+"mcap": 85703737000.0,
 "name": "Synopsys, Inc.",
 "sources": [
 {
@@ -27156,7 +27156,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 50420511000.0,
+"mcap": 47545582000.0,
 "name": "AutoZone, Inc.",
 "sources": [
 {
@@ -27194,7 +27194,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 31299037200.0,
+"mcap": 31380938800.0,
 "name": "Sunbelt Rentals Holdings, Inc.",
 "sources": [
 {
@@ -27232,7 +27232,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 27939766300.0,
+"mcap": 28220123100.0,
 "name": "Caseys General Stores, Inc.",
 "sources": [
 {
@@ -27270,7 +27270,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13997576200.0,
+"mcap": 13934290900.0,
 "name": "SailPoint, Inc.",
 "sources": [
 {
@@ -27308,7 +27308,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10183533600.0,
+"mcap": 10420829200.0,
 "name": "GameStop Corporation",
 "sources": [
 {
@@ -27346,7 +27346,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 1661796090000.0,
+"mcap": 1670531780000.0,
 "name": "Broadcom Inc.",
 "sources": [
 {
@@ -27384,7 +27384,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 79758754000.0,
+"mcap": 77108306000.0,
 "name": "Adobe Inc.",
 "sources": [
 {
@@ -27422,7 +27422,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10596697100.0,
+"mcap": 10035333100.0,
 "name": "Chewy, Inc.",
 "sources": [
 {
@@ -27460,7 +27460,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 460037784000.0,
+"mcap": 449053426000.0,
 "name": "Costco Wholesale Corporation",
 "sources": [
 {
@@ -27498,7 +27498,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 35432108000.0,
+"mcap": 34841006000.0,
 "name": "Ciena Corporation",
 "sources": [
 {
@@ -27536,7 +27536,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 298140369000.0,
+"mcap": 327531069000.0,
 "name": "Oracle Corporation",
 "sources": [
 {
@@ -27553,12 +27553,12 @@
 }
 },
 {
-"id": "BHP-2026-12-15",
-"ticker": "BHP",
+"id": "HEI-2026-12-15",
+"ticker": "HEI",
 "market": "US",
 "date": "2026-12-15",
 "session": "TBD",
-"period": "Sep/2026",
+"period": "Oct/2026",
 "status": "listed",
 "release": {
 "text": "שעה לא צוינה",
@@ -27574,38 +27574,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 181143077000.0,
-"name": "BHP Group Limited",
-"sources": [
-{
-"label": "Nasdaq · Earnings Calendar",
-"url": "https://www.nasdaq.com/market-activity/earnings"
-}
-]
-},
-{
-"id": "HEI-2026-12-15",
-"ticker": "HEI",
-"market": "US",
-"date": "2026-12-15",
-"session": "AMC",
-"period": "Oct/2026",
-"status": "listed",
-"release": {
-"text": "after market close",
-"tz": "America/New_York"
-},
-"call": {
-"time": null,
-"tz": "America/New_York",
-"confirmed": false,
-"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
-"webcast": null,
-"dial": null
-},
-"links": {},
-"nasdaq": true,
-"mcap": 51010056000.0,
+"mcap": 49963274000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27626,11 +27595,11 @@
 "ticker": "HEI-A",
 "market": "US",
 "date": "2026-12-15",
-"session": "AMC",
+"session": "TBD",
 "period": "Oct/2026",
 "status": "listed",
 "release": {
-"text": "after market close",
+"text": "שעה לא צוינה",
 "tz": "America/New_York"
 },
 "call": {
@@ -27643,7 +27612,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 51010056000.0,
+"mcap": 49963274000.0,
 "name": "Heico Corporation",
 "sources": [
 {
@@ -27657,11 +27626,11 @@
 "ticker": "NDSN",
 "market": "US",
 "date": "2026-12-15",
-"session": "AMC",
+"session": "TBD",
 "period": "Oct/2026",
 "status": "listed",
 "release": {
-"text": "after market close",
+"text": "שעה לא צוינה",
 "tz": "America/New_York"
 },
 "call": {
@@ -27674,7 +27643,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 18075557900.0,
+"mcap": 17773111300.0,
 "name": "Nordson Corporation",
 "sources": [
 {
@@ -27712,7 +27681,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 23963770900.0,
+"mcap": 24383576100.0,
 "name": "Jabil Inc.",
 "sources": [
 {
@@ -27750,7 +27719,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 17338169300.0,
+"mcap": 17000350700.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27788,7 +27757,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 17338169300.0,
+"mcap": 17000350700.0,
 "name": "Lennar Corporation",
 "sources": [
 {
@@ -27819,7 +27788,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 837837780000.0,
+"mcap": 841926970000.0,
 "name": "Micron Technology, Inc.",
 "sources": [
 {
@@ -27857,7 +27826,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 156948398000.0,
+"mcap": 152815714000.0,
 "name": "Accenture plc",
 "sources": [
 {
@@ -27895,7 +27864,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 87578886000.0,
+"mcap": 85978669000.0,
 "name": "Cintas Corporation",
 "sources": [
 {
@@ -27933,7 +27902,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 51272860000.0,
+"mcap": 50203439000.0,
 "name": "Nike, Inc.",
 "sources": [
 {
@@ -27971,7 +27940,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 16799870000.0,
+"mcap": 16404201500.0,
 "name": "General Mills, Inc.",
 "sources": [
 {
@@ -28009,7 +27978,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 13571120100.0,
+"mcap": 13006192600.0,
 "name": "Korea Electric Power Corporation",
 "sources": [
 {
@@ -28047,7 +28016,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 10579902500.0,
+"mcap": 10274818000.0,
 "name": "FactSet Research Systems Inc.",
 "sources": [
 {
@@ -28085,7 +28054,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 38213820000.0,
+"mcap": 38065914000.0,
 "name": "Carnival Corporation Ltd.",
 "sources": [
 {
@@ -28123,7 +28092,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 26313719800.0,
+"mcap": 25697089500.0,
 "name": "Darden Restaurants, Inc.",
 "sources": [
 {
@@ -28138,6 +28107,37 @@
 "source": "Nasdaq (Zacks)",
 "quality": "normal"
 }
+},
+{
+"id": "BHP-2026-12-22",
+"ticker": "BHP",
+"market": "US",
+"date": "2026-12-22",
+"session": "TBD",
+"period": "Sep/2026",
+"status": "listed",
+"release": {
+"text": "שעה לא צוינה",
+"tz": "America/New_York"
+},
+"call": {
+"time": null,
+"tz": "America/New_York",
+"confirmed": false,
+"note": "שעת השיחה לא נאספה (לוח Nasdaq)",
+"webcast": null,
+"dial": null
+},
+"links": {},
+"nasdaq": true,
+"mcap": 180945273000.0,
+"name": "BHP Group Limited",
+"sources": [
+{
+"label": "Nasdaq · Earnings Calendar",
+"url": "https://www.nasdaq.com/market-activity/earnings"
+}
+]
 },
 {
 "id": "PAYX-2026-12-22",
@@ -28161,7 +28161,7 @@
 },
 "links": {},
 "nasdaq": true,
-"mcap": 38901547000.0,
+"mcap": 37869203000.0,
 "name": "Paychex, Inc.",
 "sources": [
 {
