@@ -1,13 +1,13 @@
 {
  "d": "2026-12-17",
- "at": "2026-12-17T18:40",
- "snapAt": "2026-12-17 20:40",
+ "at": "2026-12-17T20:32",
+ "snapAt": "2026-12-17 22:32",
  "heldAsof": "2026-11-11",
  "stats": {
   "held": 139,
   "compared": 100,
   "flagged": 12,
-  "newFlags": 4,
+  "newFlags": 0,
   "pairsPriced": 73,
   "pairs": 73
  },
@@ -90,7 +90,7 @@
    "ss": 135,
    "durH": 1.38,
    "durO": 0.73,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "2510303",
@@ -110,7 +110,7 @@
    "ss": 115,
    "durH": 2.82,
    "durO": 2.19,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1216621",
@@ -130,7 +130,7 @@
    "ss": 129,
    "durH": 2.32,
    "durO": 3.25,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1231307",
@@ -190,7 +190,7 @@
    "ss": 121,
    "durH": 0.96,
    "durO": 1.1,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1175975",
@@ -253,41 +253,5 @@
    "isNew": false
   }
  ],
- "gone": [
-  {
-   "held": "1160258",
-   "heldName": "נמקו ב",
-   "otherName": "נמקו ד",
-   "k": "free",
-   "since": "2026-12-11"
-  },
-  {
-   "held": "1165141",
-   "heldName": "מגה אור ט",
-   "otherName": "מגה אור יב",
-   "k": "free",
-   "since": "2026-12-11"
-  },
-  {
-   "held": "6130223",
-   "heldName": "ישרס טז",
-   "otherName": "ישרס יח",
-   "k": "free",
-   "since": "2026-12-11"
-  },
-  {
-   "held": "1194638",
-   "heldName": "מליסרון כא",
-   "otherName": "מליסרון כ",
-   "k": "free",
-   "since": "2026-12-11"
-  },
-  {
-   "held": "1161322",
-   "heldName": "ווסטדייל ב",
-   "otherName": "ווסטדייל ג",
-   "k": "sec",
-   "since": "2026-12-11"
-  }
- ]
+ "gone": []
 }
