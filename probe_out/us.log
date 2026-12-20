@@ -1,0 +1,21 @@
+
+1 Failed download:
+['AEON']: OperationalError('database is locked')
+3867 מתוך 3868 מניות עד 2026-12-18, היסטוריה ל-3867 חדשות, 1 בלי נתונים ב-Yahoo · 183 שניות
+chunk 2700+100 from 2022-01-01: 100 with data, 4.6s
+chunk 2800+100 from 2022-01-01: 100 with data, 4.3s
+chunk 2900+100 from 2022-01-01: 100 with data, 4.2s
+chunk 3000+100 from 2022-01-01: 100 with data, 4.3s
+chunk 3100+100 from 2022-01-01: 100 with data, 4.5s
+chunk 3200+100 from 2022-01-01: 100 with data, 4.1s
+chunk 3300+100 from 2022-01-01: 100 with data, 4.5s
+chunk 3400+100 from 2022-01-01: 100 with data, 4.3s
+chunk 3500+100 from 2022-01-01: 100 with data, 4.6s
+chunk 3600+100 from 2022-01-01: 100 with data, 4.4s
+chunk 3700+100 from 2022-01-01: 100 with data, 4.7s
+chunk 3800+68 from 2022-01-01: 68 with data, 2.7s
+3862 מניות עד 2026-12-18 · σ שנתי ל-3709
+
+real	3m12.728s
+user	1m29.093s
+sys	0m7.920s
