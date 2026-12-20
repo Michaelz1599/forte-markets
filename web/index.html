@@ -522,6 +522,29 @@ td.rsc { white-space: nowrap; }
   .rs-tools .fld:nth-child(n+3) { grid-column: 1 / -1; }
 }
 
+/* ---------- statistics: annualized volatility ---------- */
+.rsb.vt { background: var(--warn); color: var(--surface); }
+.rsb.vh { background: var(--warn-bg); color: var(--warn); }
+.rsb.vl { background: var(--greed-bg); color: var(--greed); }
+.sttbl th.on, .sttbl th.on .thb { background: var(--t2); color: var(--t2-ink); }
+.sttbl td.sv { font-variant-numeric: tabular-nums; text-align: center; }
+.sttbl td.sv.on { font-weight: 800; box-shadow: inset 0 0 0 1px var(--t2); }
+.sttbl .co { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jw { color: var(--warn); font-weight: 800; margin-inline-start: 4px; cursor: help; }
+.st-tools { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto; }
+.st-ctl { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; }
+.st-ctl .fld > .seg, .st-tools .fld > .seg { justify-self: start; }
+.st-chk { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.chart.st-c { height: 290px; }
+.st-note p { margin: 0 0 8px; line-height: 1.7; }
+.st-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-2); }
+.st-leg i { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid currentColor; vertical-align: 4px; margin-inline-end: 5px; }
+.st-leg i.dash { border-top-style: dashed; }
+.st-leg i.dot { border-top-style: dotted; }
+.tile.st-warn { border-color: var(--warn); background: var(--warn-bg); }
+@media (max-width: 900px) { .st-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 640px) { .st-ctl { gap: 8px 12px; } .st-ctl .seg button { padding: 6px 9px; font-size: 13px; } }
+
 /* ================= site chrome (v3) ================= */
 :root { --r: 12px; --shadow-1: 0 1px 2px rgba(0, 47, 34, .05), 0 4px 14px rgba(0, 47, 34, .06); --shadow-2: 0 2px 4px rgba(0, 47, 34, .06), 0 14px 34px rgba(0, 47, 34, .12); --ease: cubic-bezier(.2, .7, .2, 1); }
 body.noscroll { overflow: hidden; }
@@ -545,6 +568,9 @@ body.scrolled .mast { box-shadow: 0 1px 0 rgba(154, 212, 185, .35), 0 10px 30px 
 .car:hover { opacity: 1; background: rgba(0, 47, 34, .12); }
 .dd { position: absolute; top: 100%; inset-inline-start: -8px; padding-top: 10px; z-index: 40; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s linear .18s; }
 .navi.open .dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+/* a tab's menu opens towards the side with room (fitMenus): anchored on the tab's right side, the menus of the tabs at the
+   left end of the bar stuck out past the window (and, even while hidden, made the page scroll sideways) */
+.dd.flip { inset-inline-start: auto; inset-inline-end: -8px; }
 @media (hover: hover) { .navi:hover .dd { opacity: 1; visibility: visible; transform: none; transition-delay: .06s; } }
 .dd-card { width: 300px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-2); padding: 8px; display: grid; }
 .dd-desc { margin: 4px 8px 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
@@ -619,7 +645,7 @@ body.scrolled .mast { box-shadow: 0 1px 0 rgba(154, 212, 185, .35), 0 10px 30px 
 .tile.rv.in:hover { transform: translateY(-2px); }
 main.view:not([hidden]) { animation: viewIn .35s var(--ease); }
 @keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
-[id^="grp-"], [id^="ig-"], [id^="mac-"], [id^="il-"], #momFac, #rsPanel, #momGlob, #momSp, #xstrip, #howH, #anTop, .hero, #idxBody { scroll-margin-top: 120px; }
+[id^="grp-"], [id^="ig-"], [id^="mac-"], [id^="il-"], [id^="st-"], #momFac, #rsPanel, #momGlob, #momSp, #xstrip, #howH, #anTop, .hero, #idxBody { scroll-margin-top: 120px; }
 .to-top { position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 30; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-2); display: grid; place-items: center; cursor: pointer; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s var(--ease); }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1227,6 +1253,7 @@ body.mk-present .st-body, body.mk-present .co-desc { font-size: 17px; }
       <div class="navi" data-nav="indices"><button class="tab" role="tab" id="tab-indices" data-tab="indices" aria-selected="false">מדדים מובילים<span class="car" aria-hidden="true"></span></button><div class="dd" data-dd="indices"></div></div>
       <div class="navi" data-nav="momentum"><button class="tab" role="tab" id="tab-momentum" data-tab="momentum" aria-selected="false">מומנטום<span class="car" aria-hidden="true"></span></button><div class="dd" data-dd="momentum"></div></div>
       <div class="navi" data-nav="macro"><button class="tab" role="tab" id="tab-macro" data-tab="macro" aria-selected="false">מאקרו<span class="car" aria-hidden="true"></span></button><div class="dd" data-dd="macro"></div></div>
+      <div class="navi" data-nav="stats"><button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false">סטטיסטיקה<span class="car" aria-hidden="true"></span></button><div class="dd" data-dd="stats"></div></div>
       <div class="navi" data-nav="calendar"><button class="tab" role="tab" id="tab-calendar" data-tab="calendar" aria-selected="false">יומן כלכלי<span class="car" aria-hidden="true"></span></button><div class="dd" data-dd="calendar"></div></div>
       <div class="navi" data-nav="marketing"><button class="tab" role="tab" id="tab-marketing" data-tab="marketing" aria-selected="false">שיווק<span class="car" aria-hidden="true"></span></button><div class="dd" data-dd="marketing"></div></div>
       <button class="tab" role="tab" id="tab-manage" data-tab="manage" aria-selected="false" hidden>ניהול</button>
@@ -1325,6 +1352,14 @@ body.mk-present .st-body, body.mk-present .co-desc { font-size: 17px; }
   </div>
 </main>
 
+<main id="v-stats" class="view" dir="rtl" lang="he" hidden>
+  <div class="wrap">
+    <div class="ctybar"><div class="seg cty-seg" role="group" aria-label="שוק: ארה&quot;ב או ישראל" data-ctytab="stats"><button type="button" data-c="us" aria-pressed="true">ארה"ב</button><button type="button" data-c="il" aria-pressed="false">ישראל</button></div></div>
+    <div class="toolbar"><div><h1 data-eyebrow="STATISTICS">סטטיסטיקה</h1><p class="lede cty-us">נתונים סטטיסטיים על כל המניות בארה"ב (NYSE, ‏NASDAQ ו-AMEX). ראשון ברשימה: סטיית התקן השנתית של כל מניה, כלומר כמה המחיר שלה נוטה לזוז, בכמה חלונות זמן, מול המדד ומול שאר השוק.</p><p class="lede cty-il">נתונים סטטיסטיים על כל המניות בבורסה בתל אביב. ראשון ברשימה: סטיית התקן השנתית של כל מניה, כלומר כמה המחיר שלה נוטה לזוז, בכמה חלונות זמן, מול המדד ומול שאר השוק.</p></div><span class="small muted" id="stAsof"></span></div>
+    <div id="stBody" style="display:grid;gap:18px;min-width:0"></div>
+  </div>
+</main>
+
 <main id="v-calendar" class="view" dir="rtl" lang="he" hidden>
   <div class="cal-frame-wrap"><iframe id="calFrame" class="cal-frame" title="יומן כלכלי: דוחות ומאקרו"></iframe></div>
 </main>
@@ -1411,7 +1446,7 @@ body.mk-present .st-body, body.mk-present .co-desc { font-size: 17px; }
 <footer class="site-foot" dir="rtl" lang="he">
   <div class="wrap foot-in">
     <div><span class="brand-name">פורטה</span><p>דשבורד השווקים של פורטה בית השקעות: הבריף השבועי, סנטימנט, מדדים מובילים, מומנטום ו-RS לכל מניה ומאקרו, בארה"ב ובישראל, והניתוחים הטכניים של התיק, במקום אחד.</p><p><button type="button" class="foot-link" id="footSearch">חיפוש באתר · Ctrl+K</button></p></div>
-    <div><h4>לשוניות</h4><ul><li><button type="button" class="foot-link" data-go="analysis">שורה תחתונה</button></li><li><button type="button" class="foot-link" data-go="market">סנטימנט</button></li><li><button type="button" class="foot-link" data-go="indices">מדדים מובילים</button></li><li><button type="button" class="foot-link" data-go="momentum">מומנטום</button></li><li><button type="button" class="foot-link" data-go="momentum" data-sel="#rsPanel" data-cty="us">RS לכל המניות</button></li><li><button type="button" class="foot-link" data-go="macro">מאקרו</button></li><li><button type="button" class="foot-link" data-go="market" data-cty="il">ישראל</button></li><li><button type="button" class="foot-link" data-go="calendar">יומן כלכלי</button></li><li><button type="button" class="foot-link" data-go="analysis" data-sel="#anTop">ניתוחים טכניים</button></li></ul></div>
+    <div><h4>לשוניות</h4><ul><li><button type="button" class="foot-link" data-go="analysis">שורה תחתונה</button></li><li><button type="button" class="foot-link" data-go="market">סנטימנט</button></li><li><button type="button" class="foot-link" data-go="indices">מדדים מובילים</button></li><li><button type="button" class="foot-link" data-go="momentum">מומנטום</button></li><li><button type="button" class="foot-link" data-go="momentum" data-sel="#rsPanel" data-cty="us">RS לכל המניות</button></li><li><button type="button" class="foot-link" data-go="macro">מאקרו</button></li><li><button type="button" class="foot-link" data-go="stats">סטטיסטיקה</button></li><li><button type="button" class="foot-link" data-go="market" data-cty="il">ישראל</button></li><li><button type="button" class="foot-link" data-go="calendar">יומן כלכלי</button></li><li><button type="button" class="foot-link" data-go="analysis" data-sel="#anTop">ניתוחים טכניים</button></li></ul></div>
     <div><h4>מקורות</h4><ul><li>CNN · Cboe · AAII · FRED</li><li>הלמ"ס · בנק ישראל · EIA</li><li>Yahoo Finance</li><li>רשימת המניות של NASDAQ</li></ul></div>
     <div><h4>עדכון</h4><p id="footUpd">—</p><p>כל לילה אחרי סגירת וול סטריט, ובבוקר לטבלת ה-RS.</p></div>
   </div>
@@ -5001,6 +5036,7 @@ function renderIlView() {
   if (S.tab === 'market') { if (S.cty === 'il') renderIlSentiment(); else { const el = $('#ilSentBody'); if (el && el.innerHTML) { disposeIdxCharts(); el.innerHTML = ''; } } }
   else if (S.tab === 'momentum') renderMomentum();
   else if (S.tab === 'macro') renderMacro();
+  else if (S.tab === 'stats') renderStats();
 }
 // the country of the Sentiment, Momentum and Macro tabs: one choice for all three, kept in the browser
 function setCty(c, render = true) {
@@ -6397,6 +6433,446 @@ function bindIlc() {
   grid.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const o = e.target.closest('.ilc-hd[data-open]'); if (o) { e.preventDefault(); openIlc(o.dataset.open); } });
 }
 
+// ---------------- Statistics tab: annualized volatility of every stock (pipeline/stats.py → data/stats_<cty>.json) ----------------
+const ST = { us: null, il: null, p: {}, charts: [], pr: new Map(), big: null };
+const ST_WIN = [['m1', 'חודש'], ['m3', '3 חודשים'], ['m6', '6 חודשים'], ['y1', 'שנה'], ['y3', '3 שנים']];
+const ST_WL = Object.fromEntries(ST_WIN);
+const ST_SELF = ['m1', 'm3', 'm6', 'y1'];
+const ST_SEC_HE = { Technology: 'טכנולוגיה', Finance: 'פיננסים', 'Health Care': 'בריאות', 'Consumer Discretionary': 'צריכה מחזורית', Industrials: 'תעשייה', 'Real Estate': 'נדל"ן',
+  Utilities: 'תשתיות', Energy: 'אנרגיה', 'Consumer Staples': 'צריכה בסיסית', Telecommunications: 'תקשורת', 'Basic Materials': 'חומרי גלם', Miscellaneous: 'שונות', Uncategorized: 'ללא סיווג',
+  'Information Technology': 'טכנולוגיית מידע', Financials: 'פיננסים', 'Communication Services': 'שירותי תקשורת', Materials: 'חומרים' };
+const ST_SIZE = { us: [[0, 'הכל'], [300, '300M+'], [1000, '1B+'], [10000, '10B+'], [100000, '100B+']], il: [[0, 'הכל'], [0.1, '₪100K+'], [1, '₪1M+'], [10, '₪10M+']] };
+const ST_UNIV = { us: [['all', 'כל השוק'], ['big', 'S&amp;P 500']], il: [['all', 'כל המניות'], ['big', 'ת"א 125']] };
+const ST_BIG = { us: 'S&P 500', il: 'ת"א 125' };
+const ST_ALL = { us: 'כל השוק', il: 'כל המניות' };
+const ST_COL = { m1: '#D9480F', m3: '#2F6DB5', m6: '#C9A227', y1: null, y3: '#AE3EC9' };   // y1 = the theme's chart line
+const ST_RNG = [[365, 'שנה'], [1095, '3 שנים'], [0, 'הכל']];
+
+// stv-calc:begin (tests/test_stats.py runs this block in node and compares it with rolling_sigma() in pipeline/stats.py)
+// Annualized σ (%) of the daily log returns over the trailing `days` calendar days, at each date of the calendar `cal`
+// (epoch days). c = the stock's closes from cal[i0] on (null = no close that day: the next return spans it).
+// Empty unless the returns start by the window's start (`slack` days of slack) and cover >= minCover of the market's days.
+function stvRoll(cal, i0, c, days, minCover = 0.5, slack = 5) {
+  const rd = [], rv = [];
+  let prev = null;
+  for (let j = 0; j < c.length; j++) {
+    const x = c[j]; if (x == null || !(x > 0)) continue;
+    if (prev != null) { rd.push(i0 + j); rv.push(Math.log(x / prev)); }
+    prev = x;
+  }
+  const out = new Array(cal.length).fill(null);
+  if (!rd.length) return out;
+  const first = cal[rd[0]], years = days / 365.25;
+  let a = 0, b = 0, s1 = 0, s2 = 0, ma = 0;     // returns rd[a..b) and market days cal[ma..t] are inside (cal[t] - days, cal[t]]
+  for (let t = 0; t < cal.length; t++) {
+    const lo = cal[t] - days;
+    while (ma <= t && cal[ma] <= lo) ma++;
+    while (b < rd.length && rd[b] <= t) { s1 += rv[b]; s2 += rv[b] * rv[b]; b++; }
+    while (a < b && cal[rd[a]] <= lo) { s1 -= rv[a]; s2 -= rv[a] * rv[a]; a++; }
+    const k = b - a, m = t - ma + 1;
+    if (k < 2 || k < minCover * m - 1e-9 || lo + slack < first) continue;
+    out[t] = Math.sqrt(Math.max(0, (s2 - s1 * s1 / k) / (k - 1)) * k / years) * 100;
+  }
+  return out;
+}
+// stv-calc:end
+
+function loadStats(cty) {
+  if (ST[cty]) return Promise.resolve(ST[cty]);
+  if (!ST.p[cty]) ST.p[cty] = fetchJSON(`data/stats_${cty}.json`).then(d => {
+    d.list = d.rows.map(r => {
+      const o = {}; d.cols.forEach((c, i) => { o[c] = r[i]; });
+      o.big = cty === 'us' ? !!o.sp : /i/.test(o.f || ''); o.hid = cty === 'il' && /[ms]/.test(o.f || '');
+      return o;
+    });
+    d.bySym = new Map(d.list.map(o => [o.s, o]));
+    d.idxKeys = Object.keys(d.index || {});
+    ST[cty] = d; return d;
+  }).catch(e => { ST.p[cty] = null; throw e; });
+  return ST.p[cty];
+}
+function stUi() {
+  if (!S.stUi) {
+    let p = {}; try { p = JSON.parse(lsGet('stUi', '{}')) || {}; } catch (e) { p = {}; }
+    const f = cty => { const x = p[cty] || {}; return { univ: x.univ === 'big' ? 'big' : 'all', size: ST_SIZE[cty].some(z => z[0] === x.size) ? x.size : 0, sector: '', q: '', sort: 'size', dir: -1, shown: 100 }; };
+    S.stUi = { win: ST_WIN.some(w => w[0] === p.win) ? p.win : 'y1', all: !!p.all, us: f('us'), il: f('il') };
+  }
+  return S.stUi;
+}
+function stSave() { const u = stUi(); lsSet('stUi', JSON.stringify({ win: u.win, all: u.all, us: { univ: u.us.univ, size: u.us.size }, il: { univ: u.il.univ, size: u.il.size } })); }
+const stSecKey = (cty, f) => cty === 'us' && f.univ === 'big' ? 'g' : 'sec';
+const stSecName = (cty, v) => cty === 'us' ? (ST_SEC_HE[v] || v || 'ללא סיווג') : (v || 'ללא ענף');
+const stSize = (cty, r) => cty === 'us' ? r.cap : r.to;
+function stFmtSize(cty, v) { if (v == null || !isFinite(v)) return '—'; return cty === 'us' ? fmtCap(v) : v >= 1 ? `₪${fmtN(v, v >= 10 ? 0 : 1)}M` : `₪${fmtN(v * 1000, 0)}K`; }
+const stQ = (a, p) => { if (!a.length) return null; const x = (a.length - 1) * p, i = Math.floor(x); return i + 1 < a.length ? a[i] + (a[i + 1] - a[i]) * (x - i) : a[i]; };
+const stPct = v => v == null || !isFinite(v) ? '—' : fmtN(v, 1) + '%';
+// the stocks of the chosen universe and size (before the sector and the search)
+function stBase(cty) {
+  const u = stUi(), f = u[cty];
+  return ST[cty].list.filter(r => (f.univ === 'all' || r.big) && (cty !== 'il' || u.all || !r.hid) && (!f.size || (stSize(cty, r) != null && stSize(cty, r) >= f.size)));
+}
+// where each stock's σ stands among all the country's stocks with a value in that window (1-100)
+function stRank(cty, w) {
+  const key = cty + ':' + w;
+  if (!ST.pr.has(key)) {
+    const vals = ST[cty].list.map(r => r['v_' + w]).filter(v => v != null).sort((a, b) => a - b), m = new Map();
+    for (const r of ST[cty].list) {
+      const v = r['v_' + w]; if (v == null) continue;
+      let lo = 0, hi = vals.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (vals[mid] <= v) lo = mid + 1; else hi = mid; }
+      m.set(r.s, Math.max(1, Math.min(100, Math.ceil(lo / vals.length * 100))));
+    }
+    ST.pr.set(key, m);
+  }
+  return ST.pr.get(key);
+}
+function stBadge(v, title = '') { return v == null ? '<span class="muted">—</span>' : `<span class="rsb ${v >= 90 ? 'vt' : v >= 80 ? 'vh' : v <= 20 ? 'vl' : ''}"${title ? ` title="${esc(title)}"` : ''}>${v}</span>`; }
+function stHeat(rank) {
+  if (rank == null) return '';
+  const x = (rank - 50) / 50, a = Math.round(Math.abs(x) * 30);
+  return a < 3 ? '' : ` style="background:color-mix(in srgb, ${x > 0 ? 'var(--warn)' : 'var(--greed)'} ${a}%, transparent)"`;
+}
+function stJumpTitle(j) { return `יום אחד אחראי ל-${j[2]}% מהשונות בחלון: ${fmtS(j[1], 1)}% ב-${fmtDate(j[0])}. אם זה אירוע חברה שהמחירים לא מתואמים אליו (פיצול, הנפקת זכויות, חלוקה), סטיית התקן מנופחת.`; }
+function stDispose() { ST.charts.forEach(c => { try { c.dispose(); } catch (e) { /* gone */ } }); ST.charts = []; }
+
+function renderStats() {
+  const cty = S.cty, el = $('#stBody'); if (!el) return;
+  stDispose();
+  if (!ST[cty]) {
+    $('#stAsof').textContent = '';
+    el.innerHTML = '<p class="muted">טוען נתונים…</p>';
+    loadStats(cty).then(() => { if (S.tab === 'stats' && S.cty === cty && !$('#ov')) renderStats(); })
+      .catch(() => { if (S.tab === 'stats' && S.cty === cty) el.innerHTML = `<div class="banner">${cty === 'us' ? 'נתוני ארה"ב עדיין לא זמינים. הם מתעדכנים פעם ביום, אחרי סגירת המסחר בוול סטריט.' : 'לא ניתן לטעון את הנתונים. רעננו את הדף.'}</div>`; });
+    return;
+  }
+  const d = ST[cty];
+  $('#stAsof').textContent = `נכון לסגירת ${fmtDate(d.asof)}`;
+  el.innerHTML = stHtml(cty);
+  bindStats(cty);
+  stRefresh(cty);
+}
+function stSeg(id, opts, cur, label, ltrLbl = false) {
+  return `<div class="seg" role="group" id="${id}" aria-label="${label}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${ltrLbl ? `<bdi dir="ltr">${l}</bdi>` : l}</button>`).join('')}</div>`;
+}
+function stHtml(cty) {
+  const d = ST[cty], u = stUi(), f = u[cty];
+  const n = d.list.length, mkt = cty === 'us' ? 'NYSE, ‏NASDAQ ו-AMEX' : 'הבורסה בתל אביב';
+  const idx0 = d.idxKeys[0] ? d.index[d.idxKeys[0]].name : '';
+  const sizeL = cty === 'us' ? 'שווי שוק' : 'מחזור יומי ממוצע';
+  const wins = (d.windows || []).map(x => `${x.l}: ${fmtDate(x.from)}–${fmtDate(d.asof)}, ${x.n} ימי מסחר`).join('; ');
+  return `<nav class="jump" aria-label="קפיצה לחלק בלשונית"><span class="small muted">בלשונית:</span><button type="button" class="btn ghost sm" data-jump="st-vol">סטיית תקן שנתית</button><button type="button" class="btn ghost sm" data-jump="st-sec">לפי ${cty === 'us' ? 'סקטור' : 'ענף'}</button><button type="button" class="btn ghost sm" data-jump="st-list">כל המניות</button></nav>
+  <section class="panel" id="st-vol">
+    <div class="panel-head"><div><h2>סטיית תקן שנתית (תנודתיות)</h2><p class="small muted" style="margin:2px 0 0">לכל מניה ב-${mkt}: סטיית התקן של התשואות היומיות בחלון שנבחר, בחישוב שנתי. 30% פירושו שבשנה רגילה המחיר זז בערך 30% למעלה או למטה סביב המגמה שלו, בכשני שלישים מהמקרים. ${fmtN(n, 0)} מניות, נכון לסגירת ${fmtDate(d.asof)}.</p></div></div>
+    <div class="st-ctl">
+      <div class="fld"><span class="small muted">חלון החישוב</span>${stSeg('stWin', ST_WIN, u.win, 'חלון החישוב')}</div>
+      <div class="fld"><span class="small muted">מניות</span>${stSeg('stUniv', ST_UNIV[cty], f.univ, 'אילו מניות')}</div>
+      <div class="fld"><span class="small muted">${sizeL}</span>${stSeg('stSize', ST_SIZE[cty], f.size, sizeL, true)}</div>
+      ${cty === 'il' ? `<label class="chk" for="stAll"><input type="checkbox" id="stAll"${u.all ? ' checked' : ''}>כולל רשימת שימור ומושעות</label>` : ''}
+    </div>
+    <div class="rs-formula" dir="ltr"><span>σ<sub>annual</sub> = stdev( ln(C<sub>t</sub> / C<sub>t−1</sub>) ) × √(N / T)</span><span dir="rtl">N = מספר התשואות היומיות בחלון, T = אורך החלון בשנים${cty === 'us' ? ' (בארה"ב N/T ≈ 252)' : ''}</span></div>
+    <div class="tiles" id="stTiles"></div>
+    <div class="ix-grid">
+      <div class="panel inner"><div class="panel-head"><h3>איך המניות מתפזרות</h3><span class="small muted" id="stHistN"></span></div><div class="chart st-c" id="stHist" role="img" aria-label="התפלגות סטיית התקן השנתית של המניות"></div>
+        <p class="small muted" style="margin:0">כמה מניות בכל טווח של סטיית תקן, בחלון שנבחר ובסינון שלמעלה. הקווים: המניה החציונית ו${esc(idx0)}. המדד תמיד נמוך מרוב המניות, כי תנועות של מניות שונות מקזזות זו את זו.</p></div>
+      <div class="panel inner"><div class="panel-head"><h3>התנודתיות בשוק לאורך זמן</h3></div><div class="st-leg" id="stTsLeg"></div><div class="chart st-c" id="stTs" role="img" aria-label="סטיית התקן של המניה החציונית ושל המדד לאורך זמן"></div>
+        <p class="small muted" style="margin:0">כל נקודה: סטיית התקן בחלון שנבחר שהסתיים באותו יום. המניה החציונית מחושבת על כל המניות שהיו להן נתונים באותו יום, בלי הסינון לפי ${sizeL}.</p></div>
+    </div>
+  </section>
+  <section class="panel" id="st-sec">
+    <div class="panel-head"><div><h2>לפי ${cty === 'us' ? 'סקטור' : 'ענף'}</h2><p class="small muted" style="margin:2px 0 0" id="stSecNote"></p></div></div>
+    <div class="srows" id="stSecRows"></div>
+  </section>
+  <section class="panel" id="st-list">
+    <div class="panel-head"><div><h2>כל המניות</h2><p class="small muted" style="margin:2px 0 0">לחיצה על שורה פותחת גרף של סטיית התקן של המניה לאורך זמן, מול ${esc(idx0)} ומול המניה החציונית. לחיצה על כותרת של עמודה ממיינת לפיה.</p></div></div>
+    <div class="rs-tools st-tools">
+      <label class="fld"><span class="small muted">חיפוש</span><input type="search" id="stQ" placeholder="${cty === 'us' ? 'סימול או שם חברה' : 'שם, סימול או שם באנגלית'}" value="${esc(f.q)}" autocomplete="off" dir="auto"></label>
+      <label class="fld"><span class="small muted">${cty === 'us' ? 'סקטור' : 'ענף'}</span><select id="stSec"></select></label>
+    </div>
+    <div class="rs-count"><h3 id="stListTitle" style="margin:0">המניות</h3><span class="small muted" id="stCount"></span></div>
+    <div class="tbl-wrap" id="stTbl"></div>
+    <div><button type="button" class="btn ghost sm" id="stMore">הצג עוד 100</button></div>
+    <details class="lagd"><summary>איך זה מחושב, מה נכלל ומה המגבלות</summary><div class="st-note small">
+      <p><b>החישוב:</b> לכל יום מסחר מחושבת התשואה הלוגריתמית של המניה, ln של הסגירה חלקי הסגירה הקודמת. סטיית התקן של התשואות בחלון מוכפלת בשורש מספר התשואות לשנה (N/T), וכך מתקבלת סטיית תקן שנתית. החלונות הם טווחים קלנדריים: ${esc(wins)}.</p>
+      ${cty === 'il' ? `<p><b>למה לא פשוט √252:</b> בנתוני Yahoo של הבורסה בת"א אין את ימי ראשון עד המעבר למסחר בימים שני עד שישי בינואר 2026 (כ-197 ימים בשנה ב-2014–2025). לכן התשואה של יום שני באותן שנים מכסה שני ימי מסחר. הכפלה ב-√252 הייתה מנפחת את סטיית התקן של התקופה הזו בכ-13%. ההכפלה במספר התשואות שנצפו בפועל בשנה נותנת את השונות השנתית הנכונה בשתי התקופות. בשנה האחרונה נצפו ${fmtN(d.obsPerYear, 0)} תשואות.</p>
+      <p><b>ימים בלי מסחר:</b> כשמניה לא נסחרה ביום מסוים, Yahoo חוזר על הסגירה הקודמת עם מחזור אפס. יום כזה לא נספר, והתשואה של העסקה הבאה מכסה אותו. אחרת, תשואות של אפס היו מורידות את סטיית התקן של מניות דלות מסחר.</p>` : ''}
+      <p><b>מתי אין ערך:</b> כשההיסטוריה של המניה מתחילה אחרי תחילת החלון (למשל הנפקה), או כשיש לה תשואות בפחות מ-${fmtN((d.minCover || .5) * 100, 0)}% מימי המסחר בחלון.</p>
+      <p><b>דירוג בשוק:</b> האחוזון של סטיית התקן של המניה מול כל המניות ב${cty === 'us' ? 'ארה"ב' : 'בורסה'} באותו חלון. 90 = תנודתית יותר מ-90% מהמניות. <b>מול עצמה:</b> איפה הערך היום ביחס לערכים של אותו חלון אצל אותה מניה ב-${d.selfYears} השנים האחרונות. 90 = תנודתית יותר מהרגיל שלה. אין ערך לחלון של 3 שנים, כי ההיסטוריה עדיין קצרה.</p>
+      <p><b>סימן <span class="jw">⚠︎</span>:</b> יום אחד אחראי לפחות ל-${Math.round(((d.jump || [.5])[0]) * 100)}% מהשונות בחלון, והמהלך באותו יום היה ${Math.round(((d.jump || [0, .25])[1]) * 100)}% או יותר. לפעמים זה אירוע אמיתי, ולפעמים אירוע חברה שהמחירים לא מתואמים אליו${cty === 'il' ? ' (פיצול או איחוד הון, הנפקת זכויות, חלוקה). המחירים של Yahoo לבורסה בת"א לא מתואמים לאירועים כאלה' : ' (למשל ספין-אוף)'}. כדאי לפתוח את הגרף של המניה ולבדוק.</p>
+      <p><b>מקור הנתונים:</b> ${cty === 'us'
+        ? 'סגירות יומיות מ-Yahoo Finance, מתואמות לפיצולים ולא לדיבידנדים, מ-2022. היקום: כל המניות הרגילות ברשימה של NASDAQ (NYSE, ‏NASDAQ ו-AMEX; בלי קרנות, מניות בכורה, כתבי אופציה, SPAC ויחידות), אותה רשימה כמו בטבלת ה-RS, וכל מניות S&amp;P 500. המדדים מתוך מחירי המדדים של הדשבורד. מתעדכן פעם ביום, אחרי סגירת המסחר בוול סטריט.'
+        : 'סגירות יומיות מ-Yahoo Finance לכל המניות בבורסה (אותם נתונים כמו ב"גרפים - ישראל"), מ-2022, בלי התאמה לדיבידנדים. המדדים מתוך מחירי המדדים של הדשבורד. מתעדכן בכל עדכון של הדשבורד; היום הנוכחי נכנס אחרי נעילת המסחר.'}</p>
+      <p><b>מגבלות:</b> סטיית תקן היסטורית מתארת את מה שהיה, לא את מה שיהיה. היא לא מבדילה בין עליות לירידות, ובחלון קצר (חודש) היא רגישה לכמה ימים בודדים. התשואה היא תשואת מחיר, כך שביום האקס של דיבידנד גדול נרשמת ירידה.</p>
+    </div></details>
+  </section>`;
+}
+function stRefresh(cty) { stRenderTiles(cty); stDrawHist(cty); stDrawTs(cty); stRenderSectors(cty); stSecOptions(cty); stRenderTable(cty); }
+function stRenderTiles(cty) {
+  const el = $('#stTiles'); if (!el) return;
+  const d = ST[cty], u = stUi(), w = u.win, base = stBase(cty);
+  const vals = base.map(r => r['v_' + w]).filter(v => v != null).sort((a, b) => a - b);
+  const tile = (k, v, s) => `<div class="tile"><span class="k">${k}</span><span class="val">${v}</span><span class="s">${s}</span></div>`;
+  let html = d.idxKeys.map(sym => {
+    const x = d.index[sym], v = x.v[w], p = x.p ? x.p[w] : null;
+    let s = p != null ? `אחוזון ${p} מול ${d.selfYears} השנים האחרונות` : '';
+    if (cty === 'us' && sym === '^GSPC' && w === 'm1') { const vx = series('vix'); if (vx && vx.v.length) s += `${s ? ' · ' : ''}VIX ‏${ltr(fmtN(vx.v[vx.v.length - 1], 1))}, מה שהאופציות מגלמות ל-30 יום`; }
+    return tile(`${esc(x.name)} · ${ST_WL[w]}`, ltr(stPct(v)), s);
+  }).join('');
+  const univ = u[cty].univ === 'big' ? ST_BIG[cty] : ST_ALL[cty];
+  const q1 = stQ(vals, .25), q3 = stQ(vals, .75);
+  html += tile(`המניה החציונית · ${esc(univ)}`, ltr(stPct(stQ(vals, .5))), q1 == null ? '' : `חצי מהמניות בין ${ltr(fmtN(q1, 0) + '%')} ל-${ltr(fmtN(q3, 0) + '%')}`);
+  const own = ST_SELF.includes(w) ? base.filter(r => r['p_' + w] != null) : [];
+  if (own.length) {
+    const hi = own.filter(r => r['p_' + w] >= 80).length / own.length * 100, lo = own.filter(r => r['p_' + w] <= 20).length / own.length * 100;
+    html += tile('תנודתיות גבוהה מהרגיל', ltr(fmtN(hi, 0) + '%'), `מהמניות באחוזון 80 ומעלה מול ${d.selfYears} השנים שלהן (בשגרה כ-20%). באחוזון 20 ומטה: ${ltr(fmtN(lo, 0) + '%')}`);
+  }
+  html += tile('מניות בחישוב', ltr(fmtN(vals.length, 0)), `מתוך ${fmtN(base.length, 0)} בסינון. לשאר אין מספיק היסטוריה או מסחר בחלון`);
+  el.innerHTML = html;
+}
+function stAxis() { const ink = tok('--ink'), muted = tok('--muted'), line = tok('--line'), line2 = tok('--line-2'), surface = tok('--surface'); return { ink, muted, line, line2, surface }; }
+function stDrawHist(cty) {
+  const el = $('#stHist'); if (!el || typeof echarts === 'undefined') return;
+  const d = ST[cty], w = stUi().win;
+  const vals = stBase(cty).map(r => r['v_' + w]).filter(v => v != null).sort((a, b) => a - b);
+  $('#stHistN').textContent = `${fmtN(vals.length, 0)} מניות · ${ST_WL[w]}`;
+  if (vals.length < 3) { el.innerHTML = '<p class="muted" style="padding:20px">אין מספיק מניות בסינון.</p>'; return; }
+  const p95 = stQ(vals, .95), step = p95 > 160 ? 20 : p95 > 80 ? 10 : 5, top = Math.max(step * 6, Math.ceil(p95 / step) * step), nb = top / step;
+  const cnt = new Array(nb + 1).fill(0), bin = v => Math.min(nb, Math.floor(v / step));
+  for (const v of vals) cnt[bin(v)]++;
+  const labels = cnt.map((_, i) => i < nb ? `${i * step}–${(i + 1) * step}` : `${top}+`);
+  const med = stQ(vals, .5), ik = d.idxKeys[0], iv = ik ? d.index[ik].v[w] : null, c = stAxis();
+  const ml = [{ xAxis: bin(med), name: `חציון ${fmtN(med, 1)}%`, lineStyle: { color: c.ink } }];
+  if (iv != null) ml.push({ xAxis: bin(iv), name: `${d.index[ik].name} ${fmtN(iv, 1)}%`, lineStyle: { color: tok('--accent') } });
+  const ch = echarts.init(el); ST.charts.push(ch);
+  ch.setOption({ ...chartBase(), grid: { left: 44, right: 14, top: 30, bottom: 44 },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: c.surface, borderColor: c.line, textStyle: { color: c.ink },
+      formatter: ps => `<div dir="rtl" style="text-align:right">סטיית תקן <b dir="ltr">${ps[0].name}%</b><br>${fmtN(ps[0].value, 0)} מניות (${fmtN(ps[0].value / vals.length * 100, 1)}%)</div>` },
+    xAxis: { type: 'category', data: labels, axisLabel: { color: c.muted, fontSize: 10, hideOverlap: true }, axisLine: { lineStyle: { color: c.line } }, name: 'סטיית תקן שנתית (%)', nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted, fontSize: 11 } },
+    yAxis: { type: 'value', axisLabel: { color: c.muted }, splitLine: { lineStyle: { color: c.line2 } } },
+    series: [{ type: 'bar', data: cnt, barCategoryGap: '12%', itemStyle: { color: tok('--chart-2') },
+      markLine: { symbol: 'none', silent: true, label: { color: c.ink, fontSize: 11, formatter: p => p.name, position: 'end' }, lineStyle: { type: 'dashed', width: 1.5 }, data: ml } }] });
+}
+function stDrawTs(cty) {
+  const el = $('#stTs'); if (!el || typeof echarts === 'undefined') return;
+  const d = ST[cty], u = stUi(), w = u.win, h = d.hist || {}, t = (h.t || []).map(x => x * DAY);
+  const c = stAxis(), cl = tok('--chart-line'), ik = d.idxKeys[0];
+  const pts = a => (a || []).map((v, i) => [t[i], v]);
+  const sers = [
+    { name: `המניה החציונית · ${ST_ALL[cty]}`, data: pts((h.med || {})[w]), lineStyle: { width: 2, color: cl }, itemStyle: { color: cl }, cls: '' },
+    { name: `המניה החציונית · ${ST_BIG[cty]}`, data: pts((h.big || {})[w]), lineStyle: { width: 1.6, color: tok('--chart-2'), type: 'dotted' }, itemStyle: { color: tok('--chart-2') }, cls: 'dot' },
+    ...(ik && h.idx && h.idx[ik] ? [{ name: d.index[ik].name, data: pts(h.idx[ik][w]), lineStyle: { width: 1.6, color: tok('--accent'), type: 'dashed' }, itemStyle: { color: tok('--accent') }, cls: 'dash' }] : []),
+  ].filter(s => s.data.some(p => p[1] != null));
+  $('#stTsLeg').innerHTML = sers.map(s => `<span style="color:${s.lineStyle.color}"><i class="${s.cls}"></i><span style="color:var(--ink-2)">${esc(s.name)}</span></span>`).join('') + `<span class="muted">· חלון: ${ST_WL[w]}</span>`;
+  if (!sers.length) { el.innerHTML = '<p class="muted" style="padding:20px">אין עדיין מספיק היסטוריה לחלון הזה.</p>'; return; }
+  const ch = echarts.init(el); ST.charts.push(ch);
+  ch.setOption({ ...chartBase(), grid: { left: 40, right: 14, top: 12, bottom: 26 },
+    tooltip: { trigger: 'axis', backgroundColor: c.surface, borderColor: c.line, textStyle: { color: c.ink },
+      formatter: ps => `<div dir="rtl" style="text-align:right">${fmtDate(isoOf(ps[0].value[0]))}${ps.map(p => p.value[1] == null ? '' : `<br>${esc(p.seriesName)}: <b dir="ltr">${fmtN(p.value[1], 1)}%</b>`).join('')}</div>` },
+    xAxis: { type: 'time', axisLabel: { color: c.muted, hideOverlap: true }, axisLine: { lineStyle: { color: c.line } } },
+    yAxis: { type: 'value', scale: true, axisLabel: { color: c.muted, formatter: v => v + '%' }, splitLine: { lineStyle: { color: c.line2 } } },
+    series: sers.map(s => ({ type: 'line', name: s.name, data: s.data, showSymbol: false, connectNulls: false, lineStyle: s.lineStyle, itemStyle: s.itemStyle })) });
+}
+function stRenderSectors(cty) {
+  const el = $('#stSecRows'); if (!el) return;
+  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), base = stBase(cty), vk = 'v_' + w;
+  const groups = new Map();
+  for (const r of base) { if (r[vk] == null) continue; const k = r[key] || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  const all = base.map(r => r[vk]).filter(v => v != null).sort((a, b) => a - b), mAll = stQ(all, .5);
+  const minN = cty === 'il' ? 4 : 3, bigMin = cty === 'us' ? 1000 : 1;
+  let rows = [...groups.entries()].map(([k, rs]) => {
+    const vs = rs.map(r => r[vk]).sort((a, b) => a - b), own = ST_SELF.includes(w) ? rs.filter(r => r['p_' + w] != null) : [];
+    return { k, n: rs.length, med: stQ(vs, .5), q1: stQ(vs, .25), q3: stQ(vs, .75), hi: own.length ? own.filter(r => r['p_' + w] >= 80).length / own.length * 100 : null,
+      top: rs.filter(r => (stSize(cty, r) || 0) >= bigMin).sort((a, b) => b[vk] - a[vk]).slice(0, 3) };
+  });
+  const small = rows.filter(x => x.n < minN && x.k !== f.sector).length;
+  rows = rows.filter(x => x.n >= minN || x.k === f.sector).sort((a, b) => b.med - a.med);
+  const mx = Math.max(1, ...rows.map(x => x.med || 0)) * 1.08;
+  const what = cty === 'us' ? (f.univ === 'big' ? 'סקטורי GICS' : 'סקטורים לפי הסיווג של NASDAQ') : 'ענפים של הבורסה';
+  $('#stSecNote').textContent = `${what}, מהתנודתי לרגוע, לפי סטיית התקן של המניה החציונית בכל ${cty === 'us' ? 'סקטור' : 'ענף'} (${ST_WL[w]}). הקו האנכי בפס: החציון של כל המניות בסינון (${stPct(mAll)}). לחיצה מסננת את הרשימה למטה.${small ? ` ${small} ${cty === 'us' ? 'סקטורים' : 'ענפים'} עם פחות מ-${minN} מניות לא מוצגים כאן, ואפשר לבחור אותם בסינון.` : ''}`;
+  const head = `<div class="srow head" aria-hidden="true"><span>#</span><span>${cty === 'us' ? 'סקטור' : 'ענף'}</span><span>סטיית תקן חציונית</span><span class="stats"><span>25%</span><span>75%</span><span>מעל הרגיל</span><span>מניות</span></span><span>הכי תנודתיות (${cty === 'us' ? 'שווי 1B+' : 'מחזור ₪1M+'})</span></div>`;
+  el.innerHTML = head + rows.map((x, i) => `<div class="srow${f.sector === x.k ? ' on' : ''}" data-s="${esc(x.k)}" tabindex="0" role="button" aria-pressed="${f.sector === x.k}">
+      <span class="rk num">${i + 1}</span>
+      <span class="nm"><b>${esc(stSecName(cty, x.k))}</b>${cty === 'us' && x.k ? `<small class="ltr">${esc(x.k)}</small>` : ''}</span>
+      <span class="bar"><span class="mbar"><i style="width:${(x.med / mx * 100).toFixed(1)}%"></i>${mAll != null ? `<b class="mid" style="inset-inline-start:${(mAll / mx * 100).toFixed(1)}%"></b>` : ''}</span><span class="num mval">${fmtN(x.med, 0)}%</span></span>
+      <span class="stats">
+        <span class="st"><span class="k">25%</span><span class="num">${fmtN(x.q1, 0)}%</span></span>
+        <span class="st"><span class="k">75%</span><span class="num">${fmtN(x.q3, 0)}%</span></span>
+        <span class="st"><span class="k">מעל הרגיל</span><span class="num ${x.hi != null && x.hi >= 30 ? 'up-f' : ''}">${x.hi == null ? '—' : fmtN(x.hi, 0) + '%'}</span></span>
+        <span class="st"><span class="k">מניות</span><span class="num muted">${fmtN(x.n, 0)}</span></span>
+      </span>
+      <span class="ld">${x.top.map(r => `<span class="lchip"><span${cty === 'us' ? ' class="ltr"' : ''}>${esc(cty === 'us' ? r.s : r.n)}</span> <b class="ltr">${fmtN(r[vk], 0)}%</b></span>`).join('')}</span>
+    </div>`).join('');
+}
+function stSecOptions(cty) {
+  const sel = $('#stSec'); if (!sel) return;
+  const f = stUi()[cty], key = stSecKey(cty, f), cnt = new Map();
+  for (const r of stBase(cty)) { const k = r[key] || ''; cnt.set(k, (cnt.get(k) || 0) + 1); }
+  const opts = [...cnt.entries()].sort((a, b) => stSecName(cty, a[0]).localeCompare(stSecName(cty, b[0]), 'he'));
+  if (f.sector && !cnt.has(f.sector)) f.sector = '';
+  sel.innerHTML = `<option value="">${cty === 'us' ? 'כל הסקטורים' : 'כל הענפים'}</option>` + opts.map(([k, n]) => `<option value="${esc(k)}">${esc(stSecName(cty, k))} (${n})</option>`).join('');
+  sel.value = f.sector;
+}
+function stCols(cty) {
+  return [{ k: null, l: '#' }, { k: 's', l: 'מניה' }, { k: 'sec', l: cty === 'us' ? 'סקטור' : 'ענף' }, ...ST_WIN.map(([k, l]) => ({ k: 'v_' + k, l: `<bdi>σ</bdi> ${l}`, w: k })),
+    { k: 'pr', l: 'דירוג בשוק' }, { k: 'pw', l: 'מול עצמה' }, { k: 'size', l: cty === 'us' ? 'שווי שוק' : 'מחזור יומי' }, { k: 'px', l: cty === 'us' ? 'מחיר ($)' : 'שער (אג\')' }];
+}
+function stFiltered(cty) {
+  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), q = f.q.trim().toLowerCase(), pr = stRank(cty, w);
+  const rows = stBase(cty).filter(r => (!f.sector || (r[key] || '') === f.sector) &&
+    (!q || r.s.toLowerCase().startsWith(q) || (r.n || '').toLowerCase().includes(q) || (q.length > 1 && (r.e || '').toLowerCase().includes(q))));
+  const k = f.sort, dir = f.dir;
+  const val = r => k === 's' ? (cty === 'us' ? r.s : r.n) : k === 'sec' ? stSecName(cty, r[key]) : k === 'pr' ? pr.get(r.s) : k === 'pw' ? r['p_' + w] : k === 'size' ? stSize(cty, r) : r[k];
+  rows.sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    if (typeof x === 'string') return x.localeCompare(y, 'he') * dir;
+    return (x - y) * dir;
+  });
+  return rows;
+}
+function stRenderTable(cty) {
+  const box = $('#stTbl'); if (!box) return;
+  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f);
+  const rows = stFiltered(cty), ranks = Object.fromEntries(ST_WIN.map(([k]) => [k, stRank(cty, k)]));
+  $('#stCount').textContent = `${fmtN(rows.length, 0)} מניות${rows.length > f.shown ? ` · מוצגות ${fmtN(f.shown, 0)} הראשונות` : ''}`;
+  $('#stListTitle').textContent = f.sector ? `המניות · ${stSecName(cty, f.sector)}` : 'המניות';
+  const head = stCols(cty).map(c => c.k
+    ? `<th${c.w === w ? ' class="on"' : ''}><button type="button" class="thb" data-k="${c.k}" aria-sort="${f.sort === c.k ? (f.dir < 0 ? 'descending' : 'ascending') : 'none'}">${c.l}</button></th>`
+    : `<th>${c.l}</th>`).join('');
+  const body = rows.slice(0, f.shown).map((r, i) => {
+    const nm = cty === 'us'
+      ? `<b class="ltr">${esc(r.s)}</b>${r.sp ? '<span class="spb">S&amp;P</span>' : ''} <a class="tvl" href="${tvUrl(r.s.replace(/-/g, '.'))}" target="_blank" rel="noopener" title="פתיחה ב-TradingView">↗</a><div class="small muted co" title="${esc(r.n)}">${esc(r.n)}</div>`
+      : `<b>${esc(r.n)}</b>${r.big ? '<span class="spb">ת"א 125</span>' : ''}${r.hid ? ' <span class="chip chip-w" style="font-size:11px">' + (/s/.test(r.f) ? 'מושעית' : 'רשימת שימור') + '</span>' : ''}<div class="small muted co"><span class="ltr">${esc(r.s)}</span>${r.e ? ' · <span class="ltr">' + esc(r.e) + '</span>' : ''}</div>`;
+    const cells = ST_WIN.map(([k]) => {
+      const v = r['v_' + k], j = r.j && r.j[k];
+      return `<td class="sv${k === w ? ' on' : ''}"${stHeat(ranks[k].get(r.s))}>${v == null ? '<span class="muted">—</span>' : ltr(fmtN(v, 1))}${j ? `<span class="jw" title="${esc(stJumpTitle(j))}">⚠︎</span>` : ''}</td>`;
+    }).join('');
+    const pw = r['p_' + w];
+    return `<tr class="rowx" data-sv="${esc(r.s)}" tabindex="0">
+      <td class="num muted">${i + 1}</td>
+      <td class="symc">${nm}</td>
+      <td>${esc(stSecName(cty, r[key]))}</td>
+      ${cells}
+      <td>${stBadge(ranks[w].get(r.s), `סטיית התקן (${ST_WL[w]}) גבוהה מזו של ${ranks[w].get(r.s) || 0}% מהמניות`)}</td>
+      <td>${ST_SELF.includes(w) ? stBadge(pw, pw == null ? '' : `הערך היום גבוה מ-${pw}% מהערכים של המניה ב-${ST[cty].selfYears} השנים האחרונות`) : '<span class="muted">—</span>'}</td>
+      <td>${ltr(stFmtSize(cty, stSize(cty, r)))}</td>
+      <td>${ltr(fmtN(r.px, r.px >= 1000 ? 0 : r.px >= 1 ? 2 : 3))}</td></tr>`;
+  }).join('');
+  box.innerHTML = rows.length
+    ? `<table class="ft itbl ftab rstbl sttbl"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
+    : '<p class="muted" style="margin:8px 0">אין מניות שעומדות בסינון. נסו להרחיב את הסינון או לנקות את החיפוש.</p>';
+  $('#stMore').hidden = rows.length <= f.shown;
+}
+function bindStats(cty) {
+  const u = stUi(), f = u[cty];
+  const segv = (id, fn) => { const g = $('#' + id); if (g) g.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; $$(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.v); }); };
+  segv('stWin', v => { u.win = v; stSave(); stDispose(); stRefresh(cty); });
+  segv('stUniv', v => { f.univ = v; f.sector = ''; f.shown = 100; stSave(); stDispose(); stRefresh(cty); });
+  segv('stSize', v => { f.size = +v; f.shown = 100; stSave(); stDispose(); stRefresh(cty); });
+  const all = $('#stAll'); if (all) all.addEventListener('change', e => { u.all = e.target.checked; f.shown = 100; stSave(); stDispose(); stRefresh(cty); });
+  $('#stSec').addEventListener('change', e => { f.sector = e.target.value; f.shown = 100; stRenderSectors(cty); stRenderTable(cty); });
+  let qt = 0;
+  $('#stQ').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { f.q = e.target.value; f.shown = 100; stRenderTable(cty); }, 140); });
+  $('#stMore').addEventListener('click', () => { f.shown += 100; stRenderTable(cty); });
+  $('#stTbl').addEventListener('click', e => {
+    const b = e.target.closest('th button[data-k]');
+    if (b) { const k = b.dataset.k; if (f.sort === k) f.dir = -f.dir; else { f.sort = k; f.dir = (k === 's' || k === 'sec') ? 1 : -1; } stRenderTable(cty); return; }
+    if (e.target.closest('a')) return;
+    const tr = e.target.closest('tr[data-sv]'); if (tr) openStv(cty, tr.dataset.sv);
+  });
+  $('#stTbl').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const tr = e.target.closest('tr[data-sv]'); if (tr && e.target === tr) { e.preventDefault(); openStv(cty, tr.dataset.sv); } });
+  const pick = row => { const s = row.dataset.s; f.sector = f.sector === s ? '' : s; f.shown = 100; stRenderSectors(cty); stSecOptions(cty); stRenderTable(cty); if (f.sector) $('#stListTitle').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); };
+  $('#stSecRows').addEventListener('click', e => { const r = e.target.closest('.srow[data-s]'); if (r) pick(r); });
+  $('#stSecRows').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const r = e.target.closest('.srow[data-s]'); if (r) { e.preventDefault(); pick(r); } });
+  $$('#stBody [data-jump]').forEach(bt => bt.addEventListener('click', () => { const t = document.getElementById(bt.dataset.jump); if (t) t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); }));
+}
+
+// one stock: its σ through time in the chosen windows, against the index and the median stock, and its price
+async function openStv(cty, sym) {
+  try { await loadStats(cty); } catch (e) { toast('הנתונים לא נטענו. נסו שוב בעוד רגע.', true); return; }
+  const d = ST[cty], r = d.bySym.get(sym); if (!r) return;
+  const u = stUi(), ik = d.idxKeys[0];
+  ST.big = { cty, sym, r, f: null, sel: [u.win], idx: lsGet('stvIdx', '1') === '1', med: lsGet('stvMed', '1') === '1', px: lsGet('stvPx', '1') === '1', rng: +lsGet('stvRng', '1095') || 0 };
+  const tile = (k, v, s, cls = '') => `<div class="tile${cls}"><span class="k">${k}</span><span class="val">${v}</span><span class="s">${s}</span></div>`;
+  const tiles = ST_WIN.map(([k, l]) => {
+    const v = r['v_' + k], pr = stRank(cty, k).get(sym), p = r['p_' + k], j = r.j && r.j[k];
+    return tile(`<bdi>σ</bdi> ${l}${j ? ' <span class="jw">⚠︎</span>' : ''}`, ltr(stPct(v)), v == null ? 'אין מספיק היסטוריה או מסחר' : `דירוג בשוק ${pr}${p != null ? ` · מול עצמה ${p}` : ''}`);
+  }).join('');
+  const jumps = r.j ? [...new Map(Object.values(r.j).map(j => [j[0], j])).values()] : [];
+  const jt = jumps.length ? tile('יום חריג', jumps.map(j => ltr(fmtS(j[1], 1) + '%')).join(', '), jumps.map(j => `${fmtDate(j[0])}: ${esc(stJumpTitle(j))}`).join('<br>'), ' st-warn') : '';
+  const title = cty === 'us' ? `${esc(sym)} · ${esc(r.n)}` : esc(r.n);
+  const sub = [cty === 'il' ? `<span class="ltr">${esc(sym)}</span>` : '', esc(stSecName(cty, r.sec)), r.big ? ST_BIG[cty] : '', 'סטיית תקן שנתית של התשואות היומיות', `נכון לסגירת ${fmtDate(d.asof)}`].filter(Boolean).join(' · ');
+  const tvSym = cty === 'us' ? r.s.replace(/-/g, '.') : 'TASE:' + r.s;
+  const html = `<div class="sh-head"><div><h2>${title}</h2><div class="sub">${sub}</div></div><div class="sh-tools"><button type="button" class="xclose" aria-label="סגירה">✕</button></div></div>
+    <div class="sh-body">
+      <div class="tiles">${tiles}${jt}</div>
+      <section class="panel">
+        <div class="panel-head">
+          <div class="seg" role="group" aria-label="חלונות להצגה" id="stvWin">${ST_WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${ST.big.sel.includes(k)}">${l}</button>`).join('')}</div>
+          <label class="chk" for="stvIdx"><input type="checkbox" id="stvIdx"${ST.big.idx ? ' checked' : ''}>${esc(ik ? d.index[ik].name : 'המדד')}</label>
+          <label class="chk" for="stvMed"><input type="checkbox" id="stvMed"${ST.big.med ? ' checked' : ''}>המניה החציונית</label>
+          <label class="chk" for="stvPx"><input type="checkbox" id="stvPx"${ST.big.px ? ' checked' : ''}>${cty === 'us' ? 'מחיר' : 'שער'}</label>
+          <div class="seg" role="group" aria-label="טווח הגרף" id="stvRng">${ST_RNG.map(([v, l]) => `<button type="button" data-r="${v}" aria-pressed="${v === ST.big.rng}">${l}</button>`).join('')}</div>
+          <a class="btn ghost sm" href="${cty === 'us' ? tvUrl(tvSym) : 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(tvSym)}" target="_blank" rel="noopener">TradingView ↗</a>
+        </div>
+        <div class="st-leg" id="stvLeg"></div>
+        <div class="chart" id="stvChart" role="img" aria-label="סטיית התקן של ${esc(r.n || sym)} לאורך זמן"></div>
+        <p class="small muted" style="margin:0">כל נקודה: סטיית התקן השנתית בחלון שהסתיים באותו יום. קו מלא: המניה. קו מקווקו: ${esc(ik ? d.index[ik].name : 'המדד')}. קו מנוקד: המניה החציונית ב${cty === 'us' ? 'שוק' : 'בורסה'}. אפשר לבחור כמה חלונות יחד.${cty === 'il' ? ' השער באגורות.' : ''}</p>
+      </section>
+    </div>`;
+  openOverlay(html);
+  S.detail = `stv:${cty}:${sym}`;
+  $('#stvWin').addEventListener('click', e => {
+    const b = e.target.closest('button[data-w]'); if (!b) return; const k = b.dataset.w, cur = ST.big.sel;
+    ST.big.sel = cur.includes(k) ? (cur.length > 1 ? cur.filter(x => x !== k) : cur) : ST_WIN.map(x => x[0]).filter(x => x === k || cur.includes(x));
+    $$('#stvWin button').forEach(x => x.setAttribute('aria-pressed', String(ST.big.sel.includes(x.dataset.w)))); drawStv(true);
+  });
+  for (const [id, k] of [['stvIdx', 'idx'], ['stvMed', 'med'], ['stvPx', 'px']]) $('#' + id).addEventListener('change', e => { ST.big[k] = e.target.checked; lsSet('stv' + k[0].toUpperCase() + k.slice(1), e.target.checked ? '1' : '0'); drawStv(true); });
+  $('#stvRng').addEventListener('click', e => {
+    const b = e.target.closest('button[data-r]'); if (!b) return; ST.big.rng = +b.dataset.r; lsSet('stvRng', b.dataset.r);
+    $$('#stvRng button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawStv(false);
+  });
+  const el = $('#stvChart'); el.innerHTML = '<p class="muted" style="padding:20px">טוען גרף…</p>';
+  try { ST.big.f = await fetchJSON(`data/stv/${cty}/${r.file}`); } catch (e) { if ($('#stvChart')) el.innerHTML = '<p class="muted" style="padding:20px">הגרף לא נטען. נסו שוב בעוד רגע.</p>'; return; }
+  if (!$('#stvChart') || !ST.big || ST.big.sym !== sym) return;
+  el.innerHTML = '';
+  drawStv(false);
+}
+function drawStv(keepZoom) {
+  const st = ST.big, el = $('#stvChart'); if (!st || !st.f || !el || typeof echarts === 'undefined') return;
+  const d = ST[st.cty], cal = d.cal || [], f = st.f, ik = d.idxKeys[0], h = d.hist || {}, c = stAxis(), cl = tok('--chart-line');
+  const t = cal.map(x => x * DAY), ht = (h.t || []).map(x => x * DAY);
+  let zoom = null;
+  if (keepZoom && chartInst) { try { const o = chartInst.getOption().dataZoom[0]; zoom = [o.startValue, o.endValue]; } catch (e) { zoom = null; } }
+  if (chartInst) { try { chartInst.dispose(); } catch (e) { /* gone */ } }
+  const win = Object.fromEntries((d.windows || []).map(x => [x.k, x.days]));
+  const sers = [], leg = [];
+  for (const k of st.sel) {
+    const col = ST_COL[k] || cl, v = stvRoll(cal, f.i0, f.c, win[k], d.minCover, d.slack == null ? 5 : d.slack);
+    sers.push({ name: `${st.cty === 'us' ? st.sym : st.r.n} · ${ST_WL[k]}`, type: 'line', data: t.map((x, i) => [x, v[i] == null ? null : +v[i].toFixed(2)]), showSymbol: false, lineStyle: { width: 2.2, color: col }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
+    leg.push(`<span style="color:${col}"><i></i><span style="color:var(--ink-2)">${esc(st.cty === 'us' ? st.sym : st.r.n)} · ${ST_WL[k]}</span></span>`);
+    if (st.idx && ik && h.idx && h.idx[ik]) sers.push({ name: `${d.index[ik].name} · ${ST_WL[k]}`, type: 'line', data: (h.idx[ik][k] || []).map((y, i) => [ht[i], y]), showSymbol: false, lineStyle: { width: 1.4, color: col, type: 'dashed', opacity: .85 }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
+    if (st.med && h.med) sers.push({ name: `המניה החציונית · ${ST_WL[k]}`, type: 'line', data: (h.med[k] || []).map((y, i) => [ht[i], y]), showSymbol: false, lineStyle: { width: 1.4, color: col, type: 'dotted', opacity: .85 }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
+  }
+  if (st.idx && ik) leg.push(`<span style="color:var(--muted)"><i class="dash"></i>${esc(d.index[ik].name)}</span>`);
+  if (st.med) leg.push(`<span style="color:var(--muted)"><i class="dot"></i>המניה החציונית</span>`);
+  const px = st.px;
+  if (px) sers.push({ name: st.cty === 'us' ? 'מחיר' : 'שער', type: 'line', data: f.c.map((y, j) => [t[f.i0 + j], y]), showSymbol: false, connectNulls: true, lineStyle: { width: 1.3, color: c.muted }, itemStyle: { color: c.muted }, xAxisIndex: 1, yAxisIndex: 1 });
+  $('#stvLeg').innerHTML = leg.join('');
+  const last = t[t.length - 1], first = t[f.i0] || t[0];
+  if (!zoom) zoom = [st.rng ? Math.max(first, last - st.rng * DAY) : first, last];
+  const grids = px ? [{ left: 52, right: 16, top: 10, height: '56%' }, { left: 52, right: 16, top: '68%', bottom: 50 }] : [{ left: 52, right: 16, top: 10, bottom: 50 }];
+  const xa = i => ({ type: 'time', gridIndex: i, min: first, max: last, axisLabel: { color: c.muted, hideOverlap: true, show: !px || i === 1 }, axisLine: { lineStyle: { color: c.line } }, splitLine: { show: false } });
+  chartInst = echarts.init(el, null, { renderer: 'canvas' });
+  chartInst.setOption({ ...chartBase(), grid: grids,
+    tooltip: { trigger: 'axis', axisPointer: { link: [{ xAxisIndex: 'all' }] }, backgroundColor: c.surface, borderColor: c.line, textStyle: { color: c.ink },
+      formatter: ps => `<div dir="rtl" style="text-align:right">${fmtDate(isoOf(ps[0].value[0]))}${ps.filter(p => p.value[1] != null).map(p => `<br><span style="color:${p.color}">●</span> ${esc(p.seriesName)}: <b dir="ltr">${p.seriesName === 'מחיר' || p.seriesName === 'שער' ? fmtN(p.value[1], p.value[1] >= 1000 ? 0 : 2) : fmtN(p.value[1], 1) + '%'}</b>`).join('')}</div>` },
+    xAxis: px ? [xa(0), xa(1)] : [xa(0)],
+    yAxis: [{ type: 'value', gridIndex: 0, scale: true, axisLabel: { color: c.muted, formatter: v => v + '%' }, splitLine: { lineStyle: { color: c.line2 } } },
+      ...(px ? [{ type: 'value', gridIndex: 1, scale: true, splitNumber: 2, axisLabel: { color: c.muted, formatter: v => fmtN(v, v >= 1000 ? 0 : v >= 10 ? 1 : 2) }, splitLine: { lineStyle: { color: c.line2 } } }] : [])],
+    dataZoom: [{ type: 'inside', xAxisIndex: px ? [0, 1] : [0], startValue: zoom[0], endValue: zoom[1] },
+      { type: 'slider', xAxisIndex: px ? [0, 1] : [0], bottom: 4, height: 18, startValue: zoom[0], endValue: zoom[1], borderColor: c.line, fillerColor: 'rgba(154,212,185,.25)', textStyle: { color: c.muted }, labelFormatter: v => fmtDate(isoOf(v)) }],
+    series: sers });
+}
+
 // ---------------- site chrome: menu, drawer, ticker, search palette, theme, footer, motion ----------------
 const NAV = {
   analysis: { d: 'הבריף השבועי: הנקודות העיקריות ואיך לפעול השבוע, הניתוחים הטכניים לכל מניה בתיק, וגרף טכני יומי לכל מניה בבורסה בת"א', items: () => [['הבריף השבועי', '#briefSec'], ['ניתוחים טכניים', '#anTop'], ['גרפים - ישראל', '#ilcSec']] },
@@ -6411,11 +6887,13 @@ const NAV = {
     const secs = S.meta && S.meta.macro ? S.meta.macro.sections : [];
     return [...secs.filter(x => !MAC_GEN.includes(x.id)).map(x => [x.name, '#mac-' + x.id, 'us']), ...MAC_IL.map(x => [x.name.replace(' · ישראל', ''), '#mac-' + x.id, 'il']),
       ...secs.filter(x => MAC_GEN.includes(x.id)).map(x => [x.name, '#mac-' + x.id, 'gen'])]; } },
+  stats: { d: 'נתונים סטטיסטיים על כל המניות בארה"ב ובישראל. ראשון: סטיית התקן השנתית (תנודתיות) של כל מניה בכמה חלונות זמן, לפי סקטור ומול המדד', items: () => [['סטיית תקן שנתית', '#st-vol', 'us'], ['לפי סקטור', '#st-sec', 'us'], ['כל המניות', '#st-list', 'us'],
+    ['סטיית תקן שנתית', '#st-vol', 'il'], ['לפי ענף', '#st-sec', 'il'], ['כל המניות', '#st-list', 'il']] },
   calendar: { d: 'דוחות כספיים בארה"ב ובישראל, התנועה שהאופציות מתמחרות ומה קרה אחרי הדוח, ואירועי מאקרו', items: () => [['דוחות ארה"ב', 'cal:US'], ['דוחות ישראל', 'cal:IL'], ['מאקרו', 'cal:MACRO']] },
   marketing: { d: 'לפני שיחה עם משקיע: חדשות השבוע, סיפורי המניות הגדולות, מאקרו ומרווחים, תמחור מחשוב AI, נדל"ן ובנקים, ביטוח, סקטורים מובילים, וכרטיס לכל נייר בתיק', items: () => [['חדשות השבוע', '#mk-weekly'], ['המניות הגדולות', '#mk-stories'], ['מאקרו ומרווחי אשראי', '#mk-macro'], ['תמחור מחשוב AI', '#mk-compute'], ['נדל"ן ומשכנתאות', '#mk-housing'], ['הבנקים', '#mk-banks'], ['מבחן קיצון לבנקים', '#mk-stress'], ['סקטור הביטוח', '#mk-ins'], ['מי הוביל ומי בפיגור', '#mk-sectors'], ['חיפוש נייר בתיק', '#mk-search']] },
 };
-const TAB_NAME = { market: 'סנטימנט', indices: 'מדדים מובילים', momentum: 'מומנטום', macro: 'מאקרו', calendar: 'יומן כלכלי', marketing: 'שיווק', analysis: 'שורה תחתונה', manage: 'ניהול' };
-const CTY_TABS = ['market', 'momentum', 'macro'];
+const TAB_NAME = { market: 'סנטימנט', indices: 'מדדים מובילים', momentum: 'מומנטום', macro: 'מאקרו', stats: 'סטטיסטיקה', calendar: 'יומן כלכלי', marketing: 'שיווק', analysis: 'שורה תחתונה', manage: 'ניהול' };
+const CTY_TABS = ['market', 'momentum', 'macro', 'stats'];
 const CTY_NAME = { us: 'ארה"ב', il: 'ישראל', gen: 'כללי (ארה"ב וישראל)' };
 // a menu's items, in groups by country when the tab has more than one (with a small heading for each)
 function navItemsHtml(tab, nv, cls) {
@@ -6446,6 +6924,16 @@ function goTo(tab, sel, cty) {
 function closeMenus() {
   $$('.navi.open').forEach(n => n.classList.remove('open'));
   const d = $('#drawer'); if (d && !d.hidden) { d.hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false'); document.body.classList.remove('noscroll'); }
+}
+function fitMenus() {
+  for (const dd of $$('.dd[data-dd]')) {
+    dd.classList.remove('flip');
+    const a = dd.getBoundingClientRect(); if (a.left >= 0 && a.right <= innerWidth) continue;
+    dd.classList.add('flip');
+    const b = dd.getBoundingClientRect();
+    const over = r => Math.max(0, -r.left) + Math.max(0, r.right - innerWidth);
+    if (over(b) >= over(a)) dd.classList.remove('flip');
+  }
 }
 function buildMenus() {
   for (const [tab, nv] of Object.entries(NAV)) {
@@ -6491,6 +6979,17 @@ function cmdItems(q) {
   if (S.mk) for (const it of Object.values(S.mk.items)) if (q && hit(it.name, it.sym)) out.push({ g: 'מדדים, פקטורים ונושאים', l: it.name, s: it.sym, ltrS: true, w: starts(it.sym, it.name) ? 3 : 1, run: () => { closeCmd(); openIdx(it.sym); } });
   if (MKT && q) { let n = 0; const nq = mkNorm(q); for (const x of MKT.list) { if (n >= 10) break; if (x.h.length && (x.nm.includes(nq) || x.en.includes(nq) || x.tk.includes(nq))) { n++; out.push({ g: 'ניירות בתיק', l: x.v.he, s: `${x.v.sec || ''} · ${x.h.length} ניירות`, w: x.nm.startsWith(nq) || x.tk.includes(nq) ? 4 : 2, run: () => { closeCmd(); openIssuer(x.k); } }); } } }
   if (ILC.idx && q) { let n = 0; for (const r of ILC.idx.stocks) { if (n >= 10) break; if (r.file && (r.s.toLowerCase().startsWith(q) || r.n.toLowerCase().includes(q) || (q.length > 2 && (r.e || '').toLowerCase().includes(q)))) { n++; out.push({ g: 'גרפים - ישראל', l: `${r.n} · ${r.s}`, s: r.sec || '', w: r.s.toLowerCase() === q ? 5 : r.s.toLowerCase().startsWith(q) || r.n.toLowerCase().startsWith(q) ? 3 : 1, run: () => { closeCmd(); openIlc(r.s); } }); } } }
+  for (const cty of ['us', 'il']) if (ST[cty] && q) {
+    let n = 0;
+    for (const r of ST[cty].list) {
+      if (n >= 8) break;
+      const sl = r.s.toLowerCase();
+      if (sl.startsWith(q) || (q.length > 1 && ((r.n || '').toLowerCase().includes(q) || (r.e || '').toLowerCase().includes(q)))) {
+        const w = stUi().win, v = r['v_' + w];
+        n++; out.push({ g: `סטטיסטיקה · ${CTY_NAME[cty]}`, l: cty === 'us' ? `${r.s} · ${r.n}` : `${r.n} · ${r.s}`, s: `סטיית תקן ${ST_WL[w]}: ${v == null ? '—' : fmtN(v, 1) + '%'}`, w: sl === q ? 4 : sl.startsWith(q) ? 2 : 0, run: () => { closeCmd(); openStv(cty, r.s); } });
+      }
+    }
+  }
   for (const [T, s] of (S.stk ? S.stk.entries() : [])) if (q && hit(T, s.name)) out.push({ g: 'ניתוחים טכניים', l: `${T}${s.name ? ' · ' + s.name : ''}`, s: s.headline || '', w: starts(T) ? 4 : 2, run: () => { closeCmd(); openStock(T); } });
   if (RSD && q) {
     let n = 0;
@@ -6538,7 +7037,7 @@ function openCmd() {
   });
   $('#cmdList').addEventListener('click', e => { const b = e.target.closest('.cmd-it'); if (!b) return; const it = CMD.items[+b.dataset.i]; if (it) { closeCmd(); it.run(); } });
   renderCmd(); q.focus();
-  Promise.all([loadMarkets().catch(() => {}), loadRS(), loadMkt().catch(() => {})]).then(() => { if ($('#cmd')) renderCmd(); });
+  Promise.all([loadMarkets().catch(() => {}), loadRS(), loadMkt().catch(() => {}), ...(S.tab === 'stats' ? [loadStats('us').catch(() => {}), loadStats('il').catch(() => {})] : [])]).then(() => { if ($('#cmd')) renderCmd(); });
 }
 function closeCmd() {
   const w = $('#cmd'); if (!w) return;
@@ -6602,7 +7101,8 @@ function initUI() {
   let theme = lsGet('theme', 'auto'); if (!THEMES.includes(theme)) theme = 'auto';
   applyTheme(theme);
   $('#themeBtn').addEventListener('click', () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; lsSet('theme', theme); applyTheme(theme); });
-  buildMenus();
+  buildMenus(); fitMenus();
+  let fmT = 0; addEventListener('resize', () => { clearTimeout(fmT); fmT = setTimeout(fitMenus, 120); });
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-go]');
     if (g) { e.preventDefault(); goTo(g.dataset.go, g.dataset.sel || '', g.dataset.cty || ''); return; }
@@ -6655,12 +7155,13 @@ function calMarket(m) {
 function showTab(t) {
   if (t === 'manage' && !S.canEdit) t = 'market';
   S.tab = t;
-  for (const v of ['market', 'indices', 'momentum', 'macro', 'calendar', 'marketing', 'analysis', 'manage']) { $('#v-' + v).hidden = v !== t; $('#tab-' + v).setAttribute('aria-selected', String(v === t)); }
+  for (const v of ['market', 'indices', 'momentum', 'macro', 'stats', 'calendar', 'marketing', 'analysis', 'manage']) { $('#v-' + v).hidden = v !== t; $('#tab-' + v).setAttribute('aria-selected', String(v === t)); }
   if (t === 'manage') renderManage();
   if (t === 'analysis') renderAnalysis();
   if (t === 'indices') renderIndices();
   if (t === 'momentum') renderMomentum();
   if (t === 'macro') renderMacro();
+  if (t === 'stats') renderStats();
   if (t === 'market' && S.cty === 'il') renderIlSentiment();
   if (t === 'calendar') showCalendar();
   if (t === 'marketing') renderMarketing();
@@ -6716,15 +7217,17 @@ function bind() {
     if (S.tab === 'indices' && !$('#ov')) renderIndices();
     if (S.tab === 'momentum' && !$('#ov')) renderMomentum();
     if (S.tab === 'macro' && !$('#ov')) renderMacro();
+    if (S.tab === 'stats' && !$('#ov') && ST[S.cty]) { stDispose(); stRefresh(S.cty); }
     if (S.tab === 'market' && S.cty === 'il' && !$('#ov')) renderIlSentiment();
     if (S.tab === 'marketing' && !$('#ov') && S.mkDone) renderMarketing();
     ilcRedrawAll();
+    if (S.detail && String(S.detail).startsWith('stv:') && $('#stvChart')) drawStv(true);
     if (S.detail && $('#dChart')) { const p = $('#dRange [aria-pressed="true"]'); drawChart(S.detail, p ? +p.dataset.r : 1827); }
     if (S.detail && String(S.detail).startsWith('x:') && $('#xChart')) { const p = $('#xRange [aria-pressed="true"]'); const sym = S.detail.slice(2); const it = xItem(sym); if (it) drawIdxChart(sym, p ? +p.dataset.r : 365, it.score != null || !!it.ex); }
   };
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reTheme); } catch (e) { /* older browsers */ }
   new MutationObserver(reTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  window.addEventListener('resize', () => { if (chartInst) chartInst.resize(); idxCharts.forEach(c => c.resize()); mkCharts.forEach(c => c.resize()); ILC.charts.forEach(c => c.resize()); });
+  window.addEventListener('resize', () => { if (chartInst) chartInst.resize(); idxCharts.forEach(c => c.resize()); ST.charts.forEach(c => c.resize()); mkCharts.forEach(c => c.resize()); ILC.charts.forEach(c => c.resize()); });
 }
 async function refreshState() { try { applyState(await fetchJSON('/api/state')); schedule(); } catch (e) { /* keep current state */ } }
 function applyState(st) {
@@ -6742,8 +7245,9 @@ function applyHash() {
   else if (h === 'calendar' || h === 'earnings') showTab('calendar');
   else if (h === 'marketing' || h === 'shivuk') showTab('marketing');
   else if (h.startsWith('co-')) { showTab('marketing'); loadMkt().then(() => openIssuer(h.slice(3))).catch(() => {}); }
-  else if (h === 'israel' || /^(market|sentiment|momentum|macro)-(us|il)$/.test(h)) { const [t, c] = h === 'israel' ? ['market', 'il'] : h.split('-'); setCty(c, false); showTab(t === 'sentiment' ? 'market' : t); }
-  else if (h === 'analysis' || h === 'indices' || h === 'momentum' || h === 'macro' || h === 'market' || h === 'sentiment') showTab(h === 'sentiment' ? 'market' : h);
+  else if (h.startsWith('sv-')) { const [, c, ...rest] = h.split('-'); const cty = c === 'il' ? 'il' : 'us'; setCty(cty, false); showTab('stats'); openStv(cty, rest.join('-').toUpperCase()); }
+  else if (h === 'israel' || /^(market|sentiment|momentum|macro|stats)-(us|il)$/.test(h)) { const [t, c] = h === 'israel' ? ['market', 'il'] : h.split('-'); setCty(c, false); showTab(t === 'sentiment' ? 'market' : t); }
+  else if (h === 'analysis' || h === 'indices' || h === 'momentum' || h === 'macro' || h === 'stats' || h === 'market' || h === 'sentiment') showTab(h === 'sentiment' ? 'market' : h);
   else if (h === 'manage') showTab(S.canEdit ? 'manage' : 'market');
   else if (h === 'charts-il' || h === 'graphs-il') { lsSet('anView', 'ilc'); showTab('analysis'); }
   else if (h.startsWith('c-')) { lsSet('anView', 'ilc'); showTab('analysis'); openIlc(h.slice(2).toUpperCase()); }

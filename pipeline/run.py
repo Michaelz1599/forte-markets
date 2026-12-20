@@ -13,7 +13,7 @@ import sys
 import traceback
 from zoneinfo import ZoneInfo
 
-from . import analogs, compute, drivers, breadth, earnings, housing, ilcharts, ilmacro, ilpc, israel, jkp, liveus, macro, markets, marketing, maya, ram, rexp, rs, sources, uscal, usflows, valuation
+from . import analogs, compute, drivers, breadth, earnings, housing, ilcharts, ilmacro, ilpc, israel, jkp, liveus, macro, markets, marketing, maya, ram, rexp, rs, sources, stats, uscal, usflows, valuation
 from .common import (ROOT, SITE_DIR, STATE_DIR, Status, cutoff_date, dump_json, il_live_date, merge_series, read_series, today_utc,
                      write_series)
 
@@ -248,6 +248,15 @@ def run(offline: bool = False, live: bool = False) -> int:
         if res:
             state, msg = res
             st.add("ilcharts", "גרפים - ישראל: נרות ו-ווליום לכל המניות בבורסה", state["n"] >= 0.7 * state["of"], state["asof"], msg)
+        # 10b0a. Statistics tab, Israel: the annualized volatility of every TASE share, from the bars above. The US side
+        # runs in its own workflow (.github/workflows/stats.yml, pipeline/stats.py --us) once per US session; its state
+        # is reported here so a stalled US update shows in the admin tab
+        res = step(st, "stats_il", "סטטיסטיקה: סטיית תקן לכל המניות בבורסה", stats.run_il)
+        if res:
+            st.add("stats_il", "סטטיסטיקה: סטיית תקן לכל המניות בבורסה", True, res[0]["asof"], res[1])
+        res = step(st, "stats_us", "סטטיסטיקה: סטיית תקן לכל המניות בארה\"ב (עבודה נפרדת)", stats.us_status)
+        if res:
+            st.add("stats_us", "סטטיסטיקה: סטיית תקן לכל המניות בארה\"ב (עבודה נפרדת)", res[0], res[1], res[2])
         # 10b1. Israeli factors (Momentum tab, Israel): JKP's monthly factor and theme returns, downloaded again only when
         # JKP publish a new release (about once a year); a failure keeps the stored file
         res = step(st, "jkp", "ישראל: פקטורים (JKP Global Factor Data)", jkp.run)
@@ -405,6 +414,11 @@ def build(st: Status, u: dict, px) -> None:
             dump_json(tmp / "data" / "ilc" / name, rec)
         if ilc_idx:
             dump_json(tmp / "data" / "ilc" / "index.json", ilc_idx)
+    except Exception:
+        traceback.print_exc()
+    try:   # the statistics tab: data/stats_<cty>.json and each stock's closes for its rolling chart (data/stv/<cty>/)
+        for rel, obj in stats.site_files().items():
+            dump_json(tmp / "data" / rel, obj)
     except Exception:
         traceback.print_exc()
     jp = jkp.site_payload()   # Israeli factors (JKP, and Forte's estimate for the later months), Momentum tab, Israel

@@ -1,0 +1,54 @@
+# Statistics tab, US side: daily closes of every US common stock (NASDAQ's list + the S&P 500, ~3,900 names) from
+# Yahoo, and the volatility payload computed from them (pipeline/stats.py --us). Writes data/prices/us_close_<year>.csv,
+# data/derived/stats_us.json and stats_us_state.json; the next run of the main pipeline puts them on the site (the
+# Israeli side is computed inside the main pipeline, after the TASE bars). A new symbol gets its history from 2022 once,
+# the others the last 30 days (about 3 minutes for the whole list).
+# GitHub starts scheduled runs late, so the job also starts after every run of the main pipeline, and a gate
+# (tools/stats/gate.py) lets a run through only when the data is not yet as of the last finished US session.
+# Independent of update.yml (it writes only its own files), so it has its own concurrency group and rebases on push.
+name: stats-daily
+on:
+  workflow_run:
+    workflows: ["forte-markets-update"]
+    types: [completed]
+  schedule:
+    - cron: "35 21 * * 1-5"   # after the US close (20:00 / 21:00 UTC), before the night run of the main pipeline
+    - cron: "50 22 * * 1-5"
+    - cron: "20 2 * * 2-6"
+    - cron: "20 5 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "Seconds for the downloads"
+        default: "1500"
+permissions:
+  contents: write
+concurrency:
+  group: stats-daily
+  cancel-in-progress: false
+jobs:
+  us:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Gate (skip when the data is already as of the last US close)
+        id: gate
+        if: github.event_name != 'workflow_dispatch'
+        run: python3 tools/stats/gate.py >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        if: steps.gate.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -q -r requirements.txt
+        if: steps.gate.outputs.skip != 'true'
+      - name: US closes and volatility
+        if: steps.gate.outputs.skip != 'true'
+        run: python -m pipeline.stats --us --budget=${{ inputs.budget || '1500' }}
+      - name: Commit data
+        if: always() && steps.gate.outputs.skip != 'true'
+        run: bash .github/commit.sh "stats"
