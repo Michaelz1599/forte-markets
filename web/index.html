@@ -6523,6 +6523,7 @@ function stFmtX(x, html = true) {
   const t = `${p > 0 ? '+' : '−'}${Math.abs(p)}%`;
   return html ? `<span class="stxr ${p > 0 ? (x >= ST_HI ? 'up' : 'up0') : (x <= ST_LO ? 'dn' : 'dn0')}" dir="ltr">${t}</span>` : t;
 }
+const stXWordF = x => stXWord(x).replace('תנודתי', 'תנודתית').replace('רגוע ', 'רגועה ');   // feminine, for "the stock"
 const stXWord = x => x == null ? '' : x >= ST_HI ? 'תנודתי מהרגיל' : x >= 1.1 ? 'מעט תנודתי מהרגיל' : x <= ST_LO ? 'רגוע מהרגיל' : x <= 0.9 ? 'מעט רגוע מהרגיל' : 'בטווח הרגיל';
 
 function loadStats(cty) {
@@ -6688,7 +6689,7 @@ function stRenderInsights(cty) {
       if (since) s += since.startsWith('start:') ? `, ${p >= 85 ? 'הכי תנודתי' : 'הכי רגוע'} מאז תחילת הנתונים (${fmtDate(since.slice(6))})` : `, ${p >= 85 ? 'הכי תנודתי' : 'הכי רגוע'} מאז ${fmtDate(since)}`;
     }
     const mx = (d.medX || {})[f.univ === 'big' ? 'big' : 'med'];
-    if (mx && mx[w] != null) s += `. המניה החציונית ${stXWord(mx[w])} (<span dir="ltr">${stFmtX(mx[w], false)}</span>)`;
+    if (mx && mx[w] != null) s += `. המניה החציונית ${stXWordF(mx[w])} (<span dir="ltr">${stFmtX(mx[w], false)}</span>)`;
     out.push(s + '.');
   }
   if (ST_SELF.includes(w)) {
@@ -6915,7 +6916,7 @@ function stvExplain() {
   const li = [`ביום מסחר רגיל ${name} זזה עד <b dir="ltr">${stFmtD(sd)}</b> (כך בכ-2 מכל 3 ימים). בערך יום אחד מכל 20 התזוזה גדולה מ-<b dir="ltr">±${fmtN(2 * sd, 1)}%</b>.`];
   if (act) li.push(`בפועל ${ST_WLAST[w]}: ${fmtN(act.b1 / act.n * 100, 0)}% מהימים זזו יותר מ-<span dir="ltr">±${fmtN(sd, 1)}%</span>, ו-${fmtN(act.b2, 0)} ימים (${fmtN(act.b2 / act.n * 100, 1)}%) יותר מ-<span dir="ltr">±${fmtN(2 * sd, 1)}%</span>. היום הגדול ביותר: <b dir="ltr">${fmtS(act.max[0], 1)}%</b> ב-${fmtDate(act.max[1])}.`);
   li.push(`בחודש מסחר שלם הטווח הרגיל הוא בערך <span dir="ltr">±${fmtN(sd * Math.sqrt(21), 0)}%</span>, ובשנה <span dir="ltr">±${fmtN(r['v_' + w], 0)}%</span> (אם התנודתיות תישאר כזו).`);
-  li.push(`${iD ? `${stFmtI(sd / iD)} מהתזוזה של ${esc(ix.name)} (<span dir="ltr">${stFmtD(iD)}</span>). ` : ''}${rank != null ? `תנודתית יותר מ-${rank}% מהמניות ב${st.cty === 'us' ? 'ארה"ב' : 'בורסה'}. ` : ''}${x == null ? '' : Math.abs(x - 1) < 0.1 ? `התזוזה בטווח הרגיל שלה ב-${d.selfYears} השנים האחרונות.` : `לעומת הרגיל שלה ב-${d.selfYears} השנים האחרונות: ${stFmtX(x)} (${stXWord(x).replace('תנודתי', 'תנודתית').replace('רגוע ', 'רגועה ')}).`}`);
+  li.push(`${iD ? `${stFmtI(sd / iD)} מהתזוזה של ${esc(ix.name)} (<span dir="ltr">${stFmtD(iD)}</span>). ` : ''}${rank != null ? `תנודתית יותר מ-${rank}% מהמניות ב${st.cty === 'us' ? 'ארה"ב' : 'בורסה'}. ` : ''}${x == null ? '' : Math.abs(x - 1) < 0.1 ? `התזוזה בטווח הרגיל שלה ב-${d.selfYears} השנים האחרונות.` : `לעומת הרגיל שלה ב-${d.selfYears} השנים האחרונות: ${stFmtX(x)} (${stXWordF(x)}).`}`);
   el.innerHTML = `<h3>מה זה אומר · ${ST_WLAST[w]}</h3><ul>${li.map(s => `<li>${s}</li>`).join('')}</ul>`;
 }
 // one stock: what its daily move means, and its move through time against the index and the median stock, with its price
