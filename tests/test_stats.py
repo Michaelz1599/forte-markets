@@ -192,3 +192,11 @@ def test_il_session_cut():
     assert stats.il_session_cut(c, t).index[-1] == "2026-12-17"
     t = dt.datetime(2026, 12, 18, 13, 0, tzinfo=dt.timezone.utc)            # Friday 15:00: after the short session
     assert stats.il_session_cut(c, t).index[-1] == "2026-12-18"
+
+
+def test_self_ratio_against_own_median():
+    idx = _days("2023-01-02", 900)
+    roll = pd.DataFrame({"a": np.r_[np.full(899, 20.0), 30.0], "b": np.r_[np.full(899, 40.0), 20.0], "short": np.r_[np.full(800, np.nan), np.full(100, 25.0)]}, index=idx)
+    x = stats.self_ratio(roll, idx[-1])
+    assert x["a"] == pytest.approx(1.5) and x["b"] == pytest.approx(0.5)
+    assert np.isnan(x["short"])                                   # fewer than SELF_MIN values of its own history

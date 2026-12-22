@@ -136,6 +136,21 @@ def self_percentile(roll: pd.DataFrame, asof: str, years: int = SELF_YEARS, min_
     return pct.where((n >= min_n) & last.notna())
 
 
+def self_ratio(roll: pd.DataFrame, asof: str, years: int = SELF_YEARS, min_n: int = SELF_MIN) -> pd.Series:
+    """Each stock's last value divided by its own normal: the median of its rolling values over the last `years` years
+    (1.6 = 60% more volatile than usual for it)."""
+    start = (dt.date.fromisoformat(asof) - dt.timedelta(days=int(365.25 * years))).isoformat()
+    w = roll[roll.index > start]
+    if w.empty:
+        return pd.Series(dtype=float)
+    last, med, n = w.iloc[-1], w.median(), w.notna().sum()
+    return (last / med).where((n >= min_n) & last.notna() & (med > 0))
+
+
+def _r2(x) -> float | None:
+    return None if x is None or not np.isfinite(x) else round(float(x), 2)
+
+
 # ---------------------------------------------------------------- shared helpers
 
 def file_name(sym: str) -> str:
@@ -202,13 +217,14 @@ def compute(close: pd.DataFrame, info: dict[str, dict], cty: str, big_key: str) 
     jumps = {k: one_day_moves(r, asof, d_) for k, d_, _ in WINDOWS}
     now = {k: rolls[k].iloc[-1] for k in rolls}
     pct = {k: self_percentile(rolls[k], asof) for k in SELF_KEYS}
+    rat = {k: self_ratio(rolls[k], asof) for k in SELF_KEYS}
     last_date = close.apply(lambda s: s.last_valid_index())
     epoch = dt.date(1970, 1, 1)
     days = lambda ds: [(dt.date.fromisoformat(d) - epoch).days for d in ds]
 
     wkeys = [k for k, _, _ in WINDOWS]
     cols = ["s", *[c for c in ("n", "e", "sec", "g", "f", "sp", "cap", "to") if any(c in v for v in info.values())],
-            "px", "d", *[f"v_{k}" for k in wkeys], *[f"p_{k}" for k in SELF_KEYS], "j", "file"]
+            "px", "d", *[f"v_{k}" for k in wkeys], *[f"p_{k}" for k in SELF_KEYS], *[f"x_{k}" for k in SELF_KEYS], "j", "file"]
     rows = []
     for sym in info:
         if sym not in close.columns:
@@ -221,6 +237,7 @@ def compute(close: pd.DataFrame, info: dict[str, dict], cty: str, big_key: str) 
         row = {"s": sym, **rec, "px": float(f"{px.iloc[-1]:.6g}"), "d": last_date[sym],
                **{f"v_{k}": v for k, v in zip(wkeys, vals)},
                **{f"p_{k}": (None if pct[k].get(sym) is None or not np.isfinite(pct[k].get(sym)) else int(round(pct[k][sym]))) for k in SELF_KEYS},
+               **{f"x_{k}": _r2(rat[k].get(sym)) for k in SELF_KEYS},
                "j": {k: jumps[k][sym] for k in wkeys if sym in jumps[k] and now[k].get(sym) is not None and np.isfinite(now[k].get(sym))} or None,
                "file": file_name(sym)}
         rows.append([row.get(c) for c in cols])
@@ -237,15 +254,17 @@ def compute(close: pd.DataFrame, info: dict[str, dict], cty: str, big_key: str) 
         for s, name in INDICES[cty]:
             if s not in ic.columns:
                 continue
-            vals, pcts = {}, {}
+            vals, pcts, rats = {}, {}, {}
             for k, d_, _ in WINDOWS:
                 rs_ = rolling_sigma(ir[[s]], d_)[s]
                 vals[k] = _r1(rs_.iloc[-1])
                 if k in SELF_KEYS:
                     p = self_percentile(rs_.to_frame(), asof)
                     pcts[k] = None if p.empty or not np.isfinite(p.iloc[0]) else int(round(p.iloc[0]))
+                    x = self_ratio(rs_.to_frame(), asof)
+                    rats[k] = None if x.empty else _r2(x.iloc[0])
                 idx_hist.setdefault(s, {})[k] = rs_.reindex(close.index)
-            idx_now[s] = {"name": name, "v": vals, "p": pcts, "d": ic[s].last_valid_index()}
+            idx_now[s] = {"name": name, "v": vals, "p": pcts, "x": rats, "d": ic[s].last_valid_index()}
 
     h_from = rolls["m1"].dropna(how="all").index
     h_from = h_from[0] if len(h_from) else asof
@@ -260,13 +279,19 @@ def compute(close: pd.DataFrame, info: dict[str, dict], cty: str, big_key: str) 
             hist["big"][k] = [_r1(x) for x in rb.median(axis=1).where(rb.notna().sum(axis=1) >= 10)]
         for s in idx_hist:
             hist["idx"][s][k] = [_r1(x) for x in idx_hist[s][k].loc[hd]]
+    med_x: dict[str, dict] = {"med": {}, "big": {}}
+    for k in SELF_KEYS:            # the median stock's σ now against its own median over the last SELF_YEARS years
+        for nm in ("med", "big"):
+            ser = hist[nm].get(k) or []
+            x = self_ratio(pd.Series([np.nan if v is None else v for v in ser], index=hd[:len(ser)], dtype=float).to_frame(), asof)
+            med_x[nm][k] = _r2(x.iloc[0]) if len(x) else None
     mkt_n = {k: int(pd.Series(1, index=pd.to_datetime(close.index)).rolling(f"{d_}D").count().iloc[-1]) for k, d_, _ in WINDOWS}
     start = {k: (dt.date.fromisoformat(asof) - dt.timedelta(days=d_ - 1)).isoformat() for k, d_, _ in WINDOWS}
     return {"cty": cty, "asof": asof, "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "windows": [{"k": k, "days": d_, "l": l, "n": mkt_n[k], "from": start[k]} for k, d_, l in WINDOWS],
             "minCover": MIN_COVER, "slack": FIRST_SLACK, "selfYears": SELF_YEARS, "histFrom": close.index[0], "jump": [JUMP_SHARE, JUMP_MOVE],
             "obsPerYear": round(mkt_n["y1"] / (365 / 365.25), 1),
-            "index": idx_now, "bigKey": big_key, "cols": cols, "rows": rows, "hist": hist, "cal": days(list(close.index))}
+            "index": idx_now, "medX": med_x, "bigKey": big_key, "cols": cols, "rows": rows, "hist": hist, "cal": days(list(close.index))}
 
 
 # ---------------------------------------------------------------- Israel

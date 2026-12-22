@@ -528,7 +528,6 @@ td.rsc { white-space: nowrap; }
 .rsb.vl { background: var(--greed-bg); color: var(--greed); }
 .sttbl th.on, .sttbl th.on .thb { background: var(--t2); color: var(--t2-ink); }
 .sttbl td.sv { font-variant-numeric: tabular-nums; text-align: center; }
-.sttbl td.sv.on { font-weight: 800; box-shadow: inset 0 0 0 1px var(--t2); }
 .sttbl .co { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jw { color: var(--warn); font-weight: 800; margin-inline-start: 4px; cursor: help; }
 .st-tools { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto; }
@@ -542,6 +541,35 @@ td.rsc { white-space: nowrap; }
 .st-leg i.dash { border-top-style: dashed; }
 .st-leg i.dot { border-top-style: dotted; }
 .tile.st-warn { border-color: var(--warn); background: var(--warn-bg); }
+.st-ins { border: 1px solid var(--line); border-inline-start: 4px solid var(--t2); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
+.st-ins h3 { margin: 0 0 6px; font-size: 15px; }
+.st-ins ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; line-height: 1.65; }
+.st-exp { display: grid; gap: 10px; }
+.st-exp > .seg { justify-self: start; }
+.stc { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 99px; white-space: nowrap; vertical-align: 1px; }
+.stc.c1 { background: color-mix(in srgb, var(--greed) 30%, transparent); color: var(--greed); }
+.stc.c2 { background: var(--greed-bg); color: var(--greed); }
+.stc.c3 { background: var(--sunk); color: var(--ink-2); }
+.stc.c4 { background: var(--warn-bg); color: var(--warn); }
+.stc.c5 { background: var(--warn); color: var(--surface); }
+.sttbl td.sv.c1 { background: color-mix(in srgb, var(--greed) 16%, transparent); }
+.sttbl td.sv.c2 { background: color-mix(in srgb, var(--greed) 7%, transparent); }
+.sttbl td.sv.c4 { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+.sttbl td.sv.c5 { background: color-mix(in srgb, var(--warn) 20%, transparent); }
+.sttbl td.sv { color: var(--ink-2); font-size: 13px; }
+.sttbl td.sv.on2 { font-weight: 800; color: var(--ink); }
+.sttbl th.on2 .thb { text-decoration: underline; text-underline-offset: 3px; }
+.sttbl th.grp { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: center; padding-bottom: 0; border-bottom: 0; }
+.sttbl td.smain { white-space: nowrap; }
+.sttbl td.smain b { font-size: 15px; }
+.stxr { font-weight: 800; white-space: nowrap; }
+.stxr.up { color: var(--warn); } .stxr.up0 { color: color-mix(in srgb, var(--warn) 70%, var(--ink-2)); }
+.stxr.dn { color: var(--greed); } .stxr.dn0 { color: color-mix(in srgb, var(--greed) 70%, var(--ink-2)); }
+.stbar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 6px 0 2px; width: 100%; }
+.stbar i { display: block; min-width: 2px; }
+.stbar i.c1 { background: var(--greed); } .stbar i.c2 { background: color-mix(in srgb, var(--greed) 50%, var(--surface)); } .stbar i.c3 { background: var(--line); }
+.stbar i.c4 { background: color-mix(in srgb, var(--warn) 55%, var(--surface)); } .stbar i.c5 { background: var(--warn); }
+.st-key { margin: 0; line-height: 1.9; }
 @media (max-width: 900px) { .st-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 640px) { .st-ctl { gap: 8px 12px; } .st-ctl .seg button { padding: 6px 9px; font-size: 13px; } }
 
@@ -1355,7 +1383,7 @@ body.mk-present .st-body, body.mk-present .co-desc { font-size: 17px; }
 <main id="v-stats" class="view" dir="rtl" lang="he" hidden>
   <div class="wrap">
     <div class="ctybar"><div class="seg cty-seg" role="group" aria-label="שוק: ארה&quot;ב או ישראל" data-ctytab="stats"><button type="button" data-c="us" aria-pressed="true">ארה"ב</button><button type="button" data-c="il" aria-pressed="false">ישראל</button></div></div>
-    <div class="toolbar"><div><h1 data-eyebrow="STATISTICS">סטטיסטיקה</h1><p class="lede cty-us">נתונים סטטיסטיים על כל המניות בארה"ב (NYSE, ‏NASDAQ ו-AMEX). ראשון ברשימה: סטיית התקן השנתית של כל מניה, כלומר כמה המחיר שלה נוטה לזוז, בכמה חלונות זמן, מול המדד ומול שאר השוק.</p><p class="lede cty-il">נתונים סטטיסטיים על כל המניות בבורסה בתל אביב. ראשון ברשימה: סטיית התקן השנתית של כל מניה, כלומר כמה המחיר שלה נוטה לזוז, בכמה חלונות זמן, מול המדד ומול שאר השוק.</p></div><span class="small muted" id="stAsof"></span></div>
+    <div class="toolbar"><div><h1 data-eyebrow="STATISTICS">סטטיסטיקה</h1><p class="lede cty-us">נתונים סטטיסטיים על כל המניות בארה"ב (NYSE, ‏NASDAQ ו-AMEX). ראשון ברשימה: כמה כל מניה זזה ביום רגיל, מול המדד, מול שאר השוק ומול הרגיל שלה.</p><p class="lede cty-il">נתונים סטטיסטיים על כל המניות בבורסה בתל אביב. ראשון ברשימה: כמה כל מניה זזה ביום רגיל, מול המדד, מול שאר השוק ומול הרגיל שלה.</p></div><span class="small muted" id="stAsof"></span></div>
     <div id="stBody" style="display:grid;gap:18px;min-width:0"></div>
   </div>
 </main>
@@ -6433,11 +6461,17 @@ function bindIlc() {
   grid.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const o = e.target.closest('.ilc-hd[data-open]'); if (o) { e.preventDefault(); openIlc(o.dataset.open); } });
 }
 
-// ---------------- Statistics tab: annualized volatility of every stock (pipeline/stats.py → data/stats_<cty>.json) ----------------
+// ---------------- Statistics tab: how much every stock moves in a day (pipeline/stats.py → data/stats_<cty>.json) ----------------
+// The payload holds annualized σ (%); the page shows the typical daily move = σ / √252: on a normal day the stock moves
+// within ± that (about 2 days in 3), and beyond twice that about 1 day in 20.
 const ST = { us: null, il: null, p: {}, charts: [], pr: new Map(), big: null };
 const ST_WIN = [['m1', 'חודש'], ['m3', '3 חודשים'], ['m6', '6 חודשים'], ['y1', 'שנה'], ['y3', '3 שנים']];
 const ST_WL = Object.fromEntries(ST_WIN);
+const ST_WLAST = { m1: 'בחודש האחרון', m3: 'ב-3 החודשים האחרונים', m6: 'ב-6 החודשים האחרונים', y1: 'בשנה האחרונה', y3: 'ב-3 השנים האחרונות' };
 const ST_SELF = ['m1', 'm3', 'm6', 'y1'];
+const ST_DAY = Math.sqrt(252);
+const ST_HI = 1.25, ST_LO = 0.8;          // "more volatile than usual" / "calmer than usual" against the stock's own 3-year median
+const ST_CATS = [[1, 'רגועה מאוד', 'c1'], [2, 'רגועה', 'c2'], [3, 'בינונית', 'c3'], [5, 'תנודתית', 'c4'], [Infinity, 'תנודתית מאוד', 'c5']];
 const ST_SEC_HE = { Technology: 'טכנולוגיה', Finance: 'פיננסים', 'Health Care': 'בריאות', 'Consumer Discretionary': 'צריכה מחזורית', Industrials: 'תעשייה', 'Real Estate': 'נדל"ן',
   Utilities: 'תשתיות', Energy: 'אנרגיה', 'Consumer Staples': 'צריכה בסיסית', Telecommunications: 'תקשורת', 'Basic Materials': 'חומרי גלם', Miscellaneous: 'שונות', Uncategorized: 'ללא סיווג',
   'Information Technology': 'טכנולוגיית מידע', Financials: 'פיננסים', 'Communication Services': 'שירותי תקשורת', Materials: 'חומרים' };
@@ -6477,6 +6511,20 @@ function stvRoll(cal, i0, c, days, minCover = 0.5, slack = 5) {
 }
 // stv-calc:end
 
+// formatting: the daily move, the multiple of the index, the change against the stock's own normal
+const stD = v => v == null || !isFinite(v) ? null : v / ST_DAY;
+const stFmtD = d => d == null || !isFinite(d) ? '—' : `±${fmtN(d, d < 1 ? 2 : 1)}%`;
+const stCat = d => d == null ? null : ST_CATS.find(c => d < c[0]);
+const stFmtI = r => r == null || !isFinite(r) ? '—' : `פי ${fmtN(r, r < 10 ? 1 : 0)}`;
+function stFmtX(x, html = true) {
+  if (x == null || !isFinite(x)) return html ? '<span class="muted">—</span>' : '—';
+  const p = Math.round((x - 1) * 100);
+  if (Math.abs(p) < 10) return html ? '<span class="muted">כרגיל</span>' : 'כרגיל';
+  const t = `${p > 0 ? '+' : '−'}${Math.abs(p)}%`;
+  return html ? `<span class="stxr ${p > 0 ? (x >= ST_HI ? 'up' : 'up0') : (x <= ST_LO ? 'dn' : 'dn0')}" dir="ltr">${t}</span>` : t;
+}
+const stXWord = x => x == null ? '' : x >= ST_HI ? 'תנודתי מהרגיל' : x >= 1.1 ? 'מעט תנודתי מהרגיל' : x <= ST_LO ? 'רגוע מהרגיל' : x <= 0.9 ? 'מעט רגוע מהרגיל' : 'בטווח הרגיל';
+
 function loadStats(cty) {
   if (ST[cty]) return Promise.resolve(ST[cty]);
   if (!ST.p[cty]) ST.p[cty] = fetchJSON(`data/stats_${cty}.json`).then(d => {
@@ -6495,7 +6543,7 @@ function stUi() {
   if (!S.stUi) {
     let p = {}; try { p = JSON.parse(lsGet('stUi', '{}')) || {}; } catch (e) { p = {}; }
     const f = cty => { const x = p[cty] || {}; return { univ: x.univ === 'big' ? 'big' : 'all', size: ST_SIZE[cty].some(z => z[0] === x.size) ? x.size : 0, sector: '', q: '', sort: 'size', dir: -1, shown: 100 }; };
-    S.stUi = { win: ST_WIN.some(w => w[0] === p.win) ? p.win : 'y1', all: !!p.all, us: f('us'), il: f('il') };
+    S.stUi = { win: ST_WIN.some(w => w[0] === p.win) ? p.win : 'm3', all: !!p.all, us: f('us'), il: f('il') };
   }
   return S.stUi;
 }
@@ -6505,33 +6553,30 @@ const stSecName = (cty, v) => cty === 'us' ? (ST_SEC_HE[v] || v || 'ללא סי�
 const stSize = (cty, r) => cty === 'us' ? r.cap : r.to;
 function stFmtSize(cty, v) { if (v == null || !isFinite(v)) return '—'; return cty === 'us' ? fmtCap(v) : v >= 1 ? `₪${fmtN(v, v >= 10 ? 0 : 1)}M` : `₪${fmtN(v * 1000, 0)}K`; }
 const stQ = (a, p) => { if (!a.length) return null; const x = (a.length - 1) * p, i = Math.floor(x); return i + 1 < a.length ? a[i] + (a[i + 1] - a[i]) * (x - i) : a[i]; };
-const stPct = v => v == null || !isFinite(v) ? '—' : fmtN(v, 1) + '%';
+const stMi = nm => /^[A-Za-z0-9]/.test(nm || '') ? 'מ-' + nm : 'מ' + nm;     // "than X" in Hebrew: a hyphen before a Latin name
+const stIdx = cty => { const d = ST[cty], k = d.idxKeys[0]; return k ? { k, ...d.index[k] } : null; };
+const stIdxD = (cty, w) => { const i = stIdx(cty); return i ? stD(i.v[w]) : null; };
 // the stocks of the chosen universe and size (before the sector and the search)
 function stBase(cty) {
   const u = stUi(), f = u[cty];
   return ST[cty].list.filter(r => (f.univ === 'all' || r.big) && (cty !== 'il' || u.all || !r.hid) && (!f.size || (stSize(cty, r) != null && stSize(cty, r) >= f.size)));
 }
-// where each stock's σ stands among all the country's stocks with a value in that window (1-100)
+// share of the country's stocks (with a value in that window) that move less than this one (1-100)
 function stRank(cty, w) {
   const key = cty + ':' + w;
   if (!ST.pr.has(key)) {
     const vals = ST[cty].list.map(r => r['v_' + w]).filter(v => v != null).sort((a, b) => a - b), m = new Map();
     for (const r of ST[cty].list) {
       const v = r['v_' + w]; if (v == null) continue;
-      let lo = 0, hi = vals.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (vals[mid] <= v) lo = mid + 1; else hi = mid; }
-      m.set(r.s, Math.max(1, Math.min(100, Math.ceil(lo / vals.length * 100))));
+      let lo = 0, hi = vals.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (vals[mid] < v) lo = mid + 1; else hi = mid; }
+      m.set(r.s, Math.round(lo / Math.max(1, vals.length - 1) * 100));
     }
     ST.pr.set(key, m);
   }
   return ST.pr.get(key);
 }
-function stBadge(v, title = '') { return v == null ? '<span class="muted">—</span>' : `<span class="rsb ${v >= 90 ? 'vt' : v >= 80 ? 'vh' : v <= 20 ? 'vl' : ''}"${title ? ` title="${esc(title)}"` : ''}>${v}</span>`; }
-function stHeat(rank) {
-  if (rank == null) return '';
-  const x = (rank - 50) / 50, a = Math.round(Math.abs(x) * 30);
-  return a < 3 ? '' : ` style="background:color-mix(in srgb, ${x > 0 ? 'var(--warn)' : 'var(--greed)'} ${a}%, transparent)"`;
-}
-function stJumpTitle(j) { return `יום אחד אחראי ל-${j[2]}% מהשונות בחלון: ${fmtS(j[1], 1)}% ב-${fmtDate(j[0])}. אם זה אירוע חברה שהמחירים לא מתואמים אליו (פיצול, הנפקת זכויות, חלוקה), סטיית התקן מנופחת.`; }
+function stCatChip(d) { const c = stCat(d); return c ? `<span class="stc ${c[2]}">${c[1]}</span>` : ''; }
+function stJumpTitle(j) { return `יום אחד אחראי ל-${j[2]}% מהתנודתיות בתקופה: ${fmtS(j[1], 1)}% ב-${fmtDate(j[0])}. אם זה אירוע חברה שהמחירים לא מתואמים אליו (פיצול, הנפקת זכויות, חלוקה), התזוזה היומית כאן מנופחת.`; }
 function stDispose() { ST.charts.forEach(c => { try { c.dispose(); } catch (e) { /* gone */ } }); ST.charts = []; }
 
 function renderStats() {
@@ -6556,25 +6601,25 @@ function stSeg(id, opts, cur, label, ltrLbl = false) {
 function stHtml(cty) {
   const d = ST[cty], u = stUi(), f = u[cty];
   const n = d.list.length, mkt = cty === 'us' ? 'NYSE, ‏NASDAQ ו-AMEX' : 'הבורסה בתל אביב';
-  const idx0 = d.idxKeys[0] ? d.index[d.idxKeys[0]].name : '';
+  const ix = stIdx(cty), idx0 = ix ? ix.name : 'המדד';
   const sizeL = cty === 'us' ? 'שווי שוק' : 'מחזור יומי ממוצע';
-  const wins = (d.windows || []).map(x => `${x.l}: ${fmtDate(x.from)}–${fmtDate(d.asof)}, ${x.n} ימי מסחר`).join('; ');
-  return `<nav class="jump" aria-label="קפיצה לחלק בלשונית"><span class="small muted">בלשונית:</span><button type="button" class="btn ghost sm" data-jump="st-vol">סטיית תקן שנתית</button><button type="button" class="btn ghost sm" data-jump="st-sec">לפי ${cty === 'us' ? 'סקטור' : 'ענף'}</button><button type="button" class="btn ghost sm" data-jump="st-list">כל המניות</button></nav>
+  const wins = (d.windows || []).map(x => `${x.l}: ${fmtDate(x.from)}–${fmtDate(d.asof)} (${x.n} ימי מסחר)`).join('; ');
+  return `<nav class="jump" aria-label="קפיצה לחלק בלשונית"><span class="small muted">בלשונית:</span><button type="button" class="btn ghost sm" data-jump="st-vol">כמה המניות זזות ביום</button><button type="button" class="btn ghost sm" data-jump="st-sec">לפי ${cty === 'us' ? 'סקטור' : 'ענף'}</button><button type="button" class="btn ghost sm" data-jump="st-list">כל המניות</button></nav>
   <section class="panel" id="st-vol">
-    <div class="panel-head"><div><h2>סטיית תקן שנתית (תנודתיות)</h2><p class="small muted" style="margin:2px 0 0">לכל מניה ב-${mkt}: סטיית התקן של התשואות היומיות בחלון שנבחר, בחישוב שנתי. 30% פירושו שבשנה רגילה המחיר זז בערך 30% למעלה או למטה סביב המגמה שלו, בכשני שלישים מהמקרים. ${fmtN(n, 0)} מניות, נכון לסגירת ${fmtDate(d.asof)}.</p></div></div>
+    <div class="panel-head"><div><h2>כמה המניות זזות ביום</h2><p class="small muted" style="margin:2px 0 0">לכל מניה ב-${mkt}: התזוזה היומית הטיפוסית שלה בתקופה שנבחרה (סטיית התקן של התשואה היומית). <b>±2%</b> פירושו שביום רגיל המניה עולה או יורדת עד 2% (כך בכ-2 מכל 3 ימים), ובערך יום אחד מכל 20 היא זזה יותר מ-4%. ${fmtN(n, 0)} מניות, נכון לסגירת ${fmtDate(d.asof)}.</p></div></div>
     <div class="st-ctl">
-      <div class="fld"><span class="small muted">חלון החישוב</span>${stSeg('stWin', ST_WIN, u.win, 'חלון החישוב')}</div>
+      <div class="fld"><span class="small muted">תקופת המדידה</span>${stSeg('stWin', ST_WIN, u.win, 'תקופת המדידה')}</div>
       <div class="fld"><span class="small muted">מניות</span>${stSeg('stUniv', ST_UNIV[cty], f.univ, 'אילו מניות')}</div>
       <div class="fld"><span class="small muted">${sizeL}</span>${stSeg('stSize', ST_SIZE[cty], f.size, sizeL, true)}</div>
       ${cty === 'il' ? `<label class="chk" for="stAll"><input type="checkbox" id="stAll"${u.all ? ' checked' : ''}>כולל רשימת שימור ומושעות</label>` : ''}
     </div>
-    <div class="rs-formula" dir="ltr"><span>σ<sub>annual</sub> = stdev( ln(C<sub>t</sub> / C<sub>t−1</sub>) ) × √(N / T)</span><span dir="rtl">N = מספר התשואות היומיות בחלון, T = אורך החלון בשנים${cty === 'us' ? ' (בארה"ב N/T ≈ 252)' : ''}</span></div>
+    <div class="st-ins" id="stIns" aria-live="polite"></div>
     <div class="tiles" id="stTiles"></div>
     <div class="ix-grid">
-      <div class="panel inner"><div class="panel-head"><h3>איך המניות מתפזרות</h3><span class="small muted" id="stHistN"></span></div><div class="chart st-c" id="stHist" role="img" aria-label="התפלגות סטיית התקן השנתית של המניות"></div>
-        <p class="small muted" style="margin:0">כמה מניות בכל טווח של סטיית תקן, בחלון שנבחר ובסינון שלמעלה. הקווים: המניה החציונית ו${esc(idx0)}. המדד תמיד נמוך מרוב המניות, כי תנועות של מניות שונות מקזזות זו את זו.</p></div>
-      <div class="panel inner"><div class="panel-head"><h3>התנודתיות בשוק לאורך זמן</h3></div><div class="st-leg" id="stTsLeg"></div><div class="chart st-c" id="stTs" role="img" aria-label="סטיית התקן של המניה החציונית ושל המדד לאורך זמן"></div>
-        <p class="small muted" style="margin:0">כל נקודה: סטיית התקן בחלון שנבחר שהסתיים באותו יום. המניה החציונית מחושבת על כל המניות שהיו להן נתונים באותו יום, בלי הסינון לפי ${sizeL}.</p></div>
+      <div class="panel inner"><div class="panel-head"><h3>כמה מניות בכל רמה של תזוזה</h3><span class="small muted" id="stHistN"></span></div><div class="chart st-c" id="stHist" role="img" aria-label="התפלגות התזוזה היומית של המניות"></div>
+        <p class="small muted" style="margin:0">כל עמודה: כמה מניות זזות ביום רגיל בטווח הזה. הקווים: המניה החציונית ו${esc(idx0)}. המדד זז פחות מרוב המניות, כי תנועות של מניות שונות מקזזות זו את זו.</p></div>
+      <div class="panel inner"><div class="panel-head"><h3>האם השוק תנודתי עכשיו יותר מבעבר</h3></div><div class="st-leg" id="stTsLeg"></div><div class="chart st-c" id="stTs" role="img" aria-label="התזוזה היומית של המניה החציונית ושל המדד לאורך זמן"></div>
+        <p class="small muted" style="margin:0">כל נקודה: התזוזה היומית הטיפוסית בתקופה שהסתיימה באותו יום. המניה החציונית מחושבת על כל המניות, בלי הסינון לפי ${sizeL}.</p></div>
     </div>
   </section>
   <section class="panel" id="st-sec">
@@ -6582,123 +6627,180 @@ function stHtml(cty) {
     <div class="srows" id="stSecRows"></div>
   </section>
   <section class="panel" id="st-list">
-    <div class="panel-head"><div><h2>כל המניות</h2><p class="small muted" style="margin:2px 0 0">לחיצה על שורה פותחת גרף של סטיית התקן של המניה לאורך זמן, מול ${esc(idx0)} ומול המניה החציונית. לחיצה על כותרת של עמודה ממיינת לפיה.</p></div></div>
+    <div class="panel-head"><div><h2>כל המניות</h2><p class="small muted" style="margin:2px 0 0">לחיצה על שורה פותחת כרטיס של המניה: מה התזוזה שלה אומרת בפועל, וגרף לאורך זמן מול ${esc(idx0)}. לחיצה על כותרת של עמודה ממיינת לפיה.</p></div></div>
     <div class="rs-tools st-tools">
       <label class="fld"><span class="small muted">חיפוש</span><input type="search" id="stQ" placeholder="${cty === 'us' ? 'סימול או שם חברה' : 'שם, סימול או שם באנגלית'}" value="${esc(f.q)}" autocomplete="off" dir="auto"></label>
       <label class="fld"><span class="small muted">${cty === 'us' ? 'סקטור' : 'ענף'}</span><select id="stSec"></select></label>
     </div>
     <div class="rs-count"><h3 id="stListTitle" style="margin:0">המניות</h3><span class="small muted" id="stCount"></span></div>
+    <p class="small muted st-key">הרמות: ${ST_CATS.map((c, i) => `<span class="stc ${c[2]}">${c[1]}</span> <span dir="ltr">${i === 0 ? '≤ ±1%' : i === ST_CATS.length - 1 ? '> ±5%' : `±${ST_CATS[i - 1][0]}–${c[0]}%`}</span>`).join(' · ')}. <b>לעומת הרגיל:</b> כמה התזוזה עכשיו גבוהה או נמוכה מהרגיל של המניה עצמה ב-3 השנים האחרונות.</p>
     <div class="tbl-wrap" id="stTbl"></div>
     <div><button type="button" class="btn ghost sm" id="stMore">הצג עוד 100</button></div>
     <details class="lagd"><summary>איך זה מחושב, מה נכלל ומה המגבלות</summary><div class="st-note small">
-      <p><b>החישוב:</b> לכל יום מסחר מחושבת התשואה הלוגריתמית של המניה, ln של הסגירה חלקי הסגירה הקודמת. סטיית התקן של התשואות בחלון מוכפלת בשורש מספר התשואות לשנה (N/T), וכך מתקבלת סטיית תקן שנתית. החלונות הם טווחים קלנדריים: ${esc(wins)}.</p>
-      ${cty === 'il' ? `<p><b>למה לא פשוט √252:</b> בנתוני Yahoo של הבורסה בת"א אין את ימי ראשון עד המעבר למסחר בימים שני עד שישי בינואר 2026 (כ-197 ימים בשנה ב-2014–2025). לכן התשואה של יום שני באותן שנים מכסה שני ימי מסחר. הכפלה ב-√252 הייתה מנפחת את סטיית התקן של התקופה הזו בכ-13%. ההכפלה במספר התשואות שנצפו בפועל בשנה נותנת את השונות השנתית הנכונה בשתי התקופות. בשנה האחרונה נצפו ${fmtN(d.obsPerYear, 0)} תשואות.</p>
-      <p><b>ימים בלי מסחר:</b> כשמניה לא נסחרה ביום מסוים, Yahoo חוזר על הסגירה הקודמת עם מחזור אפס. יום כזה לא נספר, והתשואה של העסקה הבאה מכסה אותו. אחרת, תשואות של אפס היו מורידות את סטיית התקן של מניות דלות מסחר.</p>` : ''}
-      <p><b>מתי אין ערך:</b> כשההיסטוריה של המניה מתחילה אחרי תחילת החלון (למשל הנפקה), או כשיש לה תשואות בפחות מ-${fmtN((d.minCover || .5) * 100, 0)}% מימי המסחר בחלון.</p>
-      <p><b>דירוג בשוק:</b> האחוזון של סטיית התקן של המניה מול כל המניות ב${cty === 'us' ? 'ארה"ב' : 'בורסה'} באותו חלון. 90 = תנודתית יותר מ-90% מהמניות. <b>מול עצמה:</b> איפה הערך היום ביחס לערכים של אותו חלון אצל אותה מניה ב-${d.selfYears} השנים האחרונות. 90 = תנודתית יותר מהרגיל שלה. אין ערך לחלון של 3 שנים, כי ההיסטוריה עדיין קצרה.</p>
-      <p><b>סימן <span class="jw">⚠︎</span>:</b> יום אחד אחראי לפחות ל-${Math.round(((d.jump || [.5])[0]) * 100)}% מהשונות בחלון, והמהלך באותו יום היה ${Math.round(((d.jump || [0, .25])[1]) * 100)}% או יותר. לפעמים זה אירוע אמיתי, ולפעמים אירוע חברה שהמחירים לא מתואמים אליו${cty === 'il' ? ' (פיצול או איחוד הון, הנפקת זכויות, חלוקה). המחירים של Yahoo לבורסה בת"א לא מתואמים לאירועים כאלה' : ' (למשל ספין-אוף)'}. כדאי לפתוח את הגרף של המניה ולבדוק.</p>
+      <p><b>התזוזה היומית הטיפוסית</b> היא סטיית התקן של התשואה היומית של המניה בתקופה. אם התשואות מתפלגות בערך נורמלית, בכ-2 מכל 3 ימים התזוזה קטנה ממנה, ובכ-19 מכל 20 ימים קטנה מפעמיים ממנה. למניות יש יותר ימים קיצוניים מההתפלגות הנורמלית, ולכן בכרטיס של כל מניה מוצג גם כמה ימים כאלה היו בפועל.</p>
+      <p><b>החישוב:</b> התשואה היומית היא ln של הסגירה חלקי הסגירה הקודמת. סטיית התקן מחושבת בשנה (כפול √ מספר התשואות לשנה בתקופה) ומחולקת ב-√252, כלומר "יום מסחר" הוא 1/252 משנה. בכרטיס של כל מניה מופיע גם הערך השנתי. התקופות הן טווחים קלנדריים: ${esc(wins)}.</p>
+      ${cty === 'il' ? `<p><b>ימי ראשון:</b> בנתוני Yahoo של הבורסה בת"א אין את ימי ראשון עד המעבר למסחר בימים שני עד שישי בינואר 2026, ולכן התשואה של יום שני באותן שנים מכסה יומיים. החישוב לפי מספר התשואות שנצפו בפועל בשנה מתקן את זה. בלי התיקון, התזוזה בתקופות שלפני 2026 הייתה יוצאת גבוהה בכ-13%.</p>
+      <p><b>ימים בלי מסחר:</b> כשמניה לא נסחרה, Yahoo חוזר על הסגירה הקודמת עם מחזור אפס. יום כזה לא נספר, והתשואה של העסקה הבאה מכסה אותו. אחרת, ימים של אפס היו מקטינים את התזוזה של מניות דלות מסחר.</p>` : ''}
+      <p><b>פי כמה מהמדד:</b> התזוזה של המניה חלקי התזוזה של ${esc(idx0)} באותה תקופה. זה לא בטא: המדד לא קובע את הכיוון של המניה, רק משמש קנה מידה. <b>לעומת הרגיל:</b> התזוזה עכשיו חלקי החציון של אותה מדידה אצל אותה מניה ב-${d.selfYears} השנים האחרונות. מעל +25% נחשב תנודתי מהרגיל, מתחת ל-−20% רגוע מהרגיל. אין ערך לתקופה של 3 שנים, כי ההיסטוריה עדיין קצרה.</p>
+      <p><b>מתי אין ערך:</b> כשההיסטוריה של המניה מתחילה אחרי תחילת התקופה (למשל הנפקה), או כשיש לה תשואות בפחות מ-${fmtN((d.minCover || .5) * 100, 0)}% מימי המסחר בתקופה.</p>
+      <p><b>סימן <span class="jw">⚠︎</span>:</b> יום אחד אחראי לפחות ל-${Math.round(((d.jump || [.5])[0]) * 100)}% מהתנודתיות בתקופה, והמהלך באותו יום היה ${Math.round(((d.jump || [0, .25])[1]) * 100)}% או יותר. לפעמים זה אירוע אמיתי, ולפעמים אירוע חברה שהמחירים לא מתואמים אליו${cty === 'il' ? ' (פיצול או איחוד הון, הנפקת זכויות, חלוקה). המחירים של Yahoo לבורסה בת"א לא מתואמים לאירועים כאלה' : ' (למשל ספין-אוף)'}. כדאי לפתוח את הכרטיס של המניה ולבדוק.</p>
       <p><b>מקור הנתונים:</b> ${cty === 'us'
         ? 'סגירות יומיות מ-Yahoo Finance, מתואמות לפיצולים ולא לדיבידנדים, מ-2022. היקום: כל המניות הרגילות ברשימה של NASDAQ (NYSE, ‏NASDAQ ו-AMEX; בלי קרנות, מניות בכורה, כתבי אופציה, SPAC ויחידות), אותה רשימה כמו בטבלת ה-RS, וכל מניות S&amp;P 500. המדדים מתוך מחירי המדדים של הדשבורד. מתעדכן פעם ביום, אחרי סגירת המסחר בוול סטריט.'
         : 'סגירות יומיות מ-Yahoo Finance לכל המניות בבורסה (אותם נתונים כמו ב"גרפים - ישראל"), מ-2022, בלי התאמה לדיבידנדים. המדדים מתוך מחירי המדדים של הדשבורד. מתעדכן בכל עדכון של הדשבורד; היום הנוכחי נכנס אחרי נעילת המסחר.'}</p>
-      <p><b>מגבלות:</b> סטיית תקן היסטורית מתארת את מה שהיה, לא את מה שיהיה. היא לא מבדילה בין עליות לירידות, ובחלון קצר (חודש) היא רגישה לכמה ימים בודדים. התשואה היא תשואת מחיר, כך שביום האקס של דיבידנד גדול נרשמת ירידה.</p>
+      <p><b>מגבלות:</b> זו תזוזה היסטורית: היא מתארת את מה שהיה, לא את מה שיהיה. היא לא מבדילה בין עליות לירידות, ובתקופה קצרה (חודש) כמה ימים בודדים משנים אותה הרבה. התשואה היא תשואת מחיר, כך שביום האקס של דיבידנד גדול נרשמת ירידה.</p>
     </div></details>
   </section>`;
 }
-function stRefresh(cty) { stRenderTiles(cty); stDrawHist(cty); stDrawTs(cty); stRenderSectors(cty); stSecOptions(cty); stRenderTable(cty); }
+function stRefresh(cty) { stRenderInsights(cty); stRenderTiles(cty); stDrawHist(cty); stDrawTs(cty); stRenderSectors(cty); stSecOptions(cty); stRenderTable(cty); }
+
+// sector groups of the current selection: median daily move, its multiple of the index, the median change vs normal
+function stSectors(cty) {
+  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), vk = 'v_' + w, groups = new Map();
+  for (const r of stBase(cty)) { if (r[vk] == null) continue; const k = r[key] || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  const bigMin = cty === 'us' ? 1000 : 1;
+  return [...groups.entries()].map(([k, rs]) => {
+    const vs = rs.map(r => r[vk]).sort((a, b) => a - b), xs = ST_SELF.includes(w) ? rs.map(r => r['x_' + w]).filter(x => x != null).sort((a, b) => a - b) : [];
+    return { k, n: rs.length, med: stD(stQ(vs, .5)), q1: stD(stQ(vs, .25)), q3: stD(stQ(vs, .75)), x: xs.length >= 3 ? stQ(xs, .5) : null,
+      top: rs.filter(r => (stSize(cty, r) || 0) >= bigMin).sort((a, b) => b[vk] - a[vk]).slice(0, 3) };
+  });
+}
+// the date since which the index has not been this high (or low): scans its rolling series backwards
+function stSince(t, a, hi) {
+  let e = a.length - 1; while (e >= 0 && a[e] == null) e--;
+  if (e < 0) return null;
+  const cur = a[e];
+  for (let j = e - 1; j >= 0; j--) if (a[j] != null && (hi ? a[j] > cur : a[j] < cur)) return e - j >= 20 ? isoOf(t[j] * DAY) : null;
+  const f = a.findIndex(v => v != null); return f >= 0 ? 'start:' + isoOf(t[f] * DAY) : null;
+}
+function stRenderInsights(cty) {
+  const el = $('#stIns'); if (!el) return;
+  const d = ST[cty], u = stUi(), f = u[cty], w = u.win, vk = 'v_' + w, base = stBase(cty), ix = stIdx(cty);
+  const vals = base.map(r => r[vk]).filter(v => v != null).sort((a, b) => a - b);
+  if (!vals.length) { el.innerHTML = ''; return; }
+  const univ = f.univ === 'big' ? ST_BIG[cty] : (f.size ? 'בסינון' : ST_ALL[cty]);
+  const med = stD(stQ(vals, .5)), iD = stIdxD(cty, w), out = [];
+  out.push(`<b>המניה החציונית</b> (${esc(univ)}) זזה ביום רגיל <b dir="ltr">${stFmtD(med)}</b>${iD ? `, ${stFmtI(med / iD)} ${esc(stMi(ix.name))} (<span dir="ltr">${stFmtD(iD)}</span>)` : ''}. כלומר יום של ${fmtN(2 * med, 1)}% ומעלה במניה כזו הוא אירוע של פעם בחודש בערך.`);
+  if (ix && ST_SELF.includes(w)) {
+    const x = ix.x ? ix.x[w] : null, p = ix.p ? ix.p[w] : null, h = d.hist || {};
+    let s = `<b>${esc(ix.name)}</b> ${stXWord(x)}${x != null ? ` (<span dir="ltr">${stFmtX(x, false)}</span> לעומת הרגיל של ${d.selfYears} השנים האחרונות)` : ''}`;
+    if (p != null && (p >= 85 || p <= 15) && h.idx && h.idx[ix.k]) {
+      const since = stSince(h.t || [], h.idx[ix.k][w] || [], p >= 85);
+      if (since) s += since.startsWith('start:') ? `, ${p >= 85 ? 'הכי תנודתי' : 'הכי רגוע'} מאז תחילת הנתונים (${fmtDate(since.slice(6))})` : `, ${p >= 85 ? 'הכי תנודתי' : 'הכי רגוע'} מאז ${fmtDate(since)}`;
+    }
+    const mx = (d.medX || {})[f.univ === 'big' ? 'big' : 'med'];
+    if (mx && mx[w] != null) s += `. המניה החציונית ${stXWord(mx[w])} (<span dir="ltr">${stFmtX(mx[w], false)}</span>)`;
+    out.push(s + '.');
+  }
+  if (ST_SELF.includes(w)) {
+    const own = base.filter(r => r['x_' + w] != null);
+    if (own.length >= 10) {
+      const hi = own.filter(r => r['x_' + w] >= ST_HI).length / own.length * 100, lo = own.filter(r => r['x_' + w] <= ST_LO).length / own.length * 100;
+      out.push(`<b>${fmtN(hi, 0)}% מהמניות</b> תנודתיות מהרגיל שלהן (25% ומעלה מעל הרגיל), ו-<b>${fmtN(lo, 0)}%</b> רגועות מהרגיל (20% ומטה מתחת).`);
+    }
+  }
+  const secs = stSectors(cty).filter(x => x.n >= (cty === 'il' ? 4 : 3) && x.k && !['Uncategorized', 'Miscellaneous'].includes(x.k)).sort((a, b) => b.med - a.med);
+  if (secs.length >= 3) {
+    const word = cty === 'us' ? 'הסקטור' : 'הענף';
+    let s = `<b>${word} הכי תנודתי:</b> ${esc(stSecName(cty, secs[0].k))} (<span dir="ltr">${stFmtD(secs[0].med)}</span>). <b>הכי רגוע:</b> ${esc(stSecName(cty, secs[secs.length - 1].k))} (<span dir="ltr">${stFmtD(secs[secs.length - 1].med)}</span>).`;
+    const byX = secs.filter(x => x.x != null).sort((a, b) => b.x - a.x);
+    if (byX.length && byX[0].x >= ST_HI) s += ` הכי התגבר לעומת הרגיל: ${esc(stSecName(cty, byX[0].k))} (<span dir="ltr">${stFmtX(byX[0].x, false)}</span>).`;
+    out.push(s);
+  }
+  const bigs = base.filter(r => r[vk] != null && (cty === 'us' ? (r.cap || 0) >= 10000 : r.big)).sort((a, b) => b[vk] - a[vk]);
+  if (bigs.length >= 6) {
+    const nm = r => cty === 'us' ? `<span dir="ltr">${esc(r.s)}</span>` : esc(r.n);
+    const top = bigs.slice(0, 3), bot = bigs.slice(-3).reverse();
+    out.push(`<b>${cty === 'us' ? 'בין המניות מעל 10 מיליארד דולר' : 'בין מניות ת"א 125'}</b>, הכי תנודתיות: ${top.map(r => `${nm(r)} <span dir="ltr">${stFmtD(stD(r[vk]))}</span>`).join(', ')}. הכי רגועות: ${bot.map(r => `${nm(r)} <span dir="ltr">${stFmtD(stD(r[vk]))}</span>`).join(', ')}.`);
+  }
+  el.innerHTML = `<h3>מה רואים עכשיו · ${ST_WLAST[w]}</h3><ul>${out.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
 function stRenderTiles(cty) {
   const el = $('#stTiles'); if (!el) return;
-  const d = ST[cty], u = stUi(), w = u.win, base = stBase(cty);
+  const d = ST[cty], u = stUi(), w = u.win, base = stBase(cty), iD = stIdxD(cty, w);
   const vals = base.map(r => r['v_' + w]).filter(v => v != null).sort((a, b) => a - b);
   const tile = (k, v, s) => `<div class="tile"><span class="k">${k}</span><span class="val">${v}</span><span class="s">${s}</span></div>`;
   let html = d.idxKeys.map(sym => {
-    const x = d.index[sym], v = x.v[w], p = x.p ? x.p[w] : null;
-    let s = p != null ? `אחוזון ${p} מול ${d.selfYears} השנים האחרונות` : '';
-    if (cty === 'us' && sym === '^GSPC' && w === 'm1') { const vx = series('vix'); if (vx && vx.v.length) s += `${s ? ' · ' : ''}VIX ‏${ltr(fmtN(vx.v[vx.v.length - 1], 1))}, מה שהאופציות מגלמות ל-30 יום`; }
-    return tile(`${esc(x.name)} · ${ST_WL[w]}`, ltr(stPct(v)), s);
+    const x = d.index[sym], dd = stD(x.v[w]), xx = x.x ? x.x[w] : null;
+    let s = [xx != null ? `לעומת הרגיל: <span dir="ltr">${stFmtX(xx, false)}</span>` : '', x.v[w] != null ? `שנתי ${fmtN(x.v[w], 0)}%` : ''].filter(Boolean).join(' · ');
+    if (cty === 'us' && sym === '^GSPC' && w === 'm1') { const vx = series('vix'); if (vx && vx.v.length) s += ` · VIX מגלם <span dir="ltr">±${fmtN(vx.v[vx.v.length - 1] / ST_DAY, 1)}%</span> ביום`; }
+    return tile(`${esc(x.name)} · ביום`, ltr(stFmtD(dd)), s);
   }).join('');
-  const univ = u[cty].univ === 'big' ? ST_BIG[cty] : ST_ALL[cty];
-  const q1 = stQ(vals, .25), q3 = stQ(vals, .75);
-  html += tile(`המניה החציונית · ${esc(univ)}`, ltr(stPct(stQ(vals, .5))), q1 == null ? '' : `חצי מהמניות בין ${ltr(fmtN(q1, 0) + '%')} ל-${ltr(fmtN(q3, 0) + '%')}`);
-  const own = ST_SELF.includes(w) ? base.filter(r => r['p_' + w] != null) : [];
-  if (own.length) {
-    const hi = own.filter(r => r['p_' + w] >= 80).length / own.length * 100, lo = own.filter(r => r['p_' + w] <= 20).length / own.length * 100;
-    html += tile('תנודתיות גבוהה מהרגיל', ltr(fmtN(hi, 0) + '%'), `מהמניות באחוזון 80 ומעלה מול ${d.selfYears} השנים שלהן (בשגרה כ-20%). באחוזון 20 ומטה: ${ltr(fmtN(lo, 0) + '%')}`);
-  }
-  html += tile('מניות בחישוב', ltr(fmtN(vals.length, 0)), `מתוך ${fmtN(base.length, 0)} בסינון. לשאר אין מספיק היסטוריה או מסחר בחלון`);
+  const univ = u[cty].univ === 'big' ? ST_BIG[cty] : ST_ALL[cty], med = stD(stQ(vals, .5)), q1 = stD(stQ(vals, .25)), q3 = stD(stQ(vals, .75));
+  html += tile(`המניה החציונית · ${esc(univ)}`, ltr(stFmtD(med)), [iD && med ? `${stFmtI(med / iD)} מהמדד` : '', q1 != null ? `חצי מהמניות בין <span dir="ltr">±${fmtN(q1, 1)}%</span> ל-<span dir="ltr">±${fmtN(q3, 1)}%</span>` : ''].filter(Boolean).join(' · '));
+  const cats = ST_CATS.map(c => [c, 0]);
+  for (const v of vals) { const dd = v / ST_DAY; cats.find(x => dd < x[0][0])[1]++; }
+  html += tile('המניות לפי רמה', `<span class="stbar">${cats.map(([c, nn]) => nn ? `<i class="${c[2]}" style="flex:${nn}" title="${c[1]}: ${nn}"></i>` : '').join('')}</span>`,
+    cats.map(([c, nn]) => `${c[1]} ${fmtN(nn / Math.max(1, vals.length) * 100, 0)}%`).join(' · '));
+  html += tile('מניות בחישוב', ltr(fmtN(vals.length, 0)), `מתוך ${fmtN(base.length, 0)} בסינון. לשאר אין מספיק היסטוריה או מסחר בתקופה`);
   el.innerHTML = html;
 }
-function stAxis() { const ink = tok('--ink'), muted = tok('--muted'), line = tok('--line'), line2 = tok('--line-2'), surface = tok('--surface'); return { ink, muted, line, line2, surface }; }
+function stAxis() { return { ink: tok('--ink'), muted: tok('--muted'), line: tok('--line'), line2: tok('--line-2'), surface: tok('--surface') }; }
 function stDrawHist(cty) {
   const el = $('#stHist'); if (!el || typeof echarts === 'undefined') return;
-  const d = ST[cty], w = stUi().win;
-  const vals = stBase(cty).map(r => r['v_' + w]).filter(v => v != null).sort((a, b) => a - b);
-  $('#stHistN').textContent = `${fmtN(vals.length, 0)} מניות · ${ST_WL[w]}`;
+  const w = stUi().win, ix = stIdx(cty);
+  const vals = stBase(cty).map(r => stD(r['v_' + w])).filter(v => v != null).sort((a, b) => a - b);
+  $('#stHistN').textContent = `${fmtN(vals.length, 0)} מניות · ${ST_WLAST[w]}`;
   if (vals.length < 3) { el.innerHTML = '<p class="muted" style="padding:20px">אין מספיק מניות בסינון.</p>'; return; }
-  const p95 = stQ(vals, .95), step = p95 > 160 ? 20 : p95 > 80 ? 10 : 5, top = Math.max(step * 6, Math.ceil(p95 / step) * step), nb = top / step;
-  const cnt = new Array(nb + 1).fill(0), bin = v => Math.min(nb, Math.floor(v / step));
+  const p95 = stQ(vals, .95), step = p95 > 9 ? 1 : p95 > 4.5 ? 0.5 : 0.25, top = Math.max(step * 6, Math.ceil(p95 / step) * step), nb = Math.round(top / step);
+  const cnt = new Array(nb + 1).fill(0), bin = v => Math.min(nb, Math.floor(v / step + 1e-9));
   for (const v of vals) cnt[bin(v)]++;
-  const labels = cnt.map((_, i) => i < nb ? `${i * step}–${(i + 1) * step}` : `${top}+`);
-  const med = stQ(vals, .5), ik = d.idxKeys[0], iv = ik ? d.index[ik].v[w] : null, c = stAxis();
-  const ml = [{ xAxis: bin(med), name: `חציון ${fmtN(med, 1)}%`, lineStyle: { color: c.ink } }];
-  if (iv != null) ml.push({ xAxis: bin(iv), name: `${d.index[ik].name} ${fmtN(iv, 1)}%`, lineStyle: { color: tok('--accent') } });
+  const fx = x => fmtN(x, step < 0.5 ? 2 : 1).replace(/\.?0+$/, '');
+  const labels = cnt.map((_, i) => i < nb ? `${fx(i * step)}–${fx((i + 1) * step)}` : `${fx(top)}+`);
+  const med = stQ(vals, .5), iD = ix ? stD(ix.v[w]) : null, c = stAxis();
+  const ml = [{ xAxis: bin(med), name: `חציון ±${fmtN(med, 1)}%`, lineStyle: { color: c.ink } }];
+  if (iD != null) ml.push({ xAxis: bin(iD), name: `${ix.name} ±${fmtN(iD, iD < 1 ? 2 : 1)}%`, lineStyle: { color: tok('--accent') } });
   const ch = echarts.init(el); ST.charts.push(ch);
   ch.setOption({ ...chartBase(), grid: { left: 44, right: 14, top: 30, bottom: 44 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: c.surface, borderColor: c.line, textStyle: { color: c.ink },
-      formatter: ps => `<div dir="rtl" style="text-align:right">סטיית תקן <b dir="ltr">${ps[0].name}%</b><br>${fmtN(ps[0].value, 0)} מניות (${fmtN(ps[0].value / vals.length * 100, 1)}%)</div>` },
-    xAxis: { type: 'category', data: labels, axisLabel: { color: c.muted, fontSize: 10, hideOverlap: true }, axisLine: { lineStyle: { color: c.line } }, name: 'סטיית תקן שנתית (%)', nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted, fontSize: 11 } },
+      formatter: ps => `<div dir="rtl" style="text-align:right">זזות ביום רגיל <b dir="ltr">±${ps[0].name}%</b><br>${fmtN(ps[0].value, 0)} מניות (${fmtN(ps[0].value / vals.length * 100, 1)}%)</div>` },
+    xAxis: { type: 'category', data: labels, axisLabel: { color: c.muted, fontSize: 10, hideOverlap: true }, axisLine: { lineStyle: { color: c.line } }, name: 'תזוזה יומית טיפוסית (±%)', nameLocation: 'middle', nameGap: 28, nameTextStyle: { color: c.muted, fontSize: 11 } },
     yAxis: { type: 'value', axisLabel: { color: c.muted }, splitLine: { lineStyle: { color: c.line2 } } },
     series: [{ type: 'bar', data: cnt, barCategoryGap: '12%', itemStyle: { color: tok('--chart-2') },
       markLine: { symbol: 'none', silent: true, label: { color: c.ink, fontSize: 11, formatter: p => p.name, position: 'end' }, lineStyle: { type: 'dashed', width: 1.5 }, data: ml } }] });
 }
 function stDrawTs(cty) {
   const el = $('#stTs'); if (!el || typeof echarts === 'undefined') return;
-  const d = ST[cty], u = stUi(), w = u.win, h = d.hist || {}, t = (h.t || []).map(x => x * DAY);
-  const c = stAxis(), cl = tok('--chart-line'), ik = d.idxKeys[0];
-  const pts = a => (a || []).map((v, i) => [t[i], v]);
+  const d = ST[cty], w = stUi().win, h = d.hist || {}, t = (h.t || []).map(x => x * DAY), ix = stIdx(cty);
+  const c = stAxis(), cl = tok('--chart-line');
+  const pts = a => (a || []).map((v, i) => [t[i], v == null ? null : +(v / ST_DAY).toFixed(3)]);
   const sers = [
     { name: `המניה החציונית · ${ST_ALL[cty]}`, data: pts((h.med || {})[w]), lineStyle: { width: 2, color: cl }, itemStyle: { color: cl }, cls: '' },
     { name: `המניה החציונית · ${ST_BIG[cty]}`, data: pts((h.big || {})[w]), lineStyle: { width: 1.6, color: tok('--chart-2'), type: 'dotted' }, itemStyle: { color: tok('--chart-2') }, cls: 'dot' },
-    ...(ik && h.idx && h.idx[ik] ? [{ name: d.index[ik].name, data: pts(h.idx[ik][w]), lineStyle: { width: 1.6, color: tok('--accent'), type: 'dashed' }, itemStyle: { color: tok('--accent') }, cls: 'dash' }] : []),
+    ...(ix && h.idx && h.idx[ix.k] ? [{ name: ix.name, data: pts(h.idx[ix.k][w]), lineStyle: { width: 1.6, color: tok('--accent'), type: 'dashed' }, itemStyle: { color: tok('--accent') }, cls: 'dash' }] : []),
   ].filter(s => s.data.some(p => p[1] != null));
-  $('#stTsLeg').innerHTML = sers.map(s => `<span style="color:${s.lineStyle.color}"><i class="${s.cls}"></i><span style="color:var(--ink-2)">${esc(s.name)}</span></span>`).join('') + `<span class="muted">· חלון: ${ST_WL[w]}</span>`;
-  if (!sers.length) { el.innerHTML = '<p class="muted" style="padding:20px">אין עדיין מספיק היסטוריה לחלון הזה.</p>'; return; }
+  $('#stTsLeg').innerHTML = sers.map(s => `<span style="color:${s.lineStyle.color}"><i class="${s.cls}"></i><span style="color:var(--ink-2)">${esc(s.name)}</span></span>`).join('') + `<span class="muted">· תקופה: ${ST_WL[w]}</span>`;
+  if (!sers.length) { el.innerHTML = '<p class="muted" style="padding:20px">אין עדיין מספיק היסטוריה לתקופה הזו.</p>'; return; }
   const ch = echarts.init(el); ST.charts.push(ch);
-  ch.setOption({ ...chartBase(), grid: { left: 40, right: 14, top: 12, bottom: 26 },
+  ch.setOption({ ...chartBase(), grid: { left: 44, right: 14, top: 12, bottom: 26 },
     tooltip: { trigger: 'axis', backgroundColor: c.surface, borderColor: c.line, textStyle: { color: c.ink },
-      formatter: ps => `<div dir="rtl" style="text-align:right">${fmtDate(isoOf(ps[0].value[0]))}${ps.map(p => p.value[1] == null ? '' : `<br>${esc(p.seriesName)}: <b dir="ltr">${fmtN(p.value[1], 1)}%</b>`).join('')}</div>` },
+      formatter: ps => `<div dir="rtl" style="text-align:right">${fmtDate(isoOf(ps[0].value[0]))}${ps.map(p => p.value[1] == null ? '' : `<br>${esc(p.seriesName)}: <b dir="ltr">±${fmtN(p.value[1], 2)}%</b> ביום`).join('')}</div>` },
     xAxis: { type: 'time', axisLabel: { color: c.muted, hideOverlap: true }, axisLine: { lineStyle: { color: c.line } } },
-    yAxis: { type: 'value', scale: true, axisLabel: { color: c.muted, formatter: v => v + '%' }, splitLine: { lineStyle: { color: c.line2 } } },
+    yAxis: { type: 'value', scale: true, axisLabel: { color: c.muted, formatter: v => '±' + v + '%' }, splitLine: { lineStyle: { color: c.line2 } } },
     series: sers.map(s => ({ type: 'line', name: s.name, data: s.data, showSymbol: false, connectNulls: false, lineStyle: s.lineStyle, itemStyle: s.itemStyle })) });
 }
 function stRenderSectors(cty) {
   const el = $('#stSecRows'); if (!el) return;
-  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), base = stBase(cty), vk = 'v_' + w;
-  const groups = new Map();
-  for (const r of base) { if (r[vk] == null) continue; const k = r[key] || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
-  const all = base.map(r => r[vk]).filter(v => v != null).sort((a, b) => a - b), mAll = stQ(all, .5);
-  const minN = cty === 'il' ? 4 : 3, bigMin = cty === 'us' ? 1000 : 1;
-  let rows = [...groups.entries()].map(([k, rs]) => {
-    const vs = rs.map(r => r[vk]).sort((a, b) => a - b), own = ST_SELF.includes(w) ? rs.filter(r => r['p_' + w] != null) : [];
-    return { k, n: rs.length, med: stQ(vs, .5), q1: stQ(vs, .25), q3: stQ(vs, .75), hi: own.length ? own.filter(r => r['p_' + w] >= 80).length / own.length * 100 : null,
-      top: rs.filter(r => (stSize(cty, r) || 0) >= bigMin).sort((a, b) => b[vk] - a[vk]).slice(0, 3) };
-  });
+  const u = stUi(), f = u[cty], w = u.win, vk = 'v_' + w, iD = stIdxD(cty, w);
+  const all = stBase(cty).map(r => stD(r[vk])).filter(v => v != null).sort((a, b) => a - b), mAll = stQ(all, .5);
+  const minN = cty === 'il' ? 4 : 3;
+  let rows = stSectors(cty);
   const small = rows.filter(x => x.n < minN && x.k !== f.sector).length;
   rows = rows.filter(x => x.n >= minN || x.k === f.sector).sort((a, b) => b.med - a.med);
-  const mx = Math.max(1, ...rows.map(x => x.med || 0)) * 1.08;
+  const mx = Math.max(0.5, ...rows.map(x => x.med || 0)) * 1.08;
   const what = cty === 'us' ? (f.univ === 'big' ? 'סקטורי GICS' : 'סקטורים לפי הסיווג של NASDAQ') : 'ענפים של הבורסה';
-  $('#stSecNote').textContent = `${what}, מהתנודתי לרגוע, לפי סטיית התקן של המניה החציונית בכל ${cty === 'us' ? 'סקטור' : 'ענף'} (${ST_WL[w]}). הקו האנכי בפס: החציון של כל המניות בסינון (${stPct(mAll)}). לחיצה מסננת את הרשימה למטה.${small ? ` ${small} ${cty === 'us' ? 'סקטורים' : 'ענפים'} עם פחות מ-${minN} מניות לא מוצגים כאן, ואפשר לבחור אותם בסינון.` : ''}`;
-  const head = `<div class="srow head" aria-hidden="true"><span>#</span><span>${cty === 'us' ? 'סקטור' : 'ענף'}</span><span>סטיית תקן חציונית</span><span class="stats"><span>25%</span><span>75%</span><span>מעל הרגיל</span><span>מניות</span></span><span>הכי תנודתיות (${cty === 'us' ? 'שווי 1B+' : 'מחזור ₪1M+'})</span></div>`;
+  $('#stSecNote').textContent = `${what}, מהתנודתי לרגוע: כמה המניה החציונית בכל ${cty === 'us' ? 'סקטור' : 'ענף'} זזה ביום רגיל (${ST_WLAST[w]}). הקו האנכי בפס: המניה החציונית בכל הסינון (±${fmtN(mAll, 1)}%). "לעומת הרגיל": החציון של המניות ב${cty === 'us' ? 'סקטור' : 'ענף'}. לחיצה מסננת את הרשימה למטה.${small ? ` ${small} ${cty === 'us' ? 'סקטורים' : 'ענפים'} עם פחות מ-${minN} מניות לא מוצגים כאן, ואפשר לבחור אותם בסינון.` : ''}`;
+  const head = `<div class="srow head" aria-hidden="true"><span>#</span><span>${cty === 'us' ? 'סקטור' : 'ענף'}</span><span>תזוזה יומית חציונית</span><span class="stats"><span>מהמדד</span><span>לעומת הרגיל</span><span>חצי מהמניות</span><span>מניות</span></span><span>הכי תנודתיות (${cty === 'us' ? 'שווי 1B+' : 'מחזור ₪1M+'})</span></div>`;
   el.innerHTML = head + rows.map((x, i) => `<div class="srow${f.sector === x.k ? ' on' : ''}" data-s="${esc(x.k)}" tabindex="0" role="button" aria-pressed="${f.sector === x.k}">
       <span class="rk num">${i + 1}</span>
       <span class="nm"><b>${esc(stSecName(cty, x.k))}</b>${cty === 'us' && x.k ? `<small class="ltr">${esc(x.k)}</small>` : ''}</span>
-      <span class="bar"><span class="mbar"><i style="width:${(x.med / mx * 100).toFixed(1)}%"></i>${mAll != null ? `<b class="mid" style="inset-inline-start:${(mAll / mx * 100).toFixed(1)}%"></b>` : ''}</span><span class="num mval">${fmtN(x.med, 0)}%</span></span>
+      <span class="bar"><span class="mbar"><i style="width:${(x.med / mx * 100).toFixed(1)}%"></i>${mAll != null ? `<b class="mid" style="inset-inline-start:${(mAll / mx * 100).toFixed(1)}%"></b>` : ''}</span><span class="num mval" dir="ltr">±${fmtN(x.med, 1)}%</span></span>
       <span class="stats">
-        <span class="st"><span class="k">25%</span><span class="num">${fmtN(x.q1, 0)}%</span></span>
-        <span class="st"><span class="k">75%</span><span class="num">${fmtN(x.q3, 0)}%</span></span>
-        <span class="st"><span class="k">מעל הרגיל</span><span class="num ${x.hi != null && x.hi >= 30 ? 'up-f' : ''}">${x.hi == null ? '—' : fmtN(x.hi, 0) + '%'}</span></span>
+        <span class="st"><span class="k">מהמדד</span><span class="num">${iD ? stFmtI(x.med / iD) : '—'}</span></span>
+        <span class="st"><span class="k">לעומת הרגיל</span><span class="num">${stFmtX(x.x)}</span></span>
+        <span class="st"><span class="k">חצי מהמניות</span><span class="num" dir="ltr">${fmtN(x.q1, 1)}–${fmtN(x.q3, 1)}%</span></span>
         <span class="st"><span class="k">מניות</span><span class="num muted">${fmtN(x.n, 0)}</span></span>
       </span>
-      <span class="ld">${x.top.map(r => `<span class="lchip"><span${cty === 'us' ? ' class="ltr"' : ''}>${esc(cty === 'us' ? r.s : r.n)}</span> <b class="ltr">${fmtN(r[vk], 0)}%</b></span>`).join('')}</span>
+      <span class="ld">${x.top.map(r => `<span class="lchip"><span${cty === 'us' ? ' class="ltr"' : ''}>${esc(cty === 'us' ? r.s : r.n)}</span> <b dir="ltr">±${fmtN(stD(r[vk]), 1)}%</b></span>`).join('')}</span>
     </div>`).join('');
 }
 function stSecOptions(cty) {
@@ -6710,16 +6812,18 @@ function stSecOptions(cty) {
   sel.innerHTML = `<option value="">${cty === 'us' ? 'כל הסקטורים' : 'כל הענפים'}</option>` + opts.map(([k, n]) => `<option value="${esc(k)}">${esc(stSecName(cty, k))} (${n})</option>`).join('');
   sel.value = f.sector;
 }
-function stCols(cty) {
-  return [{ k: null, l: '#' }, { k: 's', l: 'מניה' }, { k: 'sec', l: cty === 'us' ? 'סקטור' : 'ענף' }, ...ST_WIN.map(([k, l]) => ({ k: 'v_' + k, l: `<bdi>σ</bdi> ${l}`, w: k })),
-    { k: 'pr', l: 'דירוג בשוק' }, { k: 'pw', l: 'מול עצמה' }, { k: 'size', l: cty === 'us' ? 'שווי שוק' : 'מחזור יומי' }, { k: 'px', l: cty === 'us' ? 'מחיר ($)' : 'שער (אג\')' }];
+function stCols(cty, w) {
+  const ix = stIdx(cty);
+  return [{ k: null, l: '#' }, { k: 's', l: 'מניה' },
+    { k: 'v_' + w, l: `ביום רגיל (${ST_WL[w]})`, main: true }, { k: 'xi', l: `פי כמה ${esc(stMi(ix ? ix.name : 'המדד'))}` }, { k: 'x', l: 'לעומת הרגיל' },
+    { k: 'sec', l: cty === 'us' ? 'סקטור' : 'ענף' }, ...ST_WIN.map(([k, l]) => ({ k: 'v_' + k, l, sub: true, w: k })), { k: 'size', l: cty === 'us' ? 'שווי שוק' : 'מחזור יומי' }];
 }
 function stFiltered(cty) {
-  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), q = f.q.trim().toLowerCase(), pr = stRank(cty, w);
+  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), q = f.q.trim().toLowerCase();
   const rows = stBase(cty).filter(r => (!f.sector || (r[key] || '') === f.sector) &&
     (!q || r.s.toLowerCase().startsWith(q) || (r.n || '').toLowerCase().includes(q) || (q.length > 1 && (r.e || '').toLowerCase().includes(q))));
   const k = f.sort, dir = f.dir;
-  const val = r => k === 's' ? (cty === 'us' ? r.s : r.n) : k === 'sec' ? stSecName(cty, r[key]) : k === 'pr' ? pr.get(r.s) : k === 'pw' ? r['p_' + w] : k === 'size' ? stSize(cty, r) : r[k];
+  const val = r => k === 's' ? (cty === 'us' ? r.s : r.n) : k === 'sec' ? stSecName(cty, r[key]) : k === 'xi' ? r['v_' + w] : k === 'x' ? r['x_' + w] : k === 'size' ? stSize(cty, r) : r[k];
   rows.sort((a, b) => {
     const x = val(a), y = val(b);
     if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
@@ -6730,41 +6834,40 @@ function stFiltered(cty) {
 }
 function stRenderTable(cty) {
   const box = $('#stTbl'); if (!box) return;
-  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f);
-  const rows = stFiltered(cty), ranks = Object.fromEntries(ST_WIN.map(([k]) => [k, stRank(cty, k)]));
+  const u = stUi(), f = u[cty], w = u.win, key = stSecKey(cty, f), iD = stIdxD(cty, w);
+  const rows = stFiltered(cty);
   $('#stCount').textContent = `${fmtN(rows.length, 0)} מניות${rows.length > f.shown ? ` · מוצגות ${fmtN(f.shown, 0)} הראשונות` : ''}`;
   $('#stListTitle').textContent = f.sector ? `המניות · ${stSecName(cty, f.sector)}` : 'המניות';
-  const head = stCols(cty).map(c => c.k
-    ? `<th${c.w === w ? ' class="on"' : ''}><button type="button" class="thb" data-k="${c.k}" aria-sort="${f.sort === c.k ? (f.dir < 0 ? 'descending' : 'ascending') : 'none'}">${c.l}</button></th>`
-    : `<th>${c.l}</th>`).join('');
+  const cols = stCols(cty, w);
+  const head = `<tr><th colspan="6" class="grp"></th><th colspan="5" class="grp">התזוזה היומית בכל תקופה</th><th class="grp"></th></tr><tr>` + cols.map(c => c.k
+    ? `<th${c.main ? ' class="on"' : c.sub && c.w === w ? ' class="on2"' : ''}><button type="button" class="thb" data-k="${c.main ? 'v_' + w : c.k}" aria-sort="${f.sort === (c.main ? 'v_' + w : c.k) ? (f.dir < 0 ? 'descending' : 'ascending') : 'none'}">${c.l}</button></th>`
+    : `<th>${c.l}</th>`).join('') + '</tr>';
   const body = rows.slice(0, f.shown).map((r, i) => {
     const nm = cty === 'us'
       ? `<b class="ltr">${esc(r.s)}</b>${r.sp ? '<span class="spb">S&amp;P</span>' : ''} <a class="tvl" href="${tvUrl(r.s.replace(/-/g, '.'))}" target="_blank" rel="noopener" title="פתיחה ב-TradingView">↗</a><div class="small muted co" title="${esc(r.n)}">${esc(r.n)}</div>`
       : `<b>${esc(r.n)}</b>${r.big ? '<span class="spb">ת"א 125</span>' : ''}${r.hid ? ' <span class="chip chip-w" style="font-size:11px">' + (/s/.test(r.f) ? 'מושעית' : 'רשימת שימור') + '</span>' : ''}<div class="small muted co"><span class="ltr">${esc(r.s)}</span>${r.e ? ' · <span class="ltr">' + esc(r.e) + '</span>' : ''}</div>`;
-    const cells = ST_WIN.map(([k]) => {
-      const v = r['v_' + k], j = r.j && r.j[k];
-      return `<td class="sv${k === w ? ' on' : ''}"${stHeat(ranks[k].get(r.s))}>${v == null ? '<span class="muted">—</span>' : ltr(fmtN(v, 1))}${j ? `<span class="jw" title="${esc(stJumpTitle(j))}">⚠︎</span>` : ''}</td>`;
-    }).join('');
-    const pw = r['p_' + w];
+    const dd = stD(r['v_' + w]), j = r.j && r.j[w];
+    const main = dd == null ? '<span class="muted">—</span>' : `<b dir="ltr">${stFmtD(dd)}</b>${j ? `<span class="jw" title="${esc(stJumpTitle(j))}">⚠︎</span>` : ''} ${stCatChip(dd)}`;
+    const subs = ST_WIN.map(([k]) => { const v = stD(r['v_' + k]), c = stCat(v); return `<td class="sv${k === w ? ' on2' : ''}${c ? ' ' + c[2] : ''}"><span dir="ltr">${v == null ? '—' : fmtN(v, v < 1 ? 2 : 1)}</span></td>`; }).join('');
     return `<tr class="rowx" data-sv="${esc(r.s)}" tabindex="0">
       <td class="num muted">${i + 1}</td>
       <td class="symc">${nm}</td>
+      <td class="smain">${main}</td>
+      <td class="num">${iD && dd != null ? stFmtI(dd / iD) : '—'}</td>
+      <td class="num">${ST_SELF.includes(w) ? stFmtX(r['x_' + w]) : '<span class="muted">—</span>'}</td>
       <td>${esc(stSecName(cty, r[key]))}</td>
-      ${cells}
-      <td>${stBadge(ranks[w].get(r.s), `סטיית התקן (${ST_WL[w]}) גבוהה מזו של ${ranks[w].get(r.s) || 0}% מהמניות`)}</td>
-      <td>${ST_SELF.includes(w) ? stBadge(pw, pw == null ? '' : `הערך היום גבוה מ-${pw}% מהערכים של המניה ב-${ST[cty].selfYears} השנים האחרונות`) : '<span class="muted">—</span>'}</td>
-      <td>${ltr(stFmtSize(cty, stSize(cty, r)))}</td>
-      <td>${ltr(fmtN(r.px, r.px >= 1000 ? 0 : r.px >= 1 ? 2 : 3))}</td></tr>`;
+      ${subs}
+      <td>${ltr(stFmtSize(cty, stSize(cty, r)))}</td></tr>`;
   }).join('');
   box.innerHTML = rows.length
-    ? `<table class="ft itbl ftab rstbl sttbl"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`
+    ? `<table class="ft itbl ftab rstbl sttbl"><thead>${head}</thead><tbody>${body}</tbody></table>`
     : '<p class="muted" style="margin:8px 0">אין מניות שעומדות בסינון. נסו להרחיב את הסינון או לנקות את החיפוש.</p>';
   $('#stMore').hidden = rows.length <= f.shown;
 }
 function bindStats(cty) {
   const u = stUi(), f = u[cty];
   const segv = (id, fn) => { const g = $('#' + id); if (g) g.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; $$(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.v); }); };
-  segv('stWin', v => { u.win = v; stSave(); stDispose(); stRefresh(cty); });
+  segv('stWin', v => { if (f.sort && f.sort.startsWith('v_') && f.sort === 'v_' + u.win) f.sort = 'v_' + v; u.win = v; stSave(); stDispose(); stRefresh(cty); });
   segv('stUniv', v => { f.univ = v; f.sector = ''; f.shown = 100; stSave(); stDispose(); stRefresh(cty); });
   segv('stSize', v => { f.size = +v; f.shown = 100; stSave(); stDispose(); stRefresh(cty); });
   const all = $('#stAll'); if (all) all.addEventListener('change', e => { u.all = e.target.checked; f.shown = 100; stSave(); stDispose(); stRefresh(cty); });
@@ -6785,41 +6888,76 @@ function bindStats(cty) {
   $$('#stBody [data-jump]').forEach(bt => bt.addEventListener('click', () => { const t = document.getElementById(bt.dataset.jump); if (t) t.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); }));
 }
 
-// one stock: its σ through time in the chosen windows, against the index and the median stock, and its price
+// what the daily move meant in practice in the period: the share of days beyond 1× and 2× it, and the largest day
+function stvActual(st, days) {
+  const d = ST[st.cty], cal = d.cal || [], f = st.f, end = cal[cal.length - 1], lo = end - days, out = { n: 0, b1: 0, b2: 0, max: null };
+  const sd = stD(st.r['v_' + st.win]); if (sd == null) return null;
+  let prev = null;
+  for (let j = 0; j < f.c.length; j++) {
+    const x = f.c[j]; if (x == null || !(x > 0)) continue;
+    if (prev != null && cal[f.i0 + j] > lo) {
+      const r = (x / prev - 1) * 100; out.n++;
+      if (Math.abs(r) > sd) out.b1++;
+      if (Math.abs(r) > 2 * sd) out.b2++;
+      if (!out.max || Math.abs(r) > Math.abs(out.max[0])) out.max = [r, isoOf(cal[f.i0 + j] * DAY)];
+    }
+    prev = x;
+  }
+  return out.n ? { ...out, sd } : null;
+}
+function stvExplain() {
+  const st = ST.big, el = $('#stvExp'); if (!st || !el) return;
+  const d = ST[st.cty], w = st.win, r = st.r, sd = stD(r['v_' + w]), ix = stIdx(st.cty), iD = stIdxD(st.cty, w);
+  const name = st.cty === 'us' ? `<span dir="ltr">${esc(r.s)}</span>` : esc(r.n);
+  if (sd == null) { el.innerHTML = `<p class="muted" style="margin:0">אין ל${name} מספיק היסטוריה או מסחר ${ST_WLAST[w]}.</p>`; return; }
+  const win = (d.windows || []).find(x => x.k === w), act = st.f && win ? stvActual(st, win.days) : null;
+  const rank = stRank(st.cty, w).get(r.s), x = r['x_' + w];
+  const li = [`ביום מסחר רגיל ${name} זזה עד <b dir="ltr">${stFmtD(sd)}</b> (כך בכ-2 מכל 3 ימים). בערך יום אחד מכל 20 התזוזה גדולה מ-<b dir="ltr">±${fmtN(2 * sd, 1)}%</b>.`];
+  if (act) li.push(`בפועל ${ST_WLAST[w]}: ${fmtN(act.b1 / act.n * 100, 0)}% מהימים זזו יותר מ-<span dir="ltr">±${fmtN(sd, 1)}%</span>, ו-${fmtN(act.b2, 0)} ימים (${fmtN(act.b2 / act.n * 100, 1)}%) יותר מ-<span dir="ltr">±${fmtN(2 * sd, 1)}%</span>. היום הגדול ביותר: <b dir="ltr">${fmtS(act.max[0], 1)}%</b> ב-${fmtDate(act.max[1])}.`);
+  li.push(`בחודש מסחר שלם הטווח הרגיל הוא בערך <span dir="ltr">±${fmtN(sd * Math.sqrt(21), 0)}%</span>, ובשנה <span dir="ltr">±${fmtN(r['v_' + w], 0)}%</span> (אם התנודתיות תישאר כזו).`);
+  li.push(`${iD ? `${stFmtI(sd / iD)} מהתזוזה של ${esc(ix.name)} (<span dir="ltr">${stFmtD(iD)}</span>). ` : ''}${rank != null ? `תנודתית יותר מ-${rank}% מהמניות ב${st.cty === 'us' ? 'ארה"ב' : 'בורסה'}. ` : ''}${x == null ? '' : Math.abs(x - 1) < 0.1 ? `התזוזה בטווח הרגיל שלה ב-${d.selfYears} השנים האחרונות.` : `לעומת הרגיל שלה ב-${d.selfYears} השנים האחרונות: ${stFmtX(x)} (${stXWord(x).replace('תנודתי', 'תנודתית').replace('רגוע ', 'רגועה ')}).`}`);
+  el.innerHTML = `<h3>מה זה אומר · ${ST_WLAST[w]}</h3><ul>${li.map(s => `<li>${s}</li>`).join('')}</ul>`;
+}
+// one stock: what its daily move means, and its move through time against the index and the median stock, with its price
 async function openStv(cty, sym) {
   try { await loadStats(cty); } catch (e) { toast('הנתונים לא נטענו. נסו שוב בעוד רגע.', true); return; }
   const d = ST[cty], r = d.bySym.get(sym); if (!r) return;
-  const u = stUi(), ik = d.idxKeys[0];
-  ST.big = { cty, sym, r, f: null, sel: [u.win], idx: lsGet('stvIdx', '1') === '1', med: lsGet('stvMed', '1') === '1', px: lsGet('stvPx', '1') === '1', rng: +lsGet('stvRng', '1095') || 0 };
+  const u = stUi(), ix = stIdx(cty);
+  ST.big = { cty, sym, r, f: null, win: u.win, sel: [u.win], idx: lsGet('stvIdx', '1') === '1', med: lsGet('stvMed', '1') === '1', px: lsGet('stvPx', '1') === '1', rng: +lsGet('stvRng', '1095') || 0 };
   const tile = (k, v, s, cls = '') => `<div class="tile${cls}"><span class="k">${k}</span><span class="val">${v}</span><span class="s">${s}</span></div>`;
   const tiles = ST_WIN.map(([k, l]) => {
-    const v = r['v_' + k], pr = stRank(cty, k).get(sym), p = r['p_' + k], j = r.j && r.j[k];
-    return tile(`<bdi>σ</bdi> ${l}${j ? ' <span class="jw">⚠︎</span>' : ''}`, ltr(stPct(v)), v == null ? 'אין מספיק היסטוריה או מסחר' : `דירוג בשוק ${pr}${p != null ? ` · מול עצמה ${p}` : ''}`);
+    const v = stD(r['v_' + k]), j = r.j && r.j[k], iD = stIdxD(cty, k), x = r['x_' + k];
+    return tile(`ביום רגיל · ${l}${j ? ' <span class="jw">⚠︎</span>' : ''}`, ltr(stFmtD(v)),
+      v == null ? 'אין מספיק היסטוריה או מסחר' : [iD ? `${stFmtI(v / iD)} מהמדד` : '', x != null ? `לעומת הרגיל <span dir="ltr">${stFmtX(x, false)}</span>` : '', `שנתי ${fmtN(r['v_' + k], 0)}%`].filter(Boolean).join(' · '));
   }).join('');
   const jumps = r.j ? [...new Map(Object.values(r.j).map(j => [j[0], j])).values()] : [];
   const jt = jumps.length ? tile('יום חריג', jumps.map(j => ltr(fmtS(j[1], 1) + '%')).join(', '), jumps.map(j => `${fmtDate(j[0])}: ${esc(stJumpTitle(j))}`).join('<br>'), ' st-warn') : '';
   const title = cty === 'us' ? `${esc(sym)} · ${esc(r.n)}` : esc(r.n);
-  const sub = [cty === 'il' ? `<span class="ltr">${esc(sym)}</span>` : '', esc(stSecName(cty, r.sec)), r.big ? ST_BIG[cty] : '', 'סטיית תקן שנתית של התשואות היומיות', `נכון לסגירת ${fmtDate(d.asof)}`].filter(Boolean).join(' · ');
+  const sub = [cty === 'il' ? `<span class="ltr">${esc(sym)}</span>` : '', esc(stSecName(cty, r.sec)), r.big ? ST_BIG[cty] : '', 'כמה המניה זזה ביום', `נכון לסגירת ${fmtDate(d.asof)}`].filter(Boolean).join(' · ');
   const tvSym = cty === 'us' ? r.s.replace(/-/g, '.') : 'TASE:' + r.s;
   const html = `<div class="sh-head"><div><h2>${title}</h2><div class="sub">${sub}</div></div><div class="sh-tools"><button type="button" class="xclose" aria-label="סגירה">✕</button></div></div>
     <div class="sh-body">
+      <div class="panel inner st-ins st-exp"><div class="seg" role="group" aria-label="תקופת המדידה להסבר" id="stvExpWin">${ST_WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${k === ST.big.win}">${l}</button>`).join('')}</div><div id="stvExp"></div></div>
       <div class="tiles">${tiles}${jt}</div>
       <section class="panel">
         <div class="panel-head">
-          <div class="seg" role="group" aria-label="חלונות להצגה" id="stvWin">${ST_WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${ST.big.sel.includes(k)}">${l}</button>`).join('')}</div>
-          <label class="chk" for="stvIdx"><input type="checkbox" id="stvIdx"${ST.big.idx ? ' checked' : ''}>${esc(ik ? d.index[ik].name : 'המדד')}</label>
+          <div class="seg" role="group" aria-label="תקופות להצגה בגרף" id="stvWin">${ST_WIN.map(([k, l]) => `<button type="button" data-w="${k}" aria-pressed="${ST.big.sel.includes(k)}">${l}</button>`).join('')}</div>
+          <label class="chk" for="stvIdx"><input type="checkbox" id="stvIdx"${ST.big.idx ? ' checked' : ''}>${esc(ix ? ix.name : 'המדד')}</label>
           <label class="chk" for="stvMed"><input type="checkbox" id="stvMed"${ST.big.med ? ' checked' : ''}>המניה החציונית</label>
           <label class="chk" for="stvPx"><input type="checkbox" id="stvPx"${ST.big.px ? ' checked' : ''}>${cty === 'us' ? 'מחיר' : 'שער'}</label>
           <div class="seg" role="group" aria-label="טווח הגרף" id="stvRng">${ST_RNG.map(([v, l]) => `<button type="button" data-r="${v}" aria-pressed="${v === ST.big.rng}">${l}</button>`).join('')}</div>
           <a class="btn ghost sm" href="${cty === 'us' ? tvUrl(tvSym) : 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(tvSym)}" target="_blank" rel="noopener">TradingView ↗</a>
         </div>
+        <h3 style="margin:0">התזוזה היומית לאורך זמן</h3>
         <div class="st-leg" id="stvLeg"></div>
-        <div class="chart" id="stvChart" role="img" aria-label="סטיית התקן של ${esc(r.n || sym)} לאורך זמן"></div>
-        <p class="small muted" style="margin:0">כל נקודה: סטיית התקן השנתית בחלון שהסתיים באותו יום. קו מלא: המניה. קו מקווקו: ${esc(ik ? d.index[ik].name : 'המדד')}. קו מנוקד: המניה החציונית ב${cty === 'us' ? 'שוק' : 'בורסה'}. אפשר לבחור כמה חלונות יחד.${cty === 'il' ? ' השער באגורות.' : ''}</p>
+        <div class="chart" id="stvChart" role="img" aria-label="התזוזה היומית של ${esc(r.n || sym)} לאורך זמן"></div>
+        <p class="small muted" style="margin:0">כל נקודה: התזוזה היומית הטיפוסית בתקופה שהסתיימה באותו יום. קו מלא: המניה. קו מקווקו: ${esc(ix ? ix.name : 'המדד')}. קו מנוקד: המניה החציונית ב${cty === 'us' ? 'שוק' : 'בורסה'}. אפשר לבחור כמה תקופות יחד.${cty === 'il' ? ' השער באגורות.' : ''}</p>
       </section>
     </div>`;
   openOverlay(html);
   S.detail = `stv:${cty}:${sym}`;
+  stvExplain();
+  $('#stvExpWin').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; ST.big.win = b.dataset.w; $$('#stvExpWin button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); stvExplain(); });
   $('#stvWin').addEventListener('click', e => {
     const b = e.target.closest('button[data-w]'); if (!b) return; const k = b.dataset.w, cur = ST.big.sel;
     ST.big.sel = cur.includes(k) ? (cur.length > 1 ? cur.filter(x => x !== k) : cur) : ST_WIN.map(x => x[0]).filter(x => x === k || cur.includes(x));
@@ -6834,28 +6972,29 @@ async function openStv(cty, sym) {
   try { ST.big.f = await fetchJSON(`data/stv/${cty}/${r.file}`); } catch (e) { if ($('#stvChart')) el.innerHTML = '<p class="muted" style="padding:20px">הגרף לא נטען. נסו שוב בעוד רגע.</p>'; return; }
   if (!$('#stvChart') || !ST.big || ST.big.sym !== sym) return;
   el.innerHTML = '';
+  stvExplain();
   drawStv(false);
 }
 function drawStv(keepZoom) {
   const st = ST.big, el = $('#stvChart'); if (!st || !st.f || !el || typeof echarts === 'undefined') return;
-  const d = ST[st.cty], cal = d.cal || [], f = st.f, ik = d.idxKeys[0], h = d.hist || {}, c = stAxis(), cl = tok('--chart-line');
-  const t = cal.map(x => x * DAY), ht = (h.t || []).map(x => x * DAY);
+  const d = ST[st.cty], cal = d.cal || [], f = st.f, ix = stIdx(st.cty), h = d.hist || {}, c = stAxis(), cl = tok('--chart-line');
+  const t = cal.map(x => x * DAY), ht = (h.t || []).map(x => x * DAY), dl = v => v == null ? null : +(v / ST_DAY).toFixed(3);
   let zoom = null;
   if (keepZoom && chartInst) { try { const o = chartInst.getOption().dataZoom[0]; zoom = [o.startValue, o.endValue]; } catch (e) { zoom = null; } }
   if (chartInst) { try { chartInst.dispose(); } catch (e) { /* gone */ } }
   const win = Object.fromEntries((d.windows || []).map(x => [x.k, x.days]));
-  const sers = [], leg = [];
+  const nm = st.cty === 'us' ? st.sym : st.r.n, sers = [], leg = [];
   for (const k of st.sel) {
     const col = ST_COL[k] || cl, v = stvRoll(cal, f.i0, f.c, win[k], d.minCover, d.slack == null ? 5 : d.slack);
-    sers.push({ name: `${st.cty === 'us' ? st.sym : st.r.n} · ${ST_WL[k]}`, type: 'line', data: t.map((x, i) => [x, v[i] == null ? null : +v[i].toFixed(2)]), showSymbol: false, lineStyle: { width: 2.2, color: col }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
-    leg.push(`<span style="color:${col}"><i></i><span style="color:var(--ink-2)">${esc(st.cty === 'us' ? st.sym : st.r.n)} · ${ST_WL[k]}</span></span>`);
-    if (st.idx && ik && h.idx && h.idx[ik]) sers.push({ name: `${d.index[ik].name} · ${ST_WL[k]}`, type: 'line', data: (h.idx[ik][k] || []).map((y, i) => [ht[i], y]), showSymbol: false, lineStyle: { width: 1.4, color: col, type: 'dashed', opacity: .85 }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
-    if (st.med && h.med) sers.push({ name: `המניה החציונית · ${ST_WL[k]}`, type: 'line', data: (h.med[k] || []).map((y, i) => [ht[i], y]), showSymbol: false, lineStyle: { width: 1.4, color: col, type: 'dotted', opacity: .85 }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
+    sers.push({ name: `${nm} · ${ST_WL[k]}`, type: 'line', data: t.map((x, i) => [x, dl(v[i])]), showSymbol: false, lineStyle: { width: 2.2, color: col }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
+    leg.push(`<span style="color:${col}"><i></i><span style="color:var(--ink-2)">${esc(nm)} · ${ST_WL[k]}</span></span>`);
+    if (st.idx && ix && h.idx && h.idx[ix.k]) sers.push({ name: `${ix.name} · ${ST_WL[k]}`, type: 'line', data: (h.idx[ix.k][k] || []).map((y, i) => [ht[i], dl(y)]), showSymbol: false, lineStyle: { width: 1.4, color: col, type: 'dashed', opacity: .85 }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
+    if (st.med && h.med) sers.push({ name: `המניה החציונית · ${ST_WL[k]}`, type: 'line', data: (h.med[k] || []).map((y, i) => [ht[i], dl(y)]), showSymbol: false, lineStyle: { width: 1.4, color: col, type: 'dotted', opacity: .85 }, itemStyle: { color: col }, xAxisIndex: 0, yAxisIndex: 0 });
   }
-  if (st.idx && ik) leg.push(`<span style="color:var(--muted)"><i class="dash"></i>${esc(d.index[ik].name)}</span>`);
+  if (st.idx && ix) leg.push(`<span style="color:var(--muted)"><i class="dash"></i>${esc(ix.name)}</span>`);
   if (st.med) leg.push(`<span style="color:var(--muted)"><i class="dot"></i>המניה החציונית</span>`);
-  const px = st.px;
-  if (px) sers.push({ name: st.cty === 'us' ? 'מחיר' : 'שער', type: 'line', data: f.c.map((y, j) => [t[f.i0 + j], y]), showSymbol: false, connectNulls: true, lineStyle: { width: 1.3, color: c.muted }, itemStyle: { color: c.muted }, xAxisIndex: 1, yAxisIndex: 1 });
+  const px = st.px, pxName = st.cty === 'us' ? 'מחיר' : 'שער';
+  if (px) sers.push({ name: pxName, type: 'line', data: f.c.map((y, j) => [t[f.i0 + j], y]), showSymbol: false, connectNulls: true, lineStyle: { width: 1.3, color: c.muted }, itemStyle: { color: c.muted }, xAxisIndex: 1, yAxisIndex: 1 });
   $('#stvLeg').innerHTML = leg.join('');
   const last = t[t.length - 1], first = t[f.i0] || t[0];
   if (!zoom) zoom = [st.rng ? Math.max(first, last - st.rng * DAY) : first, last];
@@ -6864,9 +7003,9 @@ function drawStv(keepZoom) {
   chartInst = echarts.init(el, null, { renderer: 'canvas' });
   chartInst.setOption({ ...chartBase(), grid: grids,
     tooltip: { trigger: 'axis', axisPointer: { link: [{ xAxisIndex: 'all' }] }, backgroundColor: c.surface, borderColor: c.line, textStyle: { color: c.ink },
-      formatter: ps => `<div dir="rtl" style="text-align:right">${fmtDate(isoOf(ps[0].value[0]))}${ps.filter(p => p.value[1] != null).map(p => `<br><span style="color:${p.color}">●</span> ${esc(p.seriesName)}: <b dir="ltr">${p.seriesName === 'מחיר' || p.seriesName === 'שער' ? fmtN(p.value[1], p.value[1] >= 1000 ? 0 : 2) : fmtN(p.value[1], 1) + '%'}</b>`).join('')}</div>` },
+      formatter: ps => `<div dir="rtl" style="text-align:right">${fmtDate(isoOf(ps[0].value[0]))}${ps.filter(p => p.value[1] != null).map(p => `<br><span style="color:${p.color}">●</span> ${esc(p.seriesName)}: <b dir="ltr">${p.seriesName === pxName ? fmtN(p.value[1], p.value[1] >= 1000 ? 0 : 2) : '±' + fmtN(p.value[1], 2) + '%'}</b>`).join('')}</div>` },
     xAxis: px ? [xa(0), xa(1)] : [xa(0)],
-    yAxis: [{ type: 'value', gridIndex: 0, scale: true, axisLabel: { color: c.muted, formatter: v => v + '%' }, splitLine: { lineStyle: { color: c.line2 } } },
+    yAxis: [{ type: 'value', gridIndex: 0, scale: true, axisLabel: { color: c.muted, formatter: v => '±' + v + '%' }, splitLine: { lineStyle: { color: c.line2 } } },
       ...(px ? [{ type: 'value', gridIndex: 1, scale: true, splitNumber: 2, axisLabel: { color: c.muted, formatter: v => fmtN(v, v >= 1000 ? 0 : v >= 10 ? 1 : 2) }, splitLine: { lineStyle: { color: c.line2 } } }] : [])],
     dataZoom: [{ type: 'inside', xAxisIndex: px ? [0, 1] : [0], startValue: zoom[0], endValue: zoom[1] },
       { type: 'slider', xAxisIndex: px ? [0, 1] : [0], bottom: 4, height: 18, startValue: zoom[0], endValue: zoom[1], borderColor: c.line, fillerColor: 'rgba(154,212,185,.25)', textStyle: { color: c.muted }, labelFormatter: v => fmtDate(isoOf(v)) }],
@@ -6887,8 +7026,8 @@ const NAV = {
     const secs = S.meta && S.meta.macro ? S.meta.macro.sections : [];
     return [...secs.filter(x => !MAC_GEN.includes(x.id)).map(x => [x.name, '#mac-' + x.id, 'us']), ...MAC_IL.map(x => [x.name.replace(' · ישראל', ''), '#mac-' + x.id, 'il']),
       ...secs.filter(x => MAC_GEN.includes(x.id)).map(x => [x.name, '#mac-' + x.id, 'gen'])]; } },
-  stats: { d: 'נתונים סטטיסטיים על כל המניות בארה"ב ובישראל. ראשון: סטיית התקן השנתית (תנודתיות) של כל מניה בכמה חלונות זמן, לפי סקטור ומול המדד', items: () => [['סטיית תקן שנתית', '#st-vol', 'us'], ['לפי סקטור', '#st-sec', 'us'], ['כל המניות', '#st-list', 'us'],
-    ['סטיית תקן שנתית', '#st-vol', 'il'], ['לפי ענף', '#st-sec', 'il'], ['כל המניות', '#st-list', 'il']] },
+  stats: { d: 'נתונים סטטיסטיים על כל המניות בארה"ב ובישראל. ראשון: כמה כל מניה זזה ביום רגיל (סטיית תקן), בכמה תקופות, מול המדד ומול הרגיל שלה', items: () => [['כמה המניות זזות ביום', '#st-vol', 'us'], ['לפי סקטור', '#st-sec', 'us'], ['כל המניות', '#st-list', 'us'],
+    ['כמה המניות זזות ביום', '#st-vol', 'il'], ['לפי ענף', '#st-sec', 'il'], ['כל המניות', '#st-list', 'il']] },
   calendar: { d: 'דוחות כספיים בארה"ב ובישראל, התנועה שהאופציות מתמחרות ומה קרה אחרי הדוח, ואירועי מאקרו', items: () => [['דוחות ארה"ב', 'cal:US'], ['דוחות ישראל', 'cal:IL'], ['מאקרו', 'cal:MACRO']] },
   marketing: { d: 'לפני שיחה עם משקיע: חדשות השבוע, סיפורי המניות הגדולות, מאקרו ומרווחים, תמחור מחשוב AI, נדל"ן ובנקים, ביטוח, סקטורים מובילים, וכרטיס לכל נייר בתיק', items: () => [['חדשות השבוע', '#mk-weekly'], ['המניות הגדולות', '#mk-stories'], ['מאקרו ומרווחי אשראי', '#mk-macro'], ['תמחור מחשוב AI', '#mk-compute'], ['נדל"ן ומשכנתאות', '#mk-housing'], ['הבנקים', '#mk-banks'], ['מבחן קיצון לבנקים', '#mk-stress'], ['סקטור הביטוח', '#mk-ins'], ['מי הוביל ומי בפיגור', '#mk-sectors'], ['חיפוש נייר בתיק', '#mk-search']] },
 };
@@ -6986,7 +7125,7 @@ function cmdItems(q) {
       const sl = r.s.toLowerCase();
       if (sl.startsWith(q) || (q.length > 1 && ((r.n || '').toLowerCase().includes(q) || (r.e || '').toLowerCase().includes(q)))) {
         const w = stUi().win, v = r['v_' + w];
-        n++; out.push({ g: `סטטיסטיקה · ${CTY_NAME[cty]}`, l: cty === 'us' ? `${r.s} · ${r.n}` : `${r.n} · ${r.s}`, s: `סטיית תקן ${ST_WL[w]}: ${v == null ? '—' : fmtN(v, 1) + '%'}`, w: sl === q ? 4 : sl.startsWith(q) ? 2 : 0, run: () => { closeCmd(); openStv(cty, r.s); } });
+        n++; out.push({ g: `סטטיסטיקה · ${CTY_NAME[cty]}`, l: cty === 'us' ? `${r.s} · ${r.n}` : `${r.n} · ${r.s}`, s: `ביום רגיל (${ST_WL[w]}): ${v == null ? '—' : stFmtD(stD(v))}`, w: sl === q ? 4 : sl.startsWith(q) ? 2 : 0, run: () => { closeCmd(); openStv(cty, r.s); } });
       }
     }
   }
