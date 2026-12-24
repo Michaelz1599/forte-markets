@@ -1,13 +1,13 @@
 {
  "d": "2026-12-24",
- "at": "2026-12-24T18:40",
- "snapAt": "2026-12-24 20:40",
+ "at": "2026-12-24T21:16",
+ "snapAt": "2026-12-24 23:16",
  "heldAsof": "2026-11-11",
  "stats": {
   "held": 139,
   "compared": 99,
   "flagged": 14,
-  "newFlags": 7,
+  "newFlags": 0,
   "pairsPriced": 73,
   "pairs": 73
  },
@@ -30,7 +30,7 @@
    "ss": 239,
    "durH": 2.78,
    "durO": 2.17,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1194638",
@@ -50,7 +50,7 @@
    "ss": 95,
    "durH": 4.5,
    "durO": 3.33,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1160878",
@@ -90,7 +90,7 @@
    "ss": 69,
    "durH": 4.3,
    "durO": 6.66,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1236181",
@@ -110,7 +110,7 @@
    "ss": 66,
    "durH": 5.54,
    "durO": 5.98,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1161322",
@@ -130,7 +130,7 @@
    "ss": 263,
    "durH": 1.06,
    "durO": 2.61,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1231307",
@@ -230,7 +230,7 @@
    "ss": 160,
    "durH": 1.14,
    "durO": 1.98,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1248723",
@@ -270,7 +270,7 @@
    "ss": 143,
    "durH": 1.96,
    "durO": 2.39,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1175975",
@@ -293,41 +293,5 @@
    "isNew": false
   }
  ],
- "gone": [
-  {
-   "held": "1226224",
-   "heldName": "קרסו מוטורס ו",
-   "otherName": "קרסו מוטורס ד",
-   "k": "free",
-   "since": "2026-12-17"
-  },
-  {
-   "held": "2260446",
-   "heldName": "מבנה יז",
-   "otherName": "מבנה כד",
-   "k": "free",
-   "since": "2026-12-17"
-  },
-  {
-   "held": "3230273",
-   "heldName": "מליסרון יז",
-   "otherName": "מליסרון יט",
-   "k": "free",
-   "since": "2026-12-17"
-  },
-  {
-   "held": "2510303",
-   "heldName": "אשטרום נכסים 13",
-   "otherName": "אשטרום נכסים 12",
-   "k": "sec",
-   "since": "2026-12-17"
-  },
-  {
-   "held": "1218973",
-   "heldName": "רני צים מרכזי קניות ד",
-   "otherName": "רני צים מרכזי קניות ה",
-   "k": "over",
-   "since": "2026-12-17"
-  }
- ]
+ "gone": []
 }
