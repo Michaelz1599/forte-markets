@@ -1,5 +1,5 @@
 {
-"asof": "2026-12-25T06:02+00:00",
+"asof": "2026-12-26T02:02+00:00",
 "events": [
 {
 "id": "GVYM-2026-11-02",
@@ -5632,11 +5632,47 @@
 "url": "https://maya.tase.co.il/he/corporate-actions/financial-scheduled"
 }
 ]
+},
+{
+"id": "ROTS-2027-03-26",
+"ticker": "ROTS",
+"market": "IL",
+"date": "2027-03-26",
+"session": "TBD",
+"period": "FY 2026",
+"status": "confirmed",
+"release": {
+"text": "שעת הפרסום לא צוינה במאיה"
+},
+"call": {
+"time": null,
+"tz": null,
+"confirmed": true,
+"note": "לא נרשמה שיחת משקיעים במאיה",
+"webcast": null,
+"dial": null
+},
+"links": {},
+"maya": 539,
+"sources": [
+{
+"label": "מאיה · מועדי פרסום דוחות ושיחות ועידה",
+"url": "https://maya.tase.co.il/he/corporate-actions/financial-scheduled"
+}
+]
 }
 ],
 "profiles": {
 "TEVA": {
 "name": "טבע · TEVA",
+"tags": [
+"TASE"
+],
+"country": "IL",
+"exchange": "TASE"
+},
+"ROTS": {
+"name": "רוטשטיין · ROTS",
 "tags": [
 "TASE"
 ],
@@ -5885,14 +5921,6 @@
 },
 "VILR": {
 "name": "וילאר · VILR",
-"tags": [
-"TASE"
-],
-"country": "IL",
-"exchange": "TASE"
-},
-"ROTS": {
-"name": "רוטשטיין · ROTS",
 "tags": [
 "TASE"
 ],
