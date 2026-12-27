@@ -2,7 +2,7 @@
  "_comment": "News of the week for the marketing team (חדשות השבוע): talking points on Israeli (il) and US (us) companies. current = THIS week (Sunday to Saturday, Israel time; label like '15–21.11.2026', across months '29.11–5.12.2026'), partial true while the week runs: opened every Sunday morning by the weekly marketing task (weekend news and what the week holds) and refreshed every morning by the daily marketing task (the news so far, and what is still ahead). hist = summaries of closed weeks, newest first (up to 26, partial false): the Sunday task writes the final summary of the week that ended. A point: title, text (2-3 sentences with numbers), why (one line to say to an investor), keys (issuer keys in issuers.json, shown as clickable chips), src [{t, u}] (u may be '#calendar' for the dashboard's own earnings calendar). The coming days' reports and macro releases are added automatically by the pipeline (payload 'upcoming').",
  "current": {
   "week": "27.12.2026–2.1.2027",
-  "asof": "2026-12-27T06:59+02:00",
+  "asof": "2026-12-27T08:25+02:00",
   "partial": true,
   "headline": "השבוע האחרון של 2026: בוול סטריט ארבעה ימי מסחר (סגור ב-1.1) עם פרוטוקול הפד (30.12), בהמתנה לחתימת טראמפ על חוק השבבים ולתגובת סין, ובתל אביב ארבעה ימי מסחר לסיום שנה שבה ת\"א-35 עלה כ-16.5%, לקראת החלטת הריבית ב-4.1; מאז יום שישי הרחיב הפועלים את תוכנית הפרישה והוועד מאיים בהשבתה, ות\"א נחלשה ביום שישי בהובלת השבבים.",
   "il": [
@@ -97,8 +97,8 @@
   ],
   "us": [
    {
-    "title": "חוק השבבים: החתימה של טראמפ צפויה בימים הקרובים, והשוק יבחן את תגובת סין, שעלולה לכלול הגבלות על עפרות נדירות",
-    "text": "החוק חוסם יצוא של שבבים מתקדמים כמו Blackwell של אנבידיה ונותן לבעלות הברית 150 יום להתאים את כללי יצוא הציוד; ב-24.12 אמר טראמפ שיחתום עליו כשיגיע אליו, ומשרד המסחר הסיני איים בצעדי נגד נחרצים. לפי Reuters בייג'ינג שוקלת הגבלות רחבות על יצוא עפרות נדירות, ובמקביל דווח על הארכת הפסקת האש בסחר עד 10.7.2027. בשבוע שעבר ירדו מארוול 8.3%, קרדו 8.1% ומיקרון 5.7%, ואנבידיה, שדירוג האשראי שלה הורד ל-AA-, עלתה 0.4%.",
+    "title": "חוק השבבים: החתימה של טראמפ צפויה עד 1.1, והשוק יבחן את תגובת סין, שעלולה לכלול הגבלות על עפרות נדירות",
+    "text": "החוק חוסם יצוא של שבבים מתקדמים כמו Blackwell של אנבידיה ונותן לבעלות הברית 150 יום להתאים את כללי יצוא הציוד; ב-24.12 אמר טראמפ שיחתום עליו, ולפי Al Jazeera המועד האחרון לחתימה או לווטו הוא 1.1; משרד המסחר הסיני הזהיר ב-25.12 מ'כאוס' בשרשראות האספקה ואיים בצעדי נגד נחרצים. לפי Reuters בייג'ינג שוקלת הגבלות רחבות על יצוא עפרות נדירות, ובמקביל דווח על הארכת הפסקת האש בסחר עד 10.7.2027. בשבוע שעבר ירדו מארוול 8.3%, קרדו 8.1% ומיקרון 5.7%, ואנבידיה, שדירוג האשראי שלה הורד ל-AA-, עלתה 0.4%.",
     "why": "המשקיעים כבר תמחרו את עצם החוק בירידה של 4.4% במדד השבבים, ולכן השבוע הסיכון העיקרי הוא היקף התגובה הסינית: צעדים סמליים עשויים להרגיע, והגבלה על עפרות נדירות תפגע גם ביצרניות הציוד והשבבים מחוץ לסין.",
     "keys": [
      "NVDA",
@@ -111,8 +111,8 @@
     ],
     "src": [
      {
-      "t": "Yahoo Finance (טראמפ: אחתום על חוק יצוא השבבים, 24.12)",
-      "u": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html"
+      "t": "Al Jazeera (מה ידוע על חוק השבבים, כולל המועד האחרון לחתימה ב-1.1, 25.12)",
+      "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know"
      },
      {
       "t": "Reuters (ב-Investing.com: סין שוקלת הגבלות רחבות על יצוא עפרות נדירות בגלל חוק השבבים, 23.12)",
