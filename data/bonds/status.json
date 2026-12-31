@@ -1,17 +1,18 @@
 {
- "d": "2026-12-24",
- "at": "2026-12-24 23:16",
+ "d": "2026-12-31",
+ "at": "2026-12-31 20:40",
  "ok": true,
  "stats": {
-  "corp": 198,
+  "corp": 196,
   "corp_total": 201,
   "gov": 28,
   "gov_total": 28,
-  "stale": 2,
-  "missing": 1,
+  "stale": 3,
+  "missing": 2,
   "bizportal": 0
  },
  "errors": {
+  "1196542": "bizportal: RuntimeError HTTP 403",
   "1219310": "bizportal: RuntimeError HTTP 403"
  }
 }
