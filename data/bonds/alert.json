@@ -1,13 +1,13 @@
 {
  "d": "2026-12-31",
- "at": "2026-12-31T18:40",
- "snapAt": "2026-12-31 20:40",
+ "at": "2026-12-31T21:51",
+ "snapAt": "2026-12-31 23:51",
  "heldAsof": "2026-11-11",
  "stats": {
   "held": 139,
   "compared": 100,
   "flagged": 16,
-  "newFlags": 8,
+  "newFlags": 0,
   "pairsPriced": 73,
   "pairs": 73
  },
@@ -30,7 +30,7 @@
    "ss": 126,
    "durH": 3.17,
    "durO": 2.24,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "2260495",
@@ -50,7 +50,7 @@
    "ss": 128,
    "durH": 2.49,
    "durO": 1.4,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1201896",
@@ -70,7 +70,7 @@
    "ss": 126,
    "durH": 4.55,
    "durO": 2.24,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1194638",
@@ -130,7 +130,7 @@
    "ss": 87,
    "durH": 3.97,
    "durO": 3.79,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1160258",
@@ -150,7 +150,7 @@
    "ss": 246,
    "durH": 2.75,
    "durO": 2.15,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1183193",
@@ -170,7 +170,7 @@
    "ss": 210,
    "durH": 2.12,
    "durO": 1.13,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1216043",
@@ -190,7 +190,7 @@
    "ss": 141,
    "durH": 2.79,
    "durO": 1.87,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1236181",
@@ -310,7 +310,7 @@
    "ss": 137,
    "durH": 3.35,
    "durO": 2.41,
-   "isNew": true
+   "isNew": false
   },
   {
    "held": "1234491",
@@ -333,48 +333,5 @@
    "isNew": false
   }
  ],
- "gone": [
-  {
-   "held": "1160258",
-   "heldName": "נמקו ב",
-   "otherName": "נמקו ד",
-   "k": "free",
-   "since": "2026-12-24"
-  },
-  {
-   "held": "1160878",
-   "heldName": "אפי נכסים י",
-   "otherName": "אפי נכסים יב",
-   "k": "free",
-   "since": "2026-12-24"
-  },
-  {
-   "held": "1161322",
-   "heldName": "ווסטדייל ב",
-   "otherName": "ווסטדייל ג",
-   "k": "sec",
-   "since": "2026-12-24"
-  },
-  {
-   "held": "1231307",
-   "heldName": "מגוריט ט",
-   "otherName": "מגוריט ח",
-   "k": "over",
-   "since": "2026-12-24"
-  },
-  {
-   "held": "6120224",
-   "heldName": "הכשרת ישוב 21",
-   "otherName": "הכשרת ישוב 23",
-   "k": "over",
-   "since": "2026-12-24"
-  },
-  {
-   "held": "1171834",
-   "heldName": "רני צים מרכזי קניות ב",
-   "otherName": "רני צים מרכזי קניות ג",
-   "k": "over",
-   "since": "2026-12-24"
-  }
- ]
+ "gone": []
 }
